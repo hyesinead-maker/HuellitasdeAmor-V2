@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Entorno virtual
+.venv/
+venv/
+env/
+
+# Base de datos local
+*.sqlite3
+
+# Variables de entorno
+.env
+.env.*
+
+# Archivos multimedia
+media/
+
+# Archivos estaticos generados
+staticfiles/
+
+# Respaldos
+*.bak
+*.backup
+
+# Archivos temporales
+actualizar_catalogo.py
+actualizar_inicio.py
+corregir_categorias.py
+
+# Editores
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
