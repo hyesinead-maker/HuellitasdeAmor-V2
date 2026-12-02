@@ -1,0 +1,1925 @@
+{% extends 'mascotas/base.html' %}
+
+{% block title %}
+Panel administrativo | Huellitas de Amor
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .pa-panel {
+        --verde: #007f83;
+        --verde-oscuro: #00666b;
+        --oscuro: #193940;
+        --crema: #f8f3e9;
+        --dorado: #edb344;
+        --gris: #687c80;
+        --borde: #dce7e3;
+
+        display: grid;
+        grid-template-columns: 245px minmax(0, 1fr);
+        max-width: 1450px;
+        margin: 35px auto 75px;
+        padding: 0 24px;
+        gap: 25px;
+        align-items: start;
+        color: var(--oscuro);
+    }
+
+    .pa-panel * {
+        box-sizing: border-box;
+    }
+
+    .pa-panel a {
+        text-decoration: none;
+    }
+
+    .pa-panel [hidden] {
+        display: none !important;
+    }
+
+    /* =====================================
+       MENÚ LATERAL
+    ===================================== */
+
+    .pa-lateral {
+        background: #193940;
+        border-radius: 20px;
+        padding: 25px 17px;
+        color: white;
+        position: sticky;
+        top: 20px;
+    }
+
+    .pa-marca {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 7px 24px;
+        border-bottom: 1px solid rgba(255,255,255,.12);
+        margin-bottom: 20px;
+    }
+
+    .pa-marca-icono {
+        width: 43px;
+        height: 43px;
+        display: grid;
+        place-items: center;
+        background: var(--verde);
+        color: white;
+        border-radius: 12px;
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+
+    .pa-marca h2 {
+        color: white;
+        font-size: 16px;
+        margin: 0 0 5px;
+    }
+
+    .pa-marca p {
+        color: #b5d2d1;
+        font-size: 10px;
+        margin: 0;
+    }
+
+    .pa-menu-titulo {
+        font-size: 10px;
+        color: #9dbbbb;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        margin: 23px 12px 12px;
+    }
+
+    .pa-menu a {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 13px 12px;
+        margin-bottom: 6px;
+        color: #e0eeee;
+        border-radius: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        transition: .2s;
+    }
+
+    .pa-menu a > i {
+        width: 18px;
+        text-align: center;
+        font-size: 15px;
+        flex-shrink: 0;
+    }
+
+    .pa-menu a:hover {
+        background: rgba(255,255,255,.09);
+        color: white;
+    }
+
+    .pa-menu a.activo {
+        background: var(--verde);
+        color: white;
+        font-weight: 700;
+    }
+
+    .pa-notificacion {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 6px;
+        margin-left: auto;
+        border-radius: 20px;
+        background: var(--dorado);
+        color: #604315;
+        font-size: 10px;
+        font-weight: 800;
+    }
+
+    .pa-lateral-pie {
+        margin-top: 25px;
+        padding: 17px 10px 0;
+        border-top: 1px solid rgba(255,255,255,.12);
+        color: #9dbbbb;
+        font-size: 10px;
+        line-height: 1.8;
+    }
+
+    /* =====================================
+       CONTENIDO PRINCIPAL
+    ===================================== */
+
+    .pa-contenido {
+        min-width: 0;
+    }
+
+    .pa-encabezado {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 27px;
+    }
+
+    .pa-etiqueta {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 14px;
+        border-radius: 30px;
+        background: #e1f1ed;
+        color: var(--verde);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+    }
+
+    .pa-encabezado h1 {
+        font-family: Georgia, serif;
+        color: var(--oscuro);
+        font-size: clamp(27px, 4vw, 39px);
+        margin: 13px 0 9px;
+    }
+
+    .pa-encabezado h1 span {
+        color: var(--verde);
+    }
+
+    .pa-encabezado p {
+        color: var(--gris);
+        font-size: 13px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .pa-linea {
+        width: 45px;
+        height: 4px;
+        background: var(--dorado);
+        border-radius: 10px;
+        margin-top: 16px;
+    }
+
+    .pa-boton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        background: var(--verde);
+        color: white;
+        border-radius: 11px;
+        padding: 14px 19px;
+        font-size: 12px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .pa-boton:hover {
+        background: var(--verde-oscuro);
+        color: white;
+    }
+
+    /* =====================================
+       BANNER DE BIENVENIDA
+    ===================================== */
+
+    .pa-bienvenida {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        background: var(--crema);
+        border: 1px solid #eee5d4;
+        border-radius: 19px;
+        padding: 25px;
+        margin-bottom: 25px;
+        overflow: hidden;
+    }
+
+    .pa-bienvenida h2 {
+        font-family: Georgia, serif;
+        color: var(--oscuro);
+        font-size: 25px;
+        margin: 0 0 10px;
+    }
+
+    .pa-bienvenida p {
+        color: var(--gris);
+        font-size: 13px;
+        line-height: 1.8;
+        margin: 0;
+        max-width: 520px;
+    }
+
+    .pa-bienvenida-icono {
+        font-size: 75px;
+        color: var(--verde);
+        opacity: .22;
+        padding: 10px;
+        flex-shrink: 0;
+        transform: rotate(-15deg);
+    }
+
+    /* =====================================
+       ESTADÍSTICAS
+    ===================================== */
+
+    .pa-titulo-seccion {
+        font-family: Georgia, serif;
+        font-size: 23px;
+        color: var(--oscuro);
+        margin: 0 0 18px;
+    }
+
+    .pa-estadisticas {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+        margin-bottom: 28px;
+    }
+
+    .pa-estadistica {
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 16px;
+        padding: 21px;
+        box-shadow: 0 4px 15px rgba(25,57,64,.03);
+        transition: .2s;
+        min-width: 0;
+    }
+
+    .pa-estadistica:hover {
+        border-color: var(--verde);
+        transform: translateY(-2px);
+    }
+
+    .pa-estadistica-superior {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .pa-estadistica-icono {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        background: #e1f1ed;
+        color: var(--verde);
+        border-radius: 12px;
+        font-size: 20px;
+    }
+
+    .pa-estadistica-icono.dorado {
+        background: #fff0cf;
+        color: #a87823;
+    }
+
+    .pa-estadistica-icono.rosa {
+        background: #fce8ed;
+        color: #c65d7a;
+    }
+
+    .pa-estadistica-icono.azul {
+        background: #e7effb;
+        color: #537db8;
+    }
+
+    .pa-estadistica-icono.verde {
+        background: #e2f5e8;
+        color: #38825a;
+    }
+
+    .pa-estadistica-flecha {
+        color: var(--gris);
+        font-size: 12px;
+    }
+
+    .pa-estadistica strong {
+        display: block;
+        font-size: 33px;
+        line-height: 1.2;
+        color: var(--oscuro);
+        margin-bottom: 8px;
+    }
+
+    .pa-estadistica h3 {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--gris);
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    /* =====================================
+       MENSAJES
+    ===================================== */
+
+    .pa-mensajes {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        background: linear-gradient(
+            120deg,
+            #00666b,
+            #008e90
+        );
+        border-radius: 19px;
+        padding: 25px;
+        margin-bottom: 28px;
+        color: white;
+    }
+
+    .pa-mensajes-info {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        min-width: 0;
+    }
+
+    .pa-mensajes-icono {
+        width: 59px;
+        height: 59px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        background: rgba(255,255,255,.18);
+        color: white;
+        font-size: 27px;
+        flex-shrink: 0;
+    }
+
+    .pa-mensajes h2 {
+        color: white;
+        font-size: 20px;
+        margin: 0 0 9px;
+    }
+
+    .pa-mensajes p {
+        color: #d9f3ef;
+        font-size: 12px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .pa-mensajes-estado {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(255,255,255,.15);
+        padding: 7px 12px;
+        border-radius: 20px;
+        color: white;
+        font-size: 11px;
+        margin-top: 12px;
+    }
+
+    .pa-mensajes-estado.nuevos {
+        background: var(--dorado);
+        color: #604315;
+        font-weight: 700;
+    }
+
+    .pa-mensajes-boton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 13px 18px;
+        border-radius: 10px;
+        background: white;
+        color: var(--verde);
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .pa-mensajes-boton:hover {
+        background: var(--crema);
+    }
+
+    /* =====================================
+       ACCESOS RÁPIDOS
+    ===================================== */
+
+    .pa-accesos {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 13px;
+        margin-bottom: 28px;
+    }
+
+    .pa-acceso {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 14px;
+        padding: 20px 12px;
+        color: var(--oscuro);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.5;
+        transition: .2s;
+    }
+
+    .pa-acceso i {
+        font-size: 24px;
+        color: var(--verde);
+    }
+
+    .pa-acceso:hover {
+        background: #f0f7f4;
+        border-color: var(--verde);
+        color: var(--verde);
+    }
+
+    /* =====================================
+       TABLAS Y SECCIONES
+    ===================================== */
+
+    .pa-seccion {
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 18px;
+        padding: 23px;
+        margin-bottom: 24px;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .pa-seccion-encabezado {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 13px;
+        margin-bottom: 20px;
+    }
+
+    .pa-seccion-encabezado h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--oscuro);
+        font-family: Georgia, serif;
+        font-size: 21px;
+        margin: 0;
+    }
+
+    .pa-seccion-encabezado h2 i {
+        color: var(--verde);
+        font-size: 18px;
+    }
+
+    .pa-enlace {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--verde);
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .pa-enlace:hover {
+        text-decoration: underline;
+    }
+
+    .pa-tabla-contenedor {
+        overflow-x: auto;
+    }
+
+    .pa-tabla {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        text-align: left;
+        min-width: 470px;
+    }
+
+    .pa-tabla th {
+        background: #eef6f2;
+        color: var(--verde-oscuro);
+        font-size: 11px;
+        padding: 14px;
+        font-weight: 700;
+    }
+
+    .pa-tabla th:first-child {
+        border-radius: 9px 0 0 9px;
+    }
+
+    .pa-tabla th:last-child {
+        border-radius: 0 9px 9px 0;
+    }
+
+    .pa-tabla td {
+        padding: 15px 14px;
+        color: var(--oscuro);
+        border-bottom: 1px solid #edf2ef;
+        vertical-align: middle;
+    }
+
+    .pa-tabla tbody tr:hover {
+        background: #fafcfb;
+    }
+
+    .pa-tabla tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .pa-mascota {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+    }
+
+    .pa-mascota-foto {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    .pa-mascota-sin-foto {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: #e1f1ed;
+        color: var(--verde);
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    /* =====================================
+       ESTADOS
+    ===================================== */
+
+    .pa-estado {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 30px;
+        padding: 7px 11px;
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .pa-estado.disponible,
+    .pa-estado.aprobada {
+        background: #e2f5e8;
+        color: #287449;
+    }
+
+    .pa-estado.no-disponible,
+    .pa-estado.rechazada {
+        background: #fce8e8;
+        color: #a64444;
+    }
+
+    .pa-estado.pendiente {
+        background: #fff0cf;
+        color: #94651d;
+    }
+
+    .pa-estado.otro {
+        background: #edf2ef;
+        color: var(--gris);
+    }
+
+    .pa-vacio {
+        text-align: center;
+        padding: 30px 15px;
+        color: var(--gris);
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .pa-vacio i {
+        display: block;
+        color: var(--verde);
+        font-size: 30px;
+        margin-bottom: 15px;
+    }
+
+    .pa-nota {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 20px;
+        background: var(--crema);
+        border-radius: 14px;
+        color: var(--gris);
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .pa-nota i {
+        color: var(--verde);
+        font-size: 24px;
+        flex-shrink: 0;
+    }
+
+    /* =====================================
+       DISEÑO RESPONSIVO
+    ===================================== */
+
+    @media (max-width: 1100px) {
+
+        .pa-panel {
+            grid-template-columns: 215px minmax(0, 1fr);
+            gap: 18px;
+        }
+
+        .pa-estadisticas {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .pa-accesos {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+    }
+
+    @media (max-width: 760px) {
+
+        .pa-panel {
+            grid-template-columns: 1fr;
+            padding: 0 13px;
+            margin-top: 20px;
+        }
+
+        .pa-lateral {
+            position: static;
+        }
+
+        .pa-menu {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 5px;
+        }
+
+        .pa-menu-titulo {
+            grid-column: 1 / -1;
+        }
+
+        .pa-menu a {
+            margin-bottom: 0;
+        }
+
+        .pa-mensajes {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .pa-mensajes-boton {
+            width: 100%;
+        }
+
+        .pa-bienvenida-icono {
+            font-size: 45px;
+        }
+
+        .pa-seccion {
+            padding: 16px;
+        }
+
+    }
+
+    @media (max-width: 430px) {
+
+        .pa-estadisticas {
+            gap: 10px;
+        }
+
+        .pa-estadistica {
+            padding: 15px;
+        }
+
+        .pa-estadistica strong {
+            font-size: 27px;
+        }
+
+        .pa-estadistica h3 {
+            font-size: 11px;
+        }
+
+        .pa-bienvenida {
+            padding: 20px;
+        }
+
+        .pa-bienvenida-icono {
+            display: none;
+        }
+
+        .pa-menu a {
+            font-size: 11px;
+            padding: 12px 8px;
+        }
+
+        .pa-mensajes {
+            padding: 20px;
+        }
+
+        .pa-mensajes-icono {
+            width: 43px;
+            height: 43px;
+            font-size: 20px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .pa-panel * {
+            transition: none !important;
+        }
+
+    }
+
+</style>
+
+
+<div class="pa-panel">
+
+    <!-- =====================================
+         MENÚ LATERAL
+    ====================================== -->
+
+    <aside class="pa-lateral">
+
+        <div class="pa-marca">
+
+            <div class="pa-marca-icono">
+
+                <i class="fas fa-paw"></i>
+
+            </div>
+
+            <div>
+
+                <h2>Administración</h2>
+
+                <p>Huellitas de Amor</p>
+
+            </div>
+
+        </div>
+
+
+        <nav class="pa-menu">
+
+            <div class="pa-menu-titulo">
+
+                GENERAL
+
+            </div>
+
+            <a href="{% url 'panel_administrador' %}"
+               class="activo"
+               aria-current="page">
+
+                <i class="fas fa-th-large"></i>
+
+                Panel principal
+
+            </a>
+
+
+            <div class="pa-menu-titulo">
+
+                GESTIÓN DE MASCOTAS
+
+            </div>
+
+            <a href="{% url 'agregar_mascota' %}">
+
+                <i class="fas fa-plus-circle"></i>
+
+                Agregar mascota
+
+            </a>
+
+            <a href="{% url 'gestionar_mascotas' %}">
+
+                <i class="fas fa-paw"></i>
+
+                Gestionar mascotas
+
+            </a>
+
+            <a href="{% url 'gestionar_solicitudes' %}">
+
+                <i class="fas fa-heart"></i>
+
+                Solicitudes de adopción
+
+            </a>
+
+
+            <div class="pa-menu-titulo">
+
+                COMUNIDAD
+
+            </div>
+
+            <a href="{% url 'gestionar_usuarios' %}">
+
+                <i class="fas fa-users"></i>
+
+                Gestionar usuarios
+
+            </a>
+
+            <a href="{% url 'gestionar_resenas' %}">
+
+                <i class="fas fa-star"></i>
+
+                Gestionar reseñas
+
+            </a>
+
+
+            {% if user.is_superuser %}
+
+                <a href="{% url 'bandeja_mensajes' %}">
+
+                    <i class="fas fa-comments"></i>
+
+                    Mensajes
+
+                    <span
+                        class="pa-notificacion"
+                        id="paNotificacion"
+                        hidden
+                    >
+
+                        0
+
+                    </span>
+
+                </a>
+
+            {% endif %}
+
+
+            <div class="pa-menu-titulo">
+
+                PLATAFORMA
+
+            </div>
+
+            <a href="{% url 'inicio' %}">
+
+                <i class="fas fa-home"></i>
+
+                Volver al inicio
+
+            </a>
+
+        </nav>
+
+
+        <div class="pa-lateral-pie">
+
+            <i class="fas fa-shield-alt"></i>
+
+            Área administrativa
+
+            <p>
+
+                Huellitas de Amor<br>
+                Gestión de la plataforma
+
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         CONTENIDO PRINCIPAL
+    ====================================== -->
+
+    <section class="pa-contenido">
+
+        <!-- ENCABEZADO -->
+
+        <header class="pa-encabezado">
+
+            <div>
+
+                <span class="pa-etiqueta">
+
+                    <i class="fas fa-chart-pie"></i>
+
+                    CENTRO DE ADMINISTRACIÓN
+
+                </span>
+
+                <h1>
+
+                    Panel <span>administrativo</span>
+
+                </h1>
+
+                <p>
+
+                    Supervisa y administra tu plataforma
+                    desde un solo lugar.
+
+                </p>
+
+                <div class="pa-linea"></div>
+
+            </div>
+
+            <a href="{% url 'agregar_mascota' %}"
+               class="pa-boton">
+
+                <i class="fas fa-plus"></i>
+
+                Agregar mascota
+
+            </a>
+
+        </header>
+
+
+        <!-- =====================================
+             BIENVENIDA
+        ====================================== -->
+
+        <div class="pa-bienvenida">
+
+            <div>
+
+                <h2>
+
+                    ¡Bienvenido,
+                    {{ user.first_name|default:user.username }}!
+
+                </h2>
+
+                <p>
+
+                    Cada mascota merece una segunda oportunidad.
+                    Desde este panel puedes gestionar adopciones,
+                    administrar nuestra comunidad y ayudar a más
+                    animales a encontrar un hogar.
+
+                </p>
+
+            </div>
+
+            <div class="pa-bienvenida-icono">
+
+                <i class="fas fa-paw"></i>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             ESTADÍSTICAS
+        ====================================== -->
+
+        <h2 class="pa-titulo-seccion">
+
+            Resumen general
+
+        </h2>
+
+
+        <div class="pa-estadisticas">
+
+            <!-- MASCOTAS REGISTRADAS -->
+
+            <a href="{% url 'gestionar_mascotas' %}"
+               class="pa-estadistica">
+
+                <div class="pa-estadistica-superior">
+
+                    <div class="pa-estadistica-icono">
+
+                        <i class="fas fa-paw"></i>
+
+                    </div>
+
+                    <i class="fas fa-arrow-right
+                              pa-estadistica-flecha"></i>
+
+                </div>
+
+                <strong>
+
+                    {{ total_mascotas }}
+
+                </strong>
+
+                <h3>Mascotas registradas</h3>
+
+            </a>
+
+
+            <!-- MASCOTAS DISPONIBLES -->
+
+            <a href="{% url 'gestionar_mascotas' %}"
+               class="pa-estadistica">
+
+                <div class="pa-estadistica-superior">
+
+                    <div class="pa-estadistica-icono verde">
+
+                        <i class="fas fa-heart"></i>
+
+                    </div>
+
+                    <i class="fas fa-arrow-right
+                              pa-estadistica-flecha"></i>
+
+                </div>
+
+                <strong>
+
+                    {{ mascotas_disponibles }}
+
+                </strong>
+
+                <h3>Mascotas disponibles</h3>
+
+            </a>
+
+
+            <!-- SOLICITUDES PENDIENTES -->
+
+            <a href="{% url 'gestionar_solicitudes' %}"
+               class="pa-estadistica">
+
+                <div class="pa-estadistica-superior">
+
+                    <div class="pa-estadistica-icono dorado">
+
+                        <i class="fas fa-clock"></i>
+
+                    </div>
+
+                    <i class="fas fa-arrow-right
+                              pa-estadistica-flecha"></i>
+
+                </div>
+
+                <strong>
+
+                    {{ solicitudes_pendientes }}
+
+                </strong>
+
+                <h3>Solicitudes pendientes</h3>
+
+            </a>
+
+
+            <!-- USUARIOS -->
+
+            <a href="{% url 'gestionar_usuarios' %}"
+               class="pa-estadistica">
+
+                <div class="pa-estadistica-superior">
+
+                    <div class="pa-estadistica-icono azul">
+
+                        <i class="fas fa-users"></i>
+
+                    </div>
+
+                    <i class="fas fa-arrow-right
+                              pa-estadistica-flecha"></i>
+
+                </div>
+
+                <strong>
+
+                    {{ total_usuarios }}
+
+                </strong>
+
+                <h3>Usuarios registrados</h3>
+
+            </a>
+
+
+            <!-- RESEÑAS -->
+
+            <a href="{% url 'gestionar_resenas' %}"
+               class="pa-estadistica">
+
+                <div class="pa-estadistica-superior">
+
+                    <div class="pa-estadistica-icono dorado">
+
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                    <i class="fas fa-arrow-right
+                              pa-estadistica-flecha"></i>
+
+                </div>
+
+                <strong>
+
+                    {{ total_resenas }}
+
+                </strong>
+
+                <h3>Reseñas publicadas</h3>
+
+            </a>
+
+
+            <!-- SOLICITUDES APROBADAS -->
+
+            <a href="{% url 'gestionar_solicitudes' %}"
+               class="pa-estadistica">
+
+                <div class="pa-estadistica-superior">
+
+                    <div class="pa-estadistica-icono rosa">
+
+                        <i class="fas fa-home"></i>
+
+                    </div>
+
+                    <i class="fas fa-arrow-right
+                              pa-estadistica-flecha"></i>
+
+                </div>
+
+                <strong>
+
+                    {{ solicitudes_aprobadas }}
+
+                </strong>
+
+                <h3>Solicitudes aprobadas</h3>
+
+            </a>
+
+        </div>
+
+
+        <!-- =====================================
+             CENTRO DE MENSAJES
+        ====================================== -->
+
+        {% if user.is_superuser %}
+
+            <div class="pa-mensajes">
+
+                <div class="pa-mensajes-info">
+
+                    <div class="pa-mensajes-icono">
+
+                        <i class="fas fa-comments"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2>Mensajes de usuarios</h2>
+
+                        <p>
+
+                            Consulta las conversaciones,
+                            responde las preguntas y mantente
+                            en contacto con nuestra comunidad.
+
+                        </p>
+
+                        <div
+                            class="pa-mensajes-estado"
+                            id="paMensajesEstado"
+                            aria-live="polite"
+                        >
+
+                            <i class="fas fa-sync-alt"
+                               id="paMensajesIcono"></i>
+
+                            <span id="paMensajesTexto">
+
+                                Consultando mensajes...
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a href="{% url 'bandeja_mensajes' %}"
+                   class="pa-mensajes-boton">
+
+                    Ver mensajes
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- =====================================
+             ACCESOS RÁPIDOS
+        ====================================== -->
+
+        <h2 class="pa-titulo-seccion">
+
+            Accesos rápidos
+
+        </h2>
+
+        <div class="pa-accesos">
+
+            <a href="{% url 'agregar_mascota' %}"
+               class="pa-acceso">
+
+                <i class="fas fa-plus-circle"></i>
+
+                Agregar mascota
+
+            </a>
+
+            <a href="{% url 'gestionar_mascotas' %}"
+               class="pa-acceso">
+
+                <i class="fas fa-paw"></i>
+
+                Administrar mascotas
+
+            </a>
+
+            <a href="{% url 'gestionar_solicitudes' %}"
+               class="pa-acceso">
+
+                <i class="fas fa-clipboard-check"></i>
+
+                Revisar solicitudes
+
+            </a>
+
+            <a href="{% url 'gestionar_usuarios' %}"
+               class="pa-acceso">
+
+                <i class="fas fa-users-cog"></i>
+
+                Administrar usuarios
+
+            </a>
+
+        </div>
+
+
+        <!-- =====================================
+             ÚLTIMAS MASCOTAS REGISTRADAS
+        ====================================== -->
+
+        <div class="pa-seccion">
+
+            <div class="pa-seccion-encabezado">
+
+                <h2>
+
+                    <i class="fas fa-paw"></i>
+
+                    Últimas mascotas registradas
+
+                </h2>
+
+                <a href="{% url 'gestionar_mascotas' %}"
+                   class="pa-enlace">
+
+                    Ver todas
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            {% if ultimas_mascotas %}
+
+                <div class="pa-tabla-contenedor">
+
+                    <table class="pa-tabla">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Mascota</th>
+
+                                <th>Especie</th>
+
+                                <th>Estado</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for mascota in ultimas_mascotas %}
+
+                                <tr>
+
+                                    <td>
+
+                                        <div class="pa-mascota">
+
+                                            {% if mascota.foto %}
+
+                                                <img
+                                                    src="{{ mascota.foto.url }}"
+                                                    alt="{{ mascota.nombre }}"
+                                                    class="pa-mascota-foto"
+                                                    loading="lazy"
+                                                >
+
+                                            {% else %}
+
+                                                <div class="pa-mascota-sin-foto">
+
+                                                    <i class="fas fa-paw"></i>
+
+                                                </div>
+
+                                            {% endif %}
+
+                                            {{ mascota.nombre }}
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ mascota.especie|capfirst }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {% if mascota.disponible %}
+
+                                            <span class="pa-estado disponible">
+
+                                                <i class="fas fa-check-circle"></i>
+
+                                                Disponible
+
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="pa-estado no-disponible">
+
+                                                <i class="fas fa-times-circle"></i>
+
+                                                No disponible
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="pa-vacio">
+
+                    <i class="fas fa-paw"></i>
+
+                    Todavía no hay mascotas registradas.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- =====================================
+             SOLICITUDES RECIENTES
+        ====================================== -->
+
+        <div class="pa-seccion">
+
+            <div class="pa-seccion-encabezado">
+
+                <h2>
+
+                    <i class="fas fa-heart"></i>
+
+                    Solicitudes de adopción recientes
+
+                </h2>
+
+                <a href="{% url 'gestionar_solicitudes' %}"
+                   class="pa-enlace">
+
+                    Ver todas
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            {% if ultimas_solicitudes %}
+
+                <div class="pa-tabla-contenedor">
+
+                    <table class="pa-tabla">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Usuario</th>
+
+                                <th>Mascota</th>
+
+                                <th>Estado</th>
+
+                                <th>Fecha</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for solicitud in ultimas_solicitudes %}
+
+                                <tr>
+
+                                    <td>
+
+                                        {{ solicitud.usuario.username }}
+
+                                    </td>
+
+                                    <td>
+
+                                        <strong>
+
+                                            {{ solicitud.mascota.nombre }}
+
+                                        </strong>
+
+                                    </td>
+
+                                    <td>
+
+                                        {% if solicitud.estado == 'Pendiente' %}
+
+                                            <span class="pa-estado pendiente">
+
+                                                <i class="fas fa-clock"></i>
+
+                                                Pendiente
+
+                                            </span>
+
+                                        {% elif solicitud.estado == 'Aprobada' %}
+
+                                            <span class="pa-estado aprobada">
+
+                                                <i class="fas fa-check-circle"></i>
+
+                                                Aprobada
+
+                                            </span>
+
+                                        {% elif solicitud.estado == 'Rechazada' %}
+
+                                            <span class="pa-estado rechazada">
+
+                                                <i class="fas fa-times-circle"></i>
+
+                                                Rechazada
+
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="pa-estado otro">
+
+                                                {{ solicitud.estado }}
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ solicitud.fecha|date:"d/m/Y" }}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="pa-vacio">
+
+                    <i class="fas fa-clipboard-list"></i>
+
+                    Todavía no hay solicitudes de adopción.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- =====================================
+             MENSAJE FINAL
+        ====================================== -->
+
+        <div class="pa-nota">
+
+            <i class="fas fa-heart"></i>
+
+            <span>
+
+                Gracias por contribuir a nuestra misión.
+                Cada acción que realizas desde este panel
+                ayuda a construir un futuro mejor para
+                nuestras mascotas.
+
+            </span>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+<!-- =====================================
+     NOTIFICACIONES DEL ADMINISTRADOR
+====================================== -->
+
+{% if user.is_superuser %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const notificacion = document.getElementById(
+        "paNotificacion"
+    );
+
+    const estado = document.getElementById(
+        "paMensajesEstado"
+    );
+
+    const icono = document.getElementById(
+        "paMensajesIcono"
+    );
+
+    const texto = document.getElementById(
+        "paMensajesTexto"
+    );
+
+
+    if (
+        !notificacion ||
+        !estado ||
+        !icono ||
+        !texto
+    ) {
+
+        return;
+
+    }
+
+
+    let consultando = false;
+
+
+    // =====================================
+    // MOSTRAR MENSAJES PENDIENTES
+    // =====================================
+
+    function mostrarPendientes(cantidad) {
+
+        notificacion.textContent =
+            cantidad > 99 ? "99+" : cantidad;
+
+        notificacion.hidden = cantidad === 0;
+
+
+        estado.classList.toggle(
+            "nuevos",
+            cantidad > 0
+        );
+
+
+        if (cantidad > 0) {
+
+            icono.className = "fas fa-bell";
+
+            texto.textContent =
+                cantidad +
+                (
+                    cantidad === 1
+                        ? " mensaje sin leer"
+                        : " mensajes sin leer"
+                );
+
+        } else {
+
+            icono.className =
+                "fas fa-check-circle";
+
+            texto.textContent =
+                "No tienes mensajes pendientes";
+
+        }
+
+    }
+
+
+    // =====================================
+    // CONSULTAR BANDEJA DE MENSAJES
+    // =====================================
+
+    async function consultarMensajes() {
+
+        if (
+            consultando ||
+            document.hidden
+        ) {
+
+            return;
+
+        }
+
+        consultando = true;
+
+
+        try {
+
+            const respuesta = await fetch(
+                "{% url 'bandeja_mensajes' %}",
+                {
+
+                    method: "GET",
+
+                    credentials: "same-origin",
+
+                    cache: "no-store"
+
+                }
+            );
+
+
+            if (!respuesta.ok) {
+
+                throw new Error(
+                    "No se pudo consultar la bandeja."
+                );
+
+            }
+
+
+            const html = await respuesta.text();
+
+
+            const documento = new DOMParser()
+                .parseFromString(
+                    html,
+                    "text/html"
+                );
+
+
+            const pendientes = documento.getElementById(
+                "hbTotalPendientes"
+            );
+
+
+            if (!pendientes) {
+
+                throw new Error(
+                    "No se encontró el contador de mensajes."
+                );
+
+            }
+
+
+            const valor =
+                pendientes.textContent.trim();
+
+
+            if (!/^\d+$/.test(valor)) {
+
+                throw new Error(
+                    "El contador de mensajes no es válido."
+                );
+
+            }
+
+
+            const cantidad = Number(valor);
+
+
+            if (
+                !Number.isSafeInteger(cantidad) ||
+                cantidad < 0
+            ) {
+
+                throw new Error(
+                    "Cantidad de mensajes inválida."
+                );
+
+            }
+
+
+            mostrarPendientes(cantidad);
+
+
+        } catch (error) {
+
+            notificacion.hidden = true;
+
+            estado.classList.remove("nuevos");
+
+            icono.className =
+                "fas fa-exclamation-circle";
+
+            texto.textContent =
+                "No se pudo actualizar. Reintentando...";
+
+        } finally {
+
+            consultando = false;
+
+        }
+
+    }
+
+
+    // =====================================
+    // INICIAR NOTIFICACIONES
+    // =====================================
+
+    consultarMensajes();
+
+
+    // Consultar mensajes cada cinco segundos.
+
+    const intervalo = setInterval(
+        consultarMensajes,
+        5000
+    );
+
+
+    // Actualizar al regresar a la pestaña.
+
+    document.addEventListener(
+        "visibilitychange",
+        function () {
+
+            if (!document.hidden) {
+
+                consultarMensajes();
+
+            }
+
+        }
+    );
+
+
+    // Detener las consultas al salir.
+
+    window.addEventListener(
+        "pagehide",
+        function () {
+
+            clearInterval(intervalo);
+
+        }
+    );
+
+
+    // Actualizar al regresar desde el historial.
+
+    window.addEventListener(
+        "pageshow",
+        function (evento) {
+
+            if (evento.persisted) {
+
+                window.location.reload();
+
+            }
+
+        }
+    );
+
+});
+
+</script>
+
+{% endif %}
+
+{% endblock %}

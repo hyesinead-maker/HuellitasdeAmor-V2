@@ -1,0 +1,1192 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}
+Registro | Huellitas de Amor
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* =====================================
+       REGISTRO - HUELLITAS DE AMOR
+    ===================================== */
+
+    .hr-pagina {
+        --hr-verde: #007f83;
+        --hr-oscuro: #193940;
+        --hr-crema: #f8f3e9;
+        --hr-dorado: #edb344;
+        --hr-gris: #687c80;
+        --hr-borde: #dce7e3;
+
+        background: var(--hr-crema);
+        padding: 50px 24px;
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hr-pagina * {
+        box-sizing: border-box;
+    }
+
+    .hr-contenedor {
+        width: 100%;
+        max-width: 1150px;
+        display: grid;
+        grid-template-columns: .9fr 1.1fr;
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(25,57,64,.09);
+        border: 1px solid var(--hr-borde);
+    }
+
+    /* =====================================
+       PORTADA IZQUIERDA
+    ===================================== */
+
+    .hr-portada {
+        position: relative;
+        min-height: 750px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 35px;
+        background: var(--hr-verde);
+        overflow: hidden;
+    }
+
+    .hr-portada img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .hr-portada::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to top,
+            rgba(0,65,69,.98),
+            rgba(0,65,69,.75) 25%,
+            rgba(0,65,69,.15) 65%,
+            transparent
+        );
+    }
+
+    .hr-portada-texto {
+        position: relative;
+        z-index: 2;
+        color: white;
+    }
+
+    .hr-portada-etiqueta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255,255,255,.18);
+        padding: 9px 15px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+    }
+
+    .hr-portada h2 {
+        font-family: Georgia, serif;
+        font-size: 38px;
+        line-height: 1.2;
+        margin: 20px 0 15px;
+        color: white;
+    }
+
+    .hr-portada h2 span {
+        color: var(--hr-dorado);
+    }
+
+    .hr-portada p {
+        color: #e4f3ef;
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    /* BENEFICIOS */
+
+    .hr-beneficios {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .hr-beneficio {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: white;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .hr-beneficio-icono {
+        width: 35px;
+        height: 35px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        background: rgba(255,255,255,.17);
+        color: var(--hr-dorado);
+        font-size: 15px;
+    }
+
+    /* =====================================
+       CONTENIDO DERECHO
+    ===================================== */
+
+    .hr-contenido {
+        padding: 40px 45px;
+        min-width: 0;
+    }
+
+    .hr-regresar {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--hr-verde);
+        text-decoration: none;
+        margin-bottom: 25px;
+    }
+
+    .hr-regresar:hover {
+        text-decoration: underline;
+    }
+
+    .hr-icono {
+        width: 60px;
+        height: 60px;
+        display: grid;
+        place-items: center;
+        background: #e1f1ed;
+        color: var(--hr-verde);
+        border-radius: 17px;
+        font-size: 27px;
+        margin-bottom: 18px;
+    }
+
+    .hr-etiqueta {
+        color: var(--hr-verde);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .hr-contenido h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(28px, 4vw, 38px);
+        line-height: 1.2;
+        color: var(--hr-oscuro);
+        margin: 12px 0;
+    }
+
+    .hr-contenido h1 span {
+        color: var(--hr-verde);
+    }
+
+    .hr-descripcion {
+        color: var(--hr-gris);
+        font-size: 14px;
+        line-height: 1.7;
+        margin: 0 0 20px;
+    }
+
+    .hr-linea {
+        width: 45px;
+        height: 4px;
+        border-radius: 10px;
+        background: var(--hr-dorado);
+        margin-bottom: 25px;
+    }
+
+    /* =====================================
+       FORMULARIO
+    ===================================== */
+
+    .hr-formulario {
+        width: 100%;
+        margin: 0;
+    }
+
+    .hr-campos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .hr-grupo {
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+
+    .hr-grupo-mitad {
+        grid-column: span 1;
+    }
+
+    .hr-grupo label {
+        display: block;
+        color: var(--hr-oscuro);
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 9px;
+    }
+
+    .hr-obligatorio {
+        color: #ce5265;
+        margin-left: 3px;
+    }
+
+    .hr-campo {
+        position: relative;
+        width: 100%;
+    }
+
+    .hr-campo input:not([type="checkbox"]):not([type="radio"]),
+    .hr-campo select,
+    .hr-campo textarea {
+        width: 100%;
+        min-height: 50px;
+        background: #f5f9f7;
+        border: 1px solid var(--hr-borde);
+        border-radius: 10px;
+        padding: 13px 15px;
+        font-family: inherit;
+        font-size: 14px;
+        color: var(--hr-oscuro);
+        transition: .2s;
+        margin: 0;
+    }
+
+    .hr-campo textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .hr-campo input::placeholder {
+        color: #91a09e;
+    }
+
+    .hr-campo input:focus,
+    .hr-campo select:focus,
+    .hr-campo textarea:focus {
+        outline: none;
+        background: white;
+        border-color: var(--hr-verde);
+        box-shadow: 0 0 0 3px rgba(0,127,131,.10);
+    }
+
+    .hr-campo.hr-campo-password input {
+        padding-right: 50px !important;
+    }
+
+    /* MOSTRAR CONTRASEÑA */
+
+    .hr-ver-password {
+        position: absolute;
+        top: 7px;
+        right: 8px;
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        border: none;
+        color: var(--hr-gris);
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 7px;
+    }
+
+    .hr-ver-password:hover {
+        color: var(--hr-verde);
+        background: #e1f1ed;
+    }
+
+    /* =====================================
+       TEXTOS DE AYUDA
+    ===================================== */
+
+    .hr-ayuda {
+        display: block;
+        color: var(--hr-gris);
+        font-size: 11px;
+        line-height: 1.7;
+        margin-top: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .hr-ayuda ul {
+        padding-left: 18px;
+        margin: 7px 0;
+    }
+
+    .hr-ayuda li {
+        margin-bottom: 4px;
+    }
+
+    .hr-nota-obligatorios {
+        font-size: 11px;
+        color: var(--hr-gris);
+        margin: 0 0 20px;
+    }
+
+    /* =====================================
+       ERRORES DEL FORMULARIO
+    ===================================== */
+
+    .hr-errores-generales {
+        background: #fff0f1;
+        border: 1px solid #f1ccd2;
+        border-radius: 10px;
+        padding: 15px;
+        color: #b63849;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    .hr-errores-generales p {
+        margin: 5px 0;
+    }
+
+    .hr-error-campo {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        color: #b63849;
+        font-size: 12px;
+        line-height: 1.6;
+        margin: 8px 0 0;
+    }
+
+    .hr-error-campo i {
+        margin-top: 3px;
+    }
+
+    .hr-grupo-error .hr-campo input,
+    .hr-grupo-error .hr-campo select,
+    .hr-grupo-error .hr-campo textarea {
+        border-color: #d96b7b;
+        background: #fff8f8;
+    }
+
+    /* =====================================
+       BOTONES
+    ===================================== */
+
+    .hr-boton {
+        width: 100%;
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 20px;
+        border: 1px solid var(--hr-verde);
+        border-radius: 10px;
+        background: var(--hr-verde);
+        color: white;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .hr-boton:hover {
+        background: #00666b;
+        color: white;
+        transform: translateY(-1px);
+    }
+
+    .hr-boton:focus-visible,
+    .hr-ver-password:focus-visible,
+    .hr-regresar:focus-visible {
+        outline: 3px solid var(--hr-dorado);
+        outline-offset: 3px;
+    }
+
+    .hr-boton-registro {
+        margin-top: 25px;
+    }
+
+    .hr-boton-secundario {
+        background: white;
+        border-color: var(--hr-borde);
+        color: var(--hr-verde);
+    }
+
+    .hr-boton-secundario:hover {
+        background: #e1f1ed;
+        color: var(--hr-verde);
+    }
+
+    .hr-separador {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--hr-gris);
+        font-size: 12px;
+        margin: 25px 0;
+    }
+
+    .hr-separador::before,
+    .hr-separador::after {
+        content: "";
+        height: 1px;
+        background: var(--hr-borde);
+        flex: 1;
+    }
+
+    /* =====================================
+       INFORMACIÓN DE SEGURIDAD
+    ===================================== */
+
+    .hr-seguridad {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: var(--hr-crema);
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 25px;
+        color: var(--hr-gris);
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .hr-seguridad i {
+        color: var(--hr-verde);
+        font-size: 17px;
+        margin-top: 3px;
+    }
+
+    /* =====================================
+       DISEÑO RESPONSIVO
+    ===================================== */
+
+    @media (max-width: 950px) {
+
+        .hr-contenido {
+            padding: 30px;
+        }
+
+        .hr-portada {
+            padding: 25px;
+        }
+
+        .hr-portada h2 {
+            font-size: 31px;
+        }
+
+    }
+
+    @media (max-width: 750px) {
+
+        .hr-pagina {
+            padding: 25px 15px;
+        }
+
+        .hr-contenedor {
+            grid-template-columns: 1fr;
+        }
+
+        .hr-portada {
+            min-height: 320px;
+            padding: 25px;
+        }
+
+        .hr-portada img {
+            object-position: center 40%;
+        }
+
+        .hr-portada h2 {
+            font-size: 28px;
+            margin: 12px 0 8px;
+        }
+
+        .hr-portada p {
+            font-size: 12px;
+        }
+
+        .hr-beneficios {
+            display: none;
+        }
+
+        .hr-contenido {
+            padding: 30px 24px;
+        }
+
+    }
+
+    @media (max-width: 450px) {
+
+        .hr-contenido {
+            padding: 25px 18px;
+        }
+
+        .hr-portada {
+            min-height: 260px;
+        }
+
+        .hr-portada h2 {
+            font-size: 25px;
+        }
+
+        .hr-campos {
+            grid-template-columns: 1fr;
+        }
+
+        .hr-grupo-mitad {
+            grid-column: 1 / -1;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .hr-pagina * {
+            transition: none !important;
+        }
+
+    }
+
+</style>
+
+
+
+<!-- =====================================
+     PÁGINA DE REGISTRO
+====================================== -->
+
+<section class="hr-pagina">
+
+    <div class="hr-contenedor">
+
+        <!-- PORTADA IZQUIERDA -->
+
+        <div class="hr-portada">
+
+            <img
+                src="{% static 'mascotas/img/portada-huellitas.jpg' %}"
+                alt="Perro y gato esperando una familia"
+            >
+
+            <div class="hr-portada-texto">
+
+                <span class="hr-portada-etiqueta">
+
+                    <i class="fas fa-paw"></i>
+
+                    HUELLITAS DE AMOR
+
+                </span>
+
+                <h2>
+
+                    Un pequeño paso,
+                    una gran <span>huella.</span>
+
+                </h2>
+
+                <p>
+
+                    Únete a nuestra comunidad y descubre
+                    cómo puedes transformar la vida de
+                    una mascota que necesita un hogar.
+
+                </p>
+
+
+                <!-- BENEFICIOS -->
+
+                <div class="hr-beneficios">
+
+                    <div class="hr-beneficio">
+
+                        <div class="hr-beneficio-icono">
+
+                            <i class="fas fa-heart"></i>
+
+                        </div>
+
+                        Guarda tus mascotas favoritas.
+
+                    </div>
+
+
+                    <div class="hr-beneficio">
+
+                        <div class="hr-beneficio-icono">
+
+                            <i class="fas fa-home"></i>
+
+                        </div>
+
+                        Solicita y da seguimiento a tus adopciones.
+
+                    </div>
+
+
+                    <div class="hr-beneficio">
+
+                        <div class="hr-beneficio-icono">
+
+                            <i class="fas fa-comments"></i>
+
+                        </div>
+
+                        Comunícate directamente con nuestro equipo.
+
+                    </div>
+
+
+                    <div class="hr-beneficio">
+
+                        <div class="hr-beneficio-icono">
+
+                            <i class="fas fa-star"></i>
+
+                        </div>
+
+                        Comparte tu experiencia con la comunidad.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTENIDO DERECHO -->
+
+        <div class="hr-contenido">
+
+            <a href="{% url 'inicio' %}"
+               class="hr-regresar">
+
+                <i class="fas fa-arrow-left"></i>
+
+                Volver al inicio
+
+            </a>
+
+
+            <!-- ENCABEZADO -->
+
+            <div class="hr-icono">
+
+                <i class="fas fa-paw"></i>
+
+            </div>
+
+            <span class="hr-etiqueta">
+
+                COMIENZA UNA NUEVA HISTORIA
+
+            </span>
+
+            <h1>
+
+                ¡Únete a nuestra <span>comunidad!</span>
+
+            </h1>
+
+            <p class="hr-descripcion">
+
+                Crea tu cuenta y comienza a formar parte
+                de Huellitas de Amor.
+
+            </p>
+
+            <div class="hr-linea"></div>
+
+
+            <!-- FORMULARIO DE REGISTRO -->
+
+            <form method="POST"
+                  class="hr-formulario"
+                  id="hr-formulario">
+
+                {% csrf_token %}
+
+
+                <!-- ERRORES GENERALES -->
+
+                {% if formulario.non_field_errors %}
+
+                    <div class="hr-errores-generales"
+                         role="alert">
+
+                        <strong>
+
+                            <i class="fas fa-exclamation-circle"></i>
+
+                            Revisa la siguiente información:
+
+                        </strong>
+
+                        {% for error in formulario.non_field_errors %}
+
+                            <p>{{ error }}</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <p class="hr-nota-obligatorios">
+
+                    Los campos marcados con
+
+                    <span class="hr-obligatorio">*</span>
+
+                    son obligatorios.
+
+                </p>
+
+
+                <!-- CAMPOS OCULTOS -->
+
+                {% for campo in formulario.hidden_fields %}
+
+                    {{ campo }}
+
+                    {% for error in campo.errors %}
+
+                        <p class="hr-error-campo"
+                           role="alert">
+
+                            <i class="fas fa-exclamation-circle"></i>
+
+                            {{ error }}
+
+                        </p>
+
+                    {% endfor %}
+
+                {% endfor %}
+
+
+                <!-- CAMPOS VISIBLES -->
+
+                <div class="hr-campos">
+
+                    {% for campo in formulario.visible_fields %}
+
+                        <div class="hr-grupo
+                            {% if campo.name == 'first_name' or campo.name == 'last_name' %}
+                                hr-grupo-mitad
+                            {% endif %}
+                            {% if campo.errors %}
+                                hr-grupo-error
+                            {% endif %}">
+
+                            <label for="{{ campo.id_for_label }}">
+
+                                {{ campo.label }}
+
+                                {% if campo.field.required %}
+
+                                    <span
+                                        class="hr-obligatorio"
+                                        aria-hidden="true"
+                                    >
+                                        *
+                                    </span>
+
+                                {% endif %}
+
+                            </label>
+
+
+                            <!-- CAMPO DE DJANGO -->
+
+                            <div class="hr-campo">
+
+                                {{ campo }}
+
+                            </div>
+
+
+                            <!-- TEXTO DE AYUDA -->
+
+                            {% if campo.help_text %}
+
+                                <div
+                                    class="hr-ayuda"
+                                    id="{{ campo.id_for_label }}_helptext"
+                                >
+
+                                    {{ campo.help_text|safe }}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <!-- ERRORES DEL CAMPO -->
+
+                            {% if campo.errors %}
+
+                                <div id="{{ campo.id_for_label }}_error">
+
+                                    {% for error in campo.errors %}
+
+                                        <p class="hr-error-campo"
+                                           role="alert">
+
+                                            <i class="fas fa-exclamation-circle"></i>
+
+                                            {{ error }}
+
+                                        </p>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- BOTÓN DE REGISTRO -->
+
+                <button
+                    type="submit"
+                    class="hr-boton hr-boton-registro"
+                >
+
+                    <i class="fas fa-user-plus"></i>
+
+                    Crear mi cuenta
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- INICIO DE SESIÓN -->
+
+            <div class="hr-separador">
+
+                ¿Ya tienes una cuenta?
+
+            </div>
+
+            <a href="{% url 'login' %}"
+               class="hr-boton hr-boton-secundario">
+
+                <i class="fas fa-sign-in-alt"></i>
+
+                Iniciar sesión
+
+            </a>
+
+
+            <!-- INFORMACIÓN DE SEGURIDAD -->
+
+            <div class="hr-seguridad">
+
+                <i class="fas fa-shield-alt"></i>
+
+                <span>
+
+                    Utiliza una contraseña segura y evita
+                    compartir tus datos de acceso con
+                    otras personas.
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FUNCIONALIDADES DEL REGISTRO
+====================================== -->
+
+<script>
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            const formulario = document.getElementById(
+                "hr-formulario"
+            );
+
+            if (!formulario) {
+                return;
+            }
+
+
+            // =====================================
+            // PERSONALIZAR CAMPOS DE DJANGO
+            // =====================================
+
+            const configuracionCampos = {
+
+                first_name: {
+                    placeholder: "Escribe tu nombre",
+                    autocomplete: "given-name"
+                },
+
+                last_name: {
+                    placeholder: "Escribe tus apellidos",
+                    autocomplete: "family-name"
+                },
+
+                username: {
+                    placeholder: "Elige un nombre de usuario",
+                    autocomplete: "username"
+                },
+
+                email: {
+                    placeholder: "ejemplo@correo.com",
+                    autocomplete: "email"
+                },
+
+                telefono: {
+                    placeholder: "Escribe tu teléfono",
+                    autocomplete: "tel"
+                },
+
+                password1: {
+                    placeholder: "Crea una contraseña",
+                    autocomplete: "new-password"
+                },
+
+                password2: {
+                    placeholder: "Confirma tu contraseña",
+                    autocomplete: "new-password"
+                }
+
+            };
+
+
+            Object.entries(configuracionCampos).forEach(
+                function ([nombre, configuracion]) {
+
+                    const campo = formulario.querySelector(
+                        '[name="' + nombre + '"]'
+                    );
+
+                    if (campo) {
+
+                        campo.setAttribute(
+                            "placeholder",
+                            configuracion.placeholder
+                        );
+
+                        campo.setAttribute(
+                            "autocomplete",
+                            configuracion.autocomplete
+                        );
+
+                    }
+
+                }
+            );
+
+
+            // =====================================
+            // MOSTRAR Y OCULTAR CONTRASEÑAS
+            // =====================================
+
+            const contrasenas = formulario.querySelectorAll(
+                'input[type="password"]'
+            );
+
+
+            contrasenas.forEach(function (campo) {
+
+                const contenedor = campo.closest(
+                    ".hr-campo"
+                );
+
+                if (!contenedor) {
+                    return;
+                }
+
+                contenedor.classList.add(
+                    "hr-campo-password"
+                );
+
+
+                const boton = document.createElement(
+                    "button"
+                );
+
+                boton.type = "button";
+
+                boton.className = "hr-ver-password";
+
+                boton.title = "Mostrar contraseña";
+
+                boton.setAttribute(
+                    "aria-label",
+                    "Mostrar contraseña"
+                );
+
+                boton.setAttribute(
+                    "aria-pressed",
+                    "false"
+                );
+
+                if (campo.id) {
+
+                    boton.setAttribute(
+                        "aria-controls",
+                        campo.id
+                    );
+
+                }
+
+
+                const icono = document.createElement(
+                    "i"
+                );
+
+                icono.className = "fas fa-eye";
+
+                icono.setAttribute(
+                    "aria-hidden",
+                    "true"
+                );
+
+                boton.appendChild(icono);
+
+                contenedor.appendChild(boton);
+
+
+                boton.addEventListener(
+                    "click",
+                    function () {
+
+                        const mostrar =
+                            campo.type === "password";
+
+                        campo.type = mostrar
+                            ? "text"
+                            : "password";
+
+                        icono.className = mostrar
+                            ? "fas fa-eye-slash"
+                            : "fas fa-eye";
+
+                        boton.title = mostrar
+                            ? "Ocultar contraseña"
+                            : "Mostrar contraseña";
+
+                        boton.setAttribute(
+                            "aria-label",
+                            mostrar
+                                ? "Ocultar contraseña"
+                                : "Mostrar contraseña"
+                        );
+
+                        boton.setAttribute(
+                            "aria-pressed",
+                            String(mostrar)
+                        );
+
+                    }
+                );
+
+            });
+
+
+            // =====================================
+            // ACCESIBILIDAD DE CAMPOS CON ERRORES
+            // =====================================
+
+            const gruposError = formulario.querySelectorAll(
+                ".hr-grupo-error"
+            );
+
+            gruposError.forEach(function (grupo) {
+
+                const campo = grupo.querySelector(
+                    "input, select, textarea"
+                );
+
+                if (campo) {
+
+                    campo.setAttribute(
+                        "aria-invalid",
+                        "true"
+                    );
+
+                    const error = document.getElementById(
+                        campo.id + "_error"
+                    );
+
+                    if (error) {
+
+                        const referencias = (
+                            campo.getAttribute(
+                                "aria-describedby"
+                            ) || ""
+                        ).split(/\s+/).filter(Boolean);
+
+                        if (!referencias.includes(error.id)) {
+
+                            referencias.push(error.id);
+
+                        }
+
+                        campo.setAttribute(
+                            "aria-describedby",
+                            referencias.join(" ")
+                        );
+
+                    }
+
+                }
+
+            });
+
+        }
+    );
+
+</script>
+
+{% endblock %}

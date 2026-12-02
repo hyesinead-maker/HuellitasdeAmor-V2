@@ -1,0 +1,1504 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}
+Nosotros | Huellitas de Amor
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .ha-nosotros {
+        --turquesa: #007e85;
+        --oscuro: #183b42;
+        --crema: #f6f1e7;
+        --dorado: #edb548;
+        --texto: #61777b;
+        --borde: #d8e6e3;
+
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 35px 25px 70px;
+        color: var(--oscuro);
+    }
+
+    .ha-nosotros * {
+        box-sizing: border-box;
+    }
+
+    .ha-nosotros h1,
+    .ha-nosotros h2,
+    .ha-nosotros h3 {
+        font-family: Georgia, 'Times New Roman', serif;
+        color: var(--oscuro);
+        line-height: 1.2;
+    }
+
+    .ha-nosotros h1 span,
+    .ha-nosotros h2 span {
+        color: var(--turquesa);
+    }
+
+    .ha-nosotros p {
+        color: var(--texto);
+        font-size: 15px;
+        line-height: 1.85;
+    }
+
+    .ha-etiqueta {
+        display: inline-block;
+        color: var(--turquesa);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+    }
+
+    /* PORTADA INSTITUCIONAL */
+
+    .ha-portada {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        background: var(--crema);
+        border-radius: 25px;
+        overflow: hidden;
+        min-height: 440px;
+    }
+
+    .ha-portada-texto {
+        padding: 55px;
+    }
+
+    .ha-portada h1 {
+        font-size: clamp(36px, 4vw, 57px);
+        margin: 0 0 22px;
+    }
+
+    .ha-portada p {
+        max-width: 530px;
+        margin-bottom: 28px;
+    }
+
+    .ha-portada-imagen {
+        position: relative;
+        height: 100%;
+        min-height: 440px;
+        overflow: hidden;
+        border-radius: 160px 0 0 160px;
+    }
+
+    .ha-portada-imagen img {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .ha-frase-imagen {
+        position: absolute;
+        bottom: 25px;
+        right: 25px;
+        background: white;
+        color: var(--turquesa);
+        padding: 15px 20px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 700;
+        box-shadow: 0 8px 25px rgba(0,0,0,.10);
+    }
+
+    /* BOTONES */
+
+    .ha-botones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .ha-boton {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 9px;
+        background: var(--turquesa);
+        color: white;
+        padding: 14px 22px;
+        border: 1px solid var(--turquesa);
+        border-radius: 9px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        transition: .25s;
+    }
+
+    .ha-boton:hover {
+        background: #00666d;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .ha-boton-secundario {
+        background: white;
+        color: var(--turquesa);
+        border-color: var(--borde);
+    }
+
+    .ha-boton-secundario:hover {
+        background: #e0efec;
+        color: var(--turquesa);
+    }
+
+    /* PRINCIPIOS */
+
+    .ha-principios {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 15px;
+        padding: 25px;
+        margin-top: 22px;
+    }
+
+    .ha-principio {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .ha-icono {
+        width: 53px;
+        height: 53px;
+        min-width: 53px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 13px;
+        background: #deefeb;
+        color: var(--turquesa);
+        font-size: 23px;
+    }
+
+    .ha-principio strong {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+
+    .ha-principio small {
+        color: var(--texto);
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    /* SECCIONES */
+
+    .ha-seccion {
+        margin-top: 75px;
+    }
+
+    .ha-encabezado {
+        max-width: 760px;
+        margin-bottom: 30px;
+    }
+
+    .ha-encabezado h2 {
+        font-size: clamp(28px, 3vw, 38px);
+        margin: 0 0 14px;
+    }
+
+    .ha-linea {
+        width: 48px;
+        height: 4px;
+        background: var(--dorado);
+        border-radius: 5px;
+        margin: 16px 0;
+    }
+
+    .ha-centro {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .ha-centro .ha-linea {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* HISTORIA */
+
+    .ha-historia {
+        display: grid;
+        grid-template-columns: 1.1fr .9fr;
+        gap: 45px;
+        align-items: center;
+    }
+
+    .ha-historia h2 {
+        font-size: clamp(28px, 3vw, 39px);
+        margin: 0 0 20px;
+    }
+
+    .ha-historia-tarjeta {
+        background: var(--turquesa);
+        border-radius: 22px;
+        padding: 45px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .ha-historia-tarjeta > i {
+        font-size: 65px;
+        color: #a5d7d2;
+        margin-bottom: 25px;
+    }
+
+    .ha-historia-tarjeta h3 {
+        color: white;
+        font-size: 32px;
+        margin: 0 0 18px;
+    }
+
+    .ha-historia-tarjeta p {
+        color: #e3f6f3;
+        margin-bottom: 0;
+    }
+
+    /* PROBLEMÁTICA Y SOLUCIÓN */
+
+    .ha-problema-solucion {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .ha-problema,
+    .ha-solucion {
+        padding: 35px;
+        border-radius: 18px;
+        border: 1px solid var(--borde);
+    }
+
+    .ha-problema {
+        background: #fcf6eb;
+    }
+
+    .ha-solucion {
+        background: #e7f3ef;
+    }
+
+    .ha-problema h3,
+    .ha-solucion h3 {
+        font-size: 27px;
+        margin: 18px 0;
+    }
+
+    .ha-lista {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0 0;
+    }
+
+    .ha-lista li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(0,0,0,.07);
+        font-size: 14px;
+        line-height: 1.65;
+        color: var(--oscuro);
+    }
+
+    .ha-lista li:last-child {
+        border-bottom: none;
+    }
+
+    .ha-lista i {
+        margin-top: 4px;
+        color: var(--turquesa);
+    }
+
+    .ha-problema .ha-lista i {
+        color: #b18129;
+    }
+
+    /* MISIÓN Y VISIÓN */
+
+    .ha-mision-vision {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .ha-institucional {
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 18px;
+        padding: 35px;
+        border-top: 4px solid var(--turquesa);
+    }
+
+    .ha-institucional:last-child {
+        border-top-color: var(--dorado);
+    }
+
+    .ha-institucional h3 {
+        font-size: 28px;
+        margin: 20px 0 12px;
+    }
+
+    /* OBJETIVOS */
+
+    .ha-objetivos {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .ha-objetivo {
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 15px;
+        padding: 25px;
+    }
+
+    .ha-numero {
+        min-width: 43px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #deefeb;
+        color: var(--turquesa);
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .ha-objetivo h3 {
+        font-family: inherit;
+        font-size: 16px;
+        margin: 3px 0 9px;
+    }
+
+    .ha-objetivo p {
+        font-size: 13px;
+        margin: 0;
+    }
+
+    /* VALORES */
+
+    .ha-valores {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .ha-valor {
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 18px;
+        padding: 30px 22px;
+        text-align: center;
+        transition: .25s;
+    }
+
+    .ha-valor:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0,0,0,.06);
+    }
+
+    .ha-valor .ha-icono {
+        margin: 0 auto 20px;
+    }
+
+    .ha-valor h3 {
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .ha-valor p {
+        font-size: 13px;
+        margin-bottom: 0;
+    }
+
+    /* IMPACTO SOCIAL Y TECNOLÓGICO */
+
+    .ha-impacto {
+        background: var(--crema);
+        border-radius: 22px;
+        padding: 40px;
+    }
+
+    .ha-impacto-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .ha-impacto-tarjeta {
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 15px;
+        padding: 30px;
+    }
+
+    .ha-impacto-tarjeta h3 {
+        font-size: 25px;
+        margin: 20px 0 12px;
+    }
+
+    /* PARTICIPACIÓN */
+
+    .ha-participacion {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+    }
+
+    .ha-participar {
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 18px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ha-participar h3 {
+        font-size: 24px;
+        margin: 20px 0 12px;
+    }
+
+    .ha-participar p {
+        font-size: 14px;
+        flex: 1;
+    }
+
+    .ha-participar a {
+        color: var(--turquesa);
+        font-weight: 700;
+        font-size: 13px;
+        text-decoration: none;
+        margin-top: 12px;
+    }
+
+    /* BANNER FINAL */
+
+    .ha-banner-final {
+        background: var(--turquesa);
+        border-radius: 22px;
+        padding: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+    }
+
+    .ha-banner-final h2 {
+        color: white;
+        font-size: clamp(25px, 3vw, 35px);
+        margin: 0 0 12px;
+    }
+
+    .ha-banner-final p {
+        color: #e0f4f2;
+        margin: 0;
+    }
+
+    .ha-boton-dorado {
+        background: var(--dorado);
+        border-color: var(--dorado);
+        color: #183b42;
+        flex-shrink: 0;
+    }
+
+    .ha-boton-dorado:hover {
+        background: #f5c96e;
+        color: #183b42;
+    }
+
+    /* DISEÑO RESPONSIVO */
+
+    @media (max-width: 1000px) {
+
+        .ha-portada-texto {
+            padding: 35px;
+        }
+
+        .ha-valores {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .ha-principios {
+            gap: 15px;
+        }
+
+        .ha-principio {
+            flex-direction: column;
+            text-align: center;
+        }
+
+    }
+
+    @media (max-width: 760px) {
+
+        .ha-nosotros {
+            padding: 20px 15px 45px;
+        }
+
+        .ha-portada,
+        .ha-historia,
+        .ha-problema-solucion,
+        .ha-mision-vision,
+        .ha-objetivos,
+        .ha-impacto-grid,
+        .ha-participacion {
+            grid-template-columns: 1fr;
+        }
+
+        .ha-portada-texto {
+            padding: 35px 25px;
+        }
+
+        .ha-portada-imagen {
+            min-height: 300px;
+            border-radius: 80px 80px 0 0;
+        }
+
+        .ha-seccion {
+            margin-top: 45px;
+        }
+
+        .ha-impacto {
+            padding: 22px;
+        }
+
+        .ha-banner-final {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 30px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .ha-principios,
+        .ha-valores {
+            grid-template-columns: 1fr;
+        }
+
+        .ha-principio {
+            flex-direction: row;
+            text-align: left;
+        }
+
+        .ha-botones,
+        .ha-boton {
+            width: 100%;
+        }
+
+        .ha-historia-tarjeta,
+        .ha-problema,
+        .ha-solucion,
+        .ha-institucional {
+            padding: 25px;
+        }
+
+    }
+
+</style>
+
+
+<div class="ha-nosotros">
+
+    <!-- ======================================
+         PORTADA INSTITUCIONAL
+    ======================================= -->
+
+    <section class="ha-portada">
+
+        <div class="ha-portada-texto">
+
+            <span class="ha-etiqueta">
+                Nuestra esencia · Nuestro propósito
+            </span>
+
+            <h1>
+                Unidos por las huellitas,
+                <span>movidos por el amor.</span>
+            </h1>
+
+            <p>
+                Somos una plataforma digital comprometida
+                con el bienestar animal, creada para conectar
+                mascotas que necesitan un hogar con personas
+                dispuestas a brindarles una segunda oportunidad.
+            </p>
+
+            <div class="ha-botones">
+
+                <a href="#nuestra-historia"
+                   class="ha-boton">
+
+                    <i class="fas fa-heart"></i>
+                    Conoce nuestra historia
+
+                </a>
+
+                <a href="{% url 'catalogo' %}"
+                   class="ha-boton ha-boton-secundario">
+
+                    <i class="fas fa-paw"></i>
+                    Encontrar una mascota
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="ha-portada-imagen">
+
+            <img
+                src="{% static 'mascotas/img/Perros-y-gatos.png' %}"
+                alt="Perro y gato que representan el bienestar animal"
+            >
+
+            <div class="ha-frase-imagen">
+
+                <i class="fas fa-heart"></i>
+                Cada vida merece una oportunidad
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         PRINCIPIOS DE LA PLATAFORMA
+    ======================================= -->
+
+    <section class="ha-principios">
+
+        <div class="ha-principio">
+
+            <div class="ha-icono">
+                <i class="fas fa-home"></i>
+            </div>
+
+            <div>
+                <strong>Hogares responsables</strong>
+                <small>Adopciones con compromiso y amor.</small>
+            </div>
+
+        </div>
+
+        <div class="ha-principio">
+
+            <div class="ha-icono">
+                <i class="fas fa-heart"></i>
+            </div>
+
+            <div>
+                <strong>Bienestar animal</strong>
+                <small>Respeto y cuidado para cada mascota.</small>
+            </div>
+
+        </div>
+
+        <div class="ha-principio">
+
+            <div class="ha-icono">
+                <i class="fas fa-laptop"></i>
+            </div>
+
+            <div>
+                <strong>Tecnología con propósito</strong>
+                <small>Soluciones digitales para ayudar.</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         NUESTRA HISTORIA
+    ======================================= -->
+
+    <section class="ha-seccion ha-historia"
+             id="nuestra-historia">
+
+        <div>
+
+            <span class="ha-etiqueta">
+                Conoce quiénes somos
+            </span>
+
+            <h2>
+                Una iniciativa que nace
+                <span>del amor por los animales.</span>
+            </h2>
+
+            <div class="ha-linea"></div>
+
+            <p>
+                Huellitas de Amor surge como una iniciativa
+                tecnológica y social orientada a facilitar
+                la adopción responsable de mascotas.
+            </p>
+
+            <p>
+                Reconocemos que muchos animales necesitan
+                un hogar seguro y que las personas interesadas
+                en adoptar no siempre cuentan con herramientas
+                accesibles para encontrar una mascota y conocer
+                el proceso de adopción.
+            </p>
+
+            <p>
+                Por ello, desarrollamos un espacio digital
+                donde es posible consultar mascotas, conocer
+                sus características, guardar favoritos,
+                enviar solicitudes de adopción y mantener
+                comunicación con el equipo administrador.
+            </p>
+
+            <p>
+                Nuestro propósito es utilizar la tecnología
+                como un puente entre los animales que necesitan
+                una oportunidad y las familias que desean
+                ofrecerles una vida digna.
+            </p>
+
+        </div>
+
+        <article class="ha-historia-tarjeta">
+
+            <i class="fas fa-paw"></i>
+
+            <h3>
+                No somos solamente un catálogo
+                de mascotas.
+            </h3>
+
+            <p>
+                Somos una plataforma que busca acompañar
+                a las personas durante el proceso de adopción,
+                desde la búsqueda de su compañero ideal
+                hasta el seguimiento de su solicitud.
+            </p>
+
+        </article>
+
+    </section>
+
+
+    <!-- ======================================
+         PROBLEMÁTICA Y SOLUCIÓN
+    ======================================= -->
+
+    <section class="ha-seccion">
+
+        <div class="ha-encabezado ha-centro">
+
+            <span class="ha-etiqueta">
+                El motivo de nuestro proyecto
+            </span>
+
+            <h2>
+                Una problemática real,
+                <span>una solución digital.</span>
+            </h2>
+
+            <div class="ha-linea"></div>
+
+            <p>
+                Buscamos contribuir a la solución del abandono
+                animal mediante herramientas que faciliten
+                adopciones informadas y responsables.
+            </p>
+
+        </div>
+
+        <div class="ha-problema-solucion">
+
+            <article class="ha-problema">
+
+                <div class="ha-icono">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+
+                <h3>La problemática</h3>
+
+                <p>
+                    El abandono animal representa un problema
+                    social que afecta la seguridad, la salud
+                    y la calidad de vida de numerosas mascotas.
+                </p>
+
+                <ul class="ha-lista">
+
+                    <li>
+                        <i class="fas fa-times-circle"></i>
+                        Animales que carecen de un hogar seguro.
+                    </li>
+
+                    <li>
+                        <i class="fas fa-times-circle"></i>
+                        Dificultad para encontrar mascotas
+                        disponibles para adopción.
+                    </li>
+
+                    <li>
+                        <i class="fas fa-times-circle"></i>
+                        Información dispersa sobre las
+                        características de los animales.
+                    </li>
+
+                    <li>
+                        <i class="fas fa-times-circle"></i>
+                        Falta de seguimiento en los procesos
+                        de adopción.
+                    </li>
+
+                    <li>
+                        <i class="fas fa-times-circle"></i>
+                        Adopciones impulsivas sin considerar
+                        las responsabilidades que implican.
+                    </li>
+
+                </ul>
+
+            </article>
+
+            <article class="ha-solucion">
+
+                <div class="ha-icono">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+
+                <h3>Nuestra solución</h3>
+
+                <p>
+                    Huellitas de Amor integra herramientas
+                    digitales que organizan y facilitan
+                    el proceso de adopción responsable.
+                </p>
+
+                <ul class="ha-lista">
+
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Catálogo de mascotas con información
+                        detallada y filtros de búsqueda.
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Sistema personalizado de mascotas
+                        favoritas.
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Solicitudes de adopción con revisión
+                        administrativa.
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Consulta del estado de las solicitudes
+                        desde una cuenta personal.
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Comunicación entre usuarios y
+                        administradores para resolver dudas.
+                    </li>
+
+                </ul>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         MISIÓN Y VISIÓN
+    ======================================= -->
+
+    <section class="ha-seccion">
+
+        <div class="ha-encabezado">
+
+            <span class="ha-etiqueta">
+                Nuestra identidad
+            </span>
+
+            <h2>
+                El propósito que
+                <span>nos impulsa.</span>
+            </h2>
+
+            <div class="ha-linea"></div>
+
+        </div>
+
+        <div class="ha-mision-vision">
+
+            <article class="ha-institucional">
+
+                <div class="ha-icono">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+
+                <h3>Nuestra misión</h3>
+
+                <p>
+                    Facilitar la adopción responsable de
+                    mascotas mediante una plataforma digital
+                    accesible, organizada y funcional que
+                    permita conectar animales con familias
+                    comprometidas con su cuidado.
+                </p>
+
+                <p>
+                    Promovemos el respeto, la empatía y la
+                    responsabilidad hacia los animales,
+                    ofreciendo herramientas para tomar
+                    decisiones informadas.
+                </p>
+
+            </article>
+
+            <article class="ha-institucional">
+
+                <div class="ha-icono">
+                    <i class="fas fa-eye"></i>
+                </div>
+
+                <h3>Nuestra visión</h3>
+
+                <p>
+                    Consolidarnos como una plataforma digital
+                    de referencia en la promoción de la
+                    adopción responsable y el bienestar animal.
+                </p>
+
+                <p>
+                    Aspiramos a construir una comunidad
+                    consciente y solidaria que utilice la
+                    tecnología para contribuir a disminuir
+                    el abandono y mejorar la calidad de vida
+                    de las mascotas.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         OBJETIVOS DEL PROYECTO
+    ======================================= -->
+
+    <section class="ha-seccion">
+
+        <div class="ha-encabezado ha-centro">
+
+            <span class="ha-etiqueta">
+                Nuestro camino
+            </span>
+
+            <h2>
+                Objetivos que
+                <span>transforman vidas.</span>
+            </h2>
+
+            <div class="ha-linea"></div>
+
+            <p>
+                Cada funcionalidad de nuestra plataforma
+                responde a una necesidad del proceso
+                de adopción.
+            </p>
+
+        </div>
+
+        <div class="ha-objetivos">
+
+            <article class="ha-objetivo">
+
+                <div class="ha-numero">01</div>
+
+                <div>
+
+                    <h3>Facilitar la búsqueda de mascotas</h3>
+
+                    <p>
+                        Permitir que los usuarios encuentren
+                        animales de acuerdo con sus características
+                        y las condiciones de su hogar.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="ha-objetivo">
+
+                <div class="ha-numero">02</div>
+
+                <div>
+
+                    <h3>Promover adopciones responsables</h3>
+
+                    <p>
+                        Brindar información sobre los cuidados,
+                        responsabilidades y compromisos que
+                        implica adoptar una mascota.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="ha-objetivo">
+
+                <div class="ha-numero">03</div>
+
+                <div>
+
+                    <h3>Organizar las solicitudes</h3>
+
+                    <p>
+                        Facilitar el registro, revisión,
+                        aprobación, rechazo y seguimiento
+                        de las solicitudes de adopción.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="ha-objetivo">
+
+                <div class="ha-numero">04</div>
+
+                <div>
+
+                    <h3>Mejorar la comunicación</h3>
+
+                    <p>
+                        Ofrecer un canal de mensajería para
+                        resolver dudas entre usuarios y
+                        administradores.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="ha-objetivo">
+
+                <div class="ha-numero">05</div>
+
+                <div>
+
+                    <h3>Personalizar la experiencia</h3>
+
+                    <p>
+                        Permitir que cada usuario administre
+                        su perfil, mascotas favoritas,
+                        solicitudes y reseñas.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="ha-objetivo">
+
+                <div class="ha-numero">06</div>
+
+                <div>
+
+                    <h3>Construir una comunidad consciente</h3>
+
+                    <p>
+                        Fomentar la participación y el intercambio
+                        de experiencias relacionadas con el
+                        bienestar y la adopción animal.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         VALORES
+    ======================================= -->
+
+    <section class="ha-seccion">
+
+        <div class="ha-encabezado ha-centro">
+
+            <span class="ha-etiqueta">
+                Nuestros principios
+            </span>
+
+            <h2>
+                Valores que
+                <span>nos representan.</span>
+            </h2>
+
+            <div class="ha-linea"></div>
+
+            <p>
+                Nuestra identidad está construida sobre
+                el respeto y el compromiso con los animales.
+            </p>
+
+        </div>
+
+        <div class="ha-valores">
+
+            <article class="ha-valor">
+
+                <div class="ha-icono">
+                    <i class="fas fa-heart"></i>
+                </div>
+
+                <h3>Empatía</h3>
+
+                <p>
+                    Reconocemos las necesidades de cada
+                    animal y promovemos un trato lleno
+                    de cariño y comprensión.
+                </p>
+
+            </article>
+
+            <article class="ha-valor">
+
+                <div class="ha-icono">
+                    <i class="fas fa-handshake"></i>
+                </div>
+
+                <h3>Responsabilidad</h3>
+
+                <p>
+                    Impulsamos el compromiso de cuidar
+                    a las mascotas durante todas las
+                    etapas de su vida.
+                </p>
+
+            </article>
+
+            <article class="ha-valor">
+
+                <div class="ha-icono">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+
+                <h3>Respeto</h3>
+
+                <p>
+                    Promovemos la protección, la dignidad
+                    y el bienestar de todos los animales.
+                </p>
+
+            </article>
+
+            <article class="ha-valor">
+
+                <div class="ha-icono">
+                    <i class="fas fa-users"></i>
+                </div>
+
+                <h3>Compromiso</h3>
+
+                <p>
+                    Buscamos construir una comunidad
+                    solidaria que participe activamente
+                    en la adopción responsable.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         IMPACTO SOCIAL Y TECNOLÓGICO
+    ======================================= -->
+
+    <section class="ha-seccion ha-impacto">
+
+        <div class="ha-encabezado ha-centro">
+
+            <span class="ha-etiqueta">
+                Tecnología al servicio de la sociedad
+            </span>
+
+            <h2>
+                Un proyecto con
+                <span>propósito e impacto.</span>
+            </h2>
+
+            <div class="ha-linea"></div>
+
+            <p>
+                Combinamos herramientas tecnológicas con
+                una causa social para facilitar el encuentro
+                entre mascotas y familias responsables.
+            </p>
+
+        </div>
+
+        <div class="ha-impacto-grid">
+
+            <article class="ha-impacto-tarjeta">
+
+                <div class="ha-icono">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+
+                <h3>Impacto social esperado</h3>
+
+                <ul class="ha-lista">
+
+                    <li>
+                        <i class="fas fa-check"></i>
+                        Contribuir a reducir el abandono animal.
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check"></i>
+                        Dar mayor visibilidad a las mascotas
+                        que necesitan un hogar.
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check"></i>
+                        Fomentar una cultura de cuidado
+                        y protección animal.
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check"></i>
+                        Impulsar decisiones de adopción
+                        informadas y responsables.
+                    </li>
+
+                </ul>
+
+            </article>
+
+            <article class="ha-impacto-tarjeta">
+
+                <div class="ha-icono">
+                    <i class="fas fa-code"></i>
+                </div>
+
+                <h3>Impacto tecnológico</h3>
+
+                <ul class="ha-lista">
+
+                    <li>
+                        <i class="fas fa-check"></i>
+                        Digitalización del registro
+                        de mascotas.
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check"></i>
+                        Centralización de la información
+                        y las solicitudes.
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check"></i>
+                        Administración de cuentas y
+                        permisos de acceso.
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check"></i>
+                        Herramientas interactivas para
+                        facilitar el proceso de adopción.
+                    </li>
+
+                </ul>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         FORMAS DE PARTICIPAR
+    ======================================= -->
+
+    <section class="ha-seccion">
+
+        <div class="ha-encabezado ha-centro">
+
+            <span class="ha-etiqueta">
+                Forma parte del cambio
+            </span>
+
+            <h2>
+                Tú también puedes
+                <span>hacer la diferencia.</span>
+            </h2>
+
+            <div class="ha-linea"></div>
+
+            <p>
+                Existen diferentes maneras de participar
+                en nuestra comunidad y contribuir al
+                bienestar animal.
+            </p>
+
+        </div>
+
+        <div class="ha-participacion">
+
+            <article class="ha-participar">
+
+                <div class="ha-icono">
+                    <i class="fas fa-paw"></i>
+                </div>
+
+                <h3>Adopta</h3>
+
+                <p>
+                    Conoce a las mascotas disponibles
+                    y encuentra un compañero al que
+                    puedas ofrecerle un hogar seguro.
+                </p>
+
+                <a href="{% url 'catalogo' %}">
+                    Explorar mascotas
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </article>
+
+            <article class="ha-participar">
+
+                <div class="ha-icono">
+                    <i class="fas fa-book-open"></i>
+                </div>
+
+                <h3>Infórmate</h3>
+
+                <p>
+                    Conoce el proceso de adopción y evalúa
+                    si cuentas con las condiciones necesarias
+                    para cuidar a una mascota.
+                </p>
+
+                <a href="{% url 'adopciones' %}">
+                    Conocer el proceso
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </article>
+
+            <article class="ha-participar">
+
+                <div class="ha-icono">
+                    <i class="fas fa-star"></i>
+                </div>
+
+                <h3>Comparte tu experiencia</h3>
+
+                <p>
+                    Participa en nuestra comunidad
+                    compartiendo tus opiniones y experiencias
+                    para orientar a otros usuarios.
+                </p>
+
+                <a href="{% url 'ver_resenas' %}">
+                    Conocer las reseñas
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         INVITACIÓN FINAL
+    ======================================= -->
+
+    <section class="ha-seccion">
+
+        <div class="ha-banner-final">
+
+            <div>
+
+                <h2>
+                    <i class="fas fa-paw"></i>
+                    Juntos podemos cambiar una vida.
+                </h2>
+
+                <p>
+                    Una segunda oportunidad puede convertirse
+                    en el comienzo de una gran historia.
+                </p>
+
+            </div>
+
+            <a href="{% url 'catalogo' %}"
+               class="ha-boton ha-boton-dorado">
+
+                <i class="fas fa-heart"></i>
+                Encuentra a tu compañero
+                <i class="fas fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

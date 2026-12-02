@@ -1,0 +1,1325 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}Inicio | Huellitas de Amor{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+.ha-inicio {
+    --turquesa: #007d80;
+    --turquesa-oscuro: #005b60;
+    --dorado: #eab34e;
+    --beige: #faf6ed;
+    --negro: #242424;
+
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    color: var(--negro);
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+
+.ha-inicio * {
+    box-sizing: border-box;
+}
+
+.ha-inicio a {
+    text-decoration: none;
+}
+
+.ha-inicio h1,
+.ha-inicio h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--negro);
+}
+
+.ha-inicio h1 span,
+.ha-inicio h2 span {
+    color: var(--turquesa);
+}
+
+
+/* ==========================================
+   PORTADA PRINCIPAL
+========================================== */
+
+.ha-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 53% 47%;
+    min-height: 420px;
+    background: #faf5eb;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.ha-hero::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    background: #eab34e;
+    opacity: .55;
+    border-radius: 50%;
+    left: -165px;
+    bottom: -95px;
+    z-index: -1;
+}
+
+.ha-hero-contenido {
+    position: relative;
+    z-index: 3;
+    padding: 42px 20px 25px 40px;
+}
+
+.ha-etiqueta {
+    display: block;
+    color: #606565;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.ha-hero h1 {
+    font-size: clamp(35px, 4vw, 62px);
+    line-height: 1.05;
+    font-weight: 800;
+    margin: 0 0 18px;
+    letter-spacing: -1px;
+}
+
+.ha-hero h1 span {
+    display: block;
+}
+
+.ha-hero-descripcion {
+    max-width: 490px;
+    color: #565b60;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 24px;
+}
+
+.ha-corazon-texto {
+    color: var(--dorado);
+    font-size: 40px;
+    transform: rotate(15deg);
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.ha-hero-imagen {
+    position: relative;
+    overflow: hidden;
+    min-height: 420px;
+    background: var(--turquesa);
+    border-radius: 0 0 0 65%;
+    padding-left: 30px;
+}
+
+.ha-hero-imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    object-position: center;
+    border-left: 30px solid var(--turquesa);
+    border-radius: 0 0 0 55%;
+}
+
+.ha-corazon-imagen {
+    position: absolute;
+    right: 25px;
+    top: 30px;
+    font-size: 65px;
+    color: var(--dorado);
+    transform: rotate(15deg);
+    filter: drop-shadow(0 2px 3px #0003);
+}
+
+
+/* ==========================================
+   BUSCADOR
+========================================== */
+
+.ha-buscador {
+    background: #fffdf9;
+    border: 1px solid #e4ded4;
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: 0 7px 25px rgba(0,0,0,.08);
+    position: relative;
+    z-index: 5;
+}
+
+.ha-buscador h3 {
+    color: #242424;
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+.ha-filtros {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: 8px;
+    align-items: center;
+}
+
+.ha-filtros select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #d4d0c9;
+    border-radius: 25px;
+    background: #fffdf9;
+    padding: 12px 9px;
+    color: #333;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.ha-buscar {
+    border: none;
+    border-radius: 25px;
+    background: var(--turquesa);
+    color: white;
+    padding: 12px 17px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s;
+}
+
+.ha-buscar:hover {
+    background: var(--turquesa-oscuro);
+}
+
+
+/* ==========================================
+   BENEFICIOS
+========================================== */
+
+.ha-beneficios {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 22px;
+    gap: 8px;
+}
+
+.ha-beneficio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-right: 1px solid #ded8cd;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #333;
+    padding: 5px;
+}
+
+.ha-beneficio:last-child {
+    border-right: none;
+}
+
+.ha-beneficio i {
+    color: var(--turquesa);
+    font-size: 25px;
+}
+
+
+/* ==========================================
+   CATEGORÍAS Y RESEÑAS
+========================================== */
+
+.ha-explorar {
+    display: grid;
+    grid-template-columns: 44% minmax(0, 1fr);
+    gap: 26px;
+    padding: 30px 15px;
+}
+
+.ha-titulo {
+    font-size: clamp(23px, 2.3vw, 32px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin: 0 0 20px;
+}
+
+.ha-titulo::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: var(--dorado);
+    margin-top: 8px;
+    border-radius: 4px;
+}
+
+.ha-categorias {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ha-categoria {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #dcece8;
+    box-shadow: 0 3px 10px #00000008;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.ha-categoria:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #0002;
+}
+
+.ha-categoria-foto {
+    height: 145px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #e6e5dc;
+}
+
+.ha-categoria-foto > i {
+    color: var(--turquesa);
+    font-size: 58px;
+}
+
+.ha-categoria-foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.ha-categoria:nth-child(2) .ha-categoria-foto {
+    background: #e4e6e2;
+}
+
+.ha-categoria:nth-child(3) .ha-categoria-foto {
+    background: #d7e6e1;
+}
+
+.ha-categoria:nth-child(4) .ha-categoria-foto {
+    background: #c5e4e0;
+}
+
+.ha-categoria-nombre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    flex: 1;
+    min-height: 44px;
+    background: var(--turquesa);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px;
+}
+
+.ha-categoria:last-child .ha-categoria-nombre {
+    background: #81c4bf;
+    color: #123b3d;
+}
+
+
+/* ==========================================
+   RESEÑAS DE LA COMUNIDAD
+========================================== */
+
+.ha-comunidad {
+    border-left: 1px solid #ded8cd;
+    padding-left: 24px;
+    min-width: 0;
+}
+
+.ha-comunidad-encabezado {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ha-ver-todas {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #333;
+    font-size: 12px;
+    font-weight: 700;
+    padding-top: 8px;
+}
+
+.ha-ver-todas:hover {
+    color: var(--turquesa);
+}
+
+.ha-resenas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.ha-resena {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #fffaf2;
+    border: 1px solid #e9e1d5;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px #00000009;
+}
+
+.ha-resena:only-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    max-width: 100%;
+}
+
+.ha-resena-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65px;
+    background: #d9ebe5;
+    color: var(--turquesa);
+}
+
+.ha-resena:only-child .ha-resena-visual {
+    width: 27%;
+    flex-shrink: 0;
+}
+
+.ha-resena-avatar {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fffdf9;
+    color: var(--turquesa);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.ha-resena-contenido {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+}
+
+.ha-estrellas {
+    color: #b77d16;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.ha-resena h3 {
+    font-size: 14px;
+    color: #242424;
+    margin: 0 0 7px;
+    overflow-wrap: anywhere;
+}
+
+.ha-resena p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #4c4c4c;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.ha-resena-autor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    margin-top: auto;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.ha-resena-autor i {
+    color: var(--dorado);
+    font-size: 17px;
+}
+
+.ha-resena-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.ha-enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--turquesa);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ha-vacio {
+    grid-column: 1 / -1;
+    background: #fffdf9;
+    border: 1px dashed #c5d9d2;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    color: #596564;
+}
+
+.ha-vacio > i {
+    color: var(--turquesa);
+    font-size: 30px;
+}
+
+
+/* ==========================================
+   NUEVO BANNER INFERIOR DE ADOPCIÓN
+========================================== */
+
+.ha-banner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 38% minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 25px;
+
+    min-height: 155px;
+    margin: 45px 15px 40px;
+    padding: 20px 30px 20px 15px;
+
+    border-radius: 24px;
+    background: linear-gradient(
+        110deg,
+        #008c8e,
+        #006d72
+    );
+
+    color: white;
+    overflow: visible;
+    isolation: isolate;
+}
+
+.ha-banner-animales {
+    position: relative;
+    height: 115px;
+    align-self: end;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.ha-banner-huella {
+    position: absolute;
+    left: 0;
+    bottom: 15px;
+    font-size: 95px;
+    color: rgba(255,255,255,.13);
+    z-index: 0;
+}
+
+.ha-banner-animales img {
+    position: absolute;
+    display: block;
+
+    width: 100%;
+    max-width: none;
+    height: 205px;
+
+    bottom: -34px;
+    left: 0;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    z-index: 1;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,.10));
+}
+
+.ha-banner-texto {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+.ha-banner h2 {
+    color: white;
+    font-size: clamp(23px, 2.6vw, 34px);
+    line-height: 1.2;
+    margin: 0 0 8px;
+}
+
+.ha-banner p {
+    color: #f3ffff;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.ha-banner-accion {
+    position: relative;
+    z-index: 2;
+    padding-left: 25px;
+    border-left: 1px solid #ffffff65;
+}
+
+.ha-boton-dorado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    background: var(--dorado);
+    color: #242424;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    padding: 15px 20px;
+    border-radius: 30px;
+
+    white-space: nowrap;
+    transition: background .2s, transform .2s;
+}
+
+.ha-boton-dorado:hover {
+    background: #f7ca75;
+    color: #242424;
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   TABLETAS
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .ha-hero-contenido {
+        padding: 30px 15px 25px 25px;
+    }
+
+    .ha-filtros {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ha-buscar {
+        grid-column: 1 / -1;
+    }
+
+    .ha-beneficios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ha-beneficio {
+        justify-content: flex-start;
+        border: none;
+    }
+
+    .ha-explorar {
+        grid-template-columns: 1fr;
+    }
+
+    .ha-comunidad {
+        padding-left: 0;
+        border-left: none;
+    }
+
+    .ha-categoria-foto {
+        height: 175px;
+    }
+
+    .ha-banner {
+        grid-template-columns: 40% minmax(0, 1fr);
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .ha-banner-animales {
+        grid-row: 1 / 3;
+        height: 150px;
+    }
+
+    .ha-banner-animales img {
+        height: 210px;
+        bottom: -30px;
+    }
+
+    .ha-banner-accion {
+        grid-column: 2;
+        padding-left: 0;
+        border-left: none;
+    }
+
+}
+
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+
+    .ha-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .ha-hero-contenido {
+        padding: 30px 20px 20px;
+    }
+
+    .ha-hero h1 {
+        font-size: 39px;
+    }
+
+    .ha-hero-descripcion {
+        font-size: 14px;
+    }
+
+    .ha-hero-imagen {
+        min-height: 300px;
+        border-radius: 0;
+        padding: 0;
+    }
+
+    .ha-hero-imagen img {
+        border-radius: 0;
+        border-left: none;
+        border-top: 12px solid var(--turquesa);
+    }
+
+    .ha-corazon-imagen {
+        font-size: 45px;
+    }
+
+    .ha-explorar {
+        padding: 25px 10px;
+    }
+
+    .ha-categorias {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ha-categoria-foto {
+        height: 150px;
+    }
+
+    .ha-resenas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ha-resena {
+        flex-direction: row;
+    }
+
+    .ha-resena-visual {
+        width: 25%;
+        flex-shrink: 0;
+    }
+
+    .ha-banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 15px 20px 25px;
+        gap: 15px;
+        margin-top: 35px;
+        border-radius: 20px;
+    }
+
+    .ha-banner-animales {
+        grid-row: auto;
+        height: 155px;
+    }
+
+    .ha-banner-animales img {
+        width: 100%;
+        height: 185px;
+        bottom: 0;
+    }
+
+    .ha-banner-huella {
+        left: 10px;
+        font-size: 75px;
+    }
+
+    .ha-banner-texto {
+        padding: 0 5px;
+    }
+
+    .ha-banner-accion {
+        grid-column: auto;
+        padding: 0;
+        border: none;
+    }
+
+    .ha-boton-dorado {
+        white-space: normal;
+        max-width: 100%;
+    }
+
+}
+
+
+@media (max-width: 420px) {
+
+    .ha-filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .ha-hero h1 {
+        font-size: 34px;
+    }
+
+    .ha-corazon-texto {
+        display: none;
+    }
+
+    .ha-beneficio {
+        font-size: 11px;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="ha-inicio">
+
+    <!-- =====================================
+         PORTADA PRINCIPAL
+    ====================================== -->
+
+    <section class="ha-hero">
+
+        <div class="ha-hero-contenido">
+
+            <span class="ha-etiqueta">
+                Adopta · Rescata · Da un hogar
+            </span>
+
+            <h1>
+                Encuentra a tu
+                <span>
+                    compañero ideal
+
+                    <i class="fa-regular fa-heart ha-corazon-texto"
+                       aria-hidden="true"></i>
+                </span>
+            </h1>
+
+            <p class="ha-hero-descripcion">
+                Dale una segunda oportunidad a una mascota.
+                Adopta, cambia su vida y también la tuya.
+            </p>
+
+
+            <!-- BUSCADOR FUNCIONAL -->
+
+            <form class="ha-buscador"
+                  method="GET"
+                  action="{% url 'catalogo' %}">
+
+                <h3>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Busca a tu próxima mascota
+                </h3>
+
+                <div class="ha-filtros">
+
+                    <select name="especie" aria-label="Especie">
+<option value="">Especie</option>
+<option value="otras">Pequeños compañeros (todos)</option>
+<option value="Perro">Perro</option>
+<option value="Gato">Gato</option>
+<option value="Conejo">Conejo</option>
+<option value="Tortuga">Tortuga</option>
+<option value="Hamster">Hámster</option>
+<option value="Ave">Ave</option>
+<option value="Pez">Pez</option>
+<option value="Raton">Ratón</option>
+<option value="Cobaya">Cobaya (cuyo)</option>
+<option value="Huron">Hurón</option>
+<option value="Reptil">Reptil</option>
+<option value="Otro">Otro</option>
+</select>
+
+                    <select name="tamano"
+                            aria-label="Tamaño">
+
+                        <option value="">Tamaño</option>
+                        <option value="pequeno">Pequeño</option>
+                        <option value="mediano">Mediano</option>
+                        <option value="grande">Grande</option>
+
+                    </select>
+
+                    <select name="edad"
+                            aria-label="Edad">
+
+                        <option value="">Edad</option>
+                        <option value="cachorro">Cachorro</option>
+                        <option value="adulto">Adulto</option>
+                        <option value="mayor">Mayor</option>
+
+                    </select>
+
+                    <button type="submit"
+                            class="ha-buscar">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Buscar
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- BENEFICIOS -->
+
+            <div class="ha-beneficios">
+
+                <div class="ha-beneficio">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>
+                        Adopciones<br>
+                        responsables
+                    </span>
+
+                </div>
+
+                <div class="ha-beneficio">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                    <span>
+                        Mascotas<br>
+                        rescatadas
+                    </span>
+
+                </div>
+
+                <div class="ha-beneficio">
+
+                    <i class="fa-solid fa-kit-medical"></i>
+
+                    <span>
+                        Salud y<br>
+                        vacunación
+                    </span>
+
+                </div>
+
+                <div class="ha-beneficio">
+
+                    <i class="fa-solid fa-people-group"></i>
+
+                    <span>
+                        Acompañamiento<br>
+                        en el proceso
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- IMAGEN PRINCIPAL -->
+
+        <div class="ha-hero-imagen">
+
+            <img
+                src="{% static 'mascotas/img/portada-huellitas.jpg' %}"
+                alt="Perro y gato esperando un hogar"
+                fetchpriority="high"
+                onerror="this.onerror=null;this.src='{% static 'mascotas/img/Perros-y-gatos.png' %}';"
+            >
+
+            <i class="fa-regular fa-heart ha-corazon-imagen"
+               aria-hidden="true"></i>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         CATEGORÍAS Y COMUNIDAD
+    ====================================== -->
+
+    <section class="ha-explorar">
+
+        <!-- CATEGORÍAS -->
+
+        <div>
+
+            <h2 class="ha-titulo">
+                Explora por <span>categoría</span>
+            </h2>
+
+            <div class="ha-categorias">
+
+                <!-- PERROS -->
+
+                <a href="{% url 'catalogo' %}?especie=Perro"
+                   class="ha-categoria">
+
+                    <div class="ha-categoria-foto">
+
+                        <i class="fa-solid fa-dog"></i>
+
+                        <img
+                            src="{% static 'mascotas/img/categoria-perros.jpg' %}"
+                            alt="Perros en adopción"
+                            loading="lazy"
+                            onerror="this.remove()"
+                        >
+
+                    </div>
+
+                    <div class="ha-categoria-nombre">
+
+                        <span>Perros</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </a>
+
+
+                <!-- GATOS -->
+
+                <a href="{% url 'catalogo' %}?especie=Gato"
+                   class="ha-categoria">
+
+                    <div class="ha-categoria-foto">
+
+                        <i class="fa-solid fa-cat"></i>
+
+                        <img
+                            src="{% static 'mascotas/img/categoria-gatos.jpg' %}"
+                            alt="Gatos en adopción"
+                            loading="lazy"
+                            onerror="this.remove()"
+                        >
+
+                    </div>
+
+                    <div class="ha-categoria-nombre">
+
+                        <span>Gatos</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </a>
+
+
+                <!-- PEQUEÑOS COMPAÑEROS -->
+
+                <a href="{% url 'catalogo' %}?especie=otras"
+                   class="ha-categoria">
+
+                    <div class="ha-categoria-foto">
+
+                        <i class="fa-solid fa-paw"></i>
+
+                        <img
+                            src="{% static 'mascotas/img/categoria-otros.jpg' %}"
+                            alt="Pequeños compañeros en adopción"
+                            loading="lazy"
+                            onerror="this.remove()"
+                        >
+
+                    </div>
+
+                    <div class="ha-categoria-nombre">
+
+                        <span>Pequeños compañeros</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </a>
+
+
+                <!-- TODAS LAS MASCOTAS -->
+
+                <a href="{% url 'catalogo' %}"
+                   class="ha-categoria">
+
+                    <div class="ha-categoria-foto">
+
+                        <i class="fa-solid fa-paw"></i>
+
+                    </div>
+
+                    <div class="ha-categoria-nombre">
+
+                        <span>Todos</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             RESEÑAS REALES DE DJANGO
+        ====================================== -->
+
+        <div class="ha-comunidad" id="resenas">
+
+            <div class="ha-comunidad-encabezado">
+
+                <h2 class="ha-titulo">
+                    Nuestra <span>comunidad</span>
+                </h2>
+
+                <a href="{% url 'ver_resenas' %}"
+                   class="ha-ver-todas">
+
+                    Ver todas las reseñas
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <div class="ha-resenas-grid">
+
+                {% for resena in resenas|slice:":3" %}
+
+                    <article class="ha-resena">
+
+                        <!-- AVATAR DEL USUARIO -->
+
+                        <div class="ha-resena-visual">
+
+                            <div class="ha-resena-avatar">
+
+                                {{ resena.usuario.username|first|upper }}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONTENIDO DE LA RESEÑA -->
+
+                        <div class="ha-resena-contenido">
+
+                            <div class="ha-estrellas"
+                                 aria-label="{{ resena.calificacion }} de 5 estrellas">
+
+                                {% for estrella in "12345" %}
+
+                                    {% if forloop.counter <= resena.calificacion %}
+
+                                        <i class="fa-solid fa-star"
+                                           aria-hidden="true"></i>
+
+                                    {% else %}
+
+                                        <i class="fa-regular fa-star"
+                                           aria-hidden="true"></i>
+
+                                    {% endif %}
+
+                                {% endfor %}
+
+                            </div>
+
+                            <h3>
+                                {{ resena.titulo }}
+                            </h3>
+
+                            <p>
+                                “{{ resena.comentario|truncatewords:25 }}”
+                            </p>
+
+                            <div class="ha-resena-autor">
+
+                                <span>
+                                    — {{ resena.usuario.username }}
+                                </span>
+
+                                <i class="fa-solid fa-heart"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="ha-vacio">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                        <h3>
+                            Cada experiencia cuenta
+                        </h3>
+
+                        <p>
+                            Comparte tu experiencia y forma parte
+                            de nuestra comunidad.
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- ACCIONES DE RESEÑAS -->
+
+            <div class="ha-resena-acciones">
+
+                {% if user.is_authenticated %}
+
+                    {% if not user.is_staff and not user.is_superuser %}
+
+                        <a href="{% url 'crear_resena' %}"
+                           class="ha-enlace">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                            Escribir una reseña
+
+                        </a>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <a href="{% url 'login' %}"
+                       class="ha-enlace">
+
+                        <i class="fa-regular fa-user"></i>
+
+                        Inicia sesión para escribir una reseña
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         NUEVO BANNER FINAL DE ADOPCIÓN
+    ====================================== -->
+
+    <section class="ha-banner">
+
+        <!-- IMAGEN DE LOS TRES ANIMALITOS -->
+
+        <div class="ha-banner-animales">
+
+            <i class="fa-solid fa-paw ha-banner-huella"
+               aria-hidden="true"></i>
+
+            <img
+                src="{% static 'mascotas/img/banner-adopcion.png' %}"
+                alt="Perro, gato y conejo esperando un hogar"
+            >
+
+        </div>
+
+
+        <!-- TEXTO CENTRAL -->
+
+        <div class="ha-banner-texto">
+
+            <h2>
+                ¿Listo para adoptar?
+            </h2>
+
+            <p>
+                Conoce a todas nuestras mascotas disponibles
+                y encuentra a tu nuevo mejor amigo.
+            </p>
+
+        </div>
+
+
+        <!-- BOTÓN DE ADOPCIÓN -->
+
+        <div class="ha-banner-accion">
+
+            <a href="{% url 'catalogo' %}"
+               class="ha-boton-dorado">
+
+                <i class="fa-solid fa-paw"></i>
+
+                Ver mascotas disponibles
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

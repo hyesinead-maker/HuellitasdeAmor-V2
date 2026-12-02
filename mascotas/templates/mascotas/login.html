@@ -1,0 +1,737 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}
+Iniciar sesión | Huellitas de Amor
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .hl-pagina {
+        --hl-verde: #007f83;
+        --hl-oscuro: #193940;
+        --hl-crema: #f8f3e9;
+        --hl-dorado: #edb344;
+        --hl-gris: #687c80;
+        --hl-borde: #dce7e3;
+
+        background: var(--hl-crema);
+        padding: 50px 24px;
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hl-pagina * {
+        box-sizing: border-box;
+    }
+
+    .hl-contenedor {
+        width: 100%;
+        max-width: 1050px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(25,57,64,.09);
+        border: 1px solid var(--hl-borde);
+    }
+
+    /* =====================================
+       LADO IZQUIERDO - IMAGEN
+    ===================================== */
+
+    .hl-portada {
+        position: relative;
+        min-height: 620px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 35px;
+        background: var(--hl-verde);
+        overflow: hidden;
+    }
+
+    .hl-portada img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .hl-portada::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to top,
+            rgba(0,65,69,.96),
+            rgba(0,65,69,.35) 45%,
+            transparent 80%
+        );
+    }
+
+    .hl-portada-texto {
+        position: relative;
+        z-index: 2;
+        color: white;
+    }
+
+    .hl-portada-etiqueta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255,255,255,.18);
+        padding: 9px 15px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+    }
+
+    .hl-portada h2 {
+        font-family: Georgia, serif;
+        font-size: 37px;
+        line-height: 1.2;
+        margin: 20px 0 15px;
+        color: white;
+    }
+
+    .hl-portada h2 span {
+        color: var(--hl-dorado);
+    }
+
+    .hl-portada p {
+        color: #e4f3ef;
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    /* =====================================
+       LADO DERECHO - FORMULARIO
+    ===================================== */
+
+    .hl-contenido {
+        padding: 45px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+    }
+
+    .hl-regresar {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--hl-verde);
+        text-decoration: none;
+        margin-bottom: 28px;
+    }
+
+    .hl-regresar:hover {
+        text-decoration: underline;
+    }
+
+    .hl-icono {
+        width: 65px;
+        height: 65px;
+        display: grid;
+        place-items: center;
+        background: #e1f1ed;
+        color: var(--hl-verde);
+        border-radius: 18px;
+        font-size: 29px;
+        margin-bottom: 20px;
+    }
+
+    .hl-etiqueta {
+        color: var(--hl-verde);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .hl-contenido h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(28px, 4vw, 37px);
+        line-height: 1.2;
+        color: var(--hl-oscuro);
+        margin: 12px 0;
+    }
+
+    .hl-contenido h1 span {
+        color: var(--hl-verde);
+    }
+
+    .hl-descripcion {
+        color: var(--hl-gris);
+        font-size: 14px;
+        line-height: 1.7;
+        margin: 0 0 25px;
+    }
+
+    .hl-linea {
+        width: 45px;
+        height: 4px;
+        border-radius: 10px;
+        background: var(--hl-dorado);
+        margin-bottom: 28px;
+    }
+
+    /* =====================================
+       CAMPOS DEL FORMULARIO
+    ===================================== */
+
+    .hl-formulario {
+        width: 100%;
+        margin: 0;
+    }
+
+    .hl-grupo {
+        margin-bottom: 22px;
+    }
+
+    .hl-grupo label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--hl-oscuro);
+        margin-bottom: 10px;
+    }
+
+    .hl-campo {
+        position: relative;
+        width: 100%;
+    }
+
+    .hl-campo-icono {
+        position: absolute;
+        top: 50%;
+        left: 16px;
+        transform: translateY(-50%);
+        color: var(--hl-verde);
+        font-size: 15px;
+        pointer-events: none;
+    }
+
+    .hl-campo input {
+        width: 100%;
+        height: 52px;
+        background: #f5f9f7;
+        border: 1px solid var(--hl-borde);
+        border-radius: 10px;
+        padding: 0 45px;
+        font-family: inherit;
+        font-size: 14px;
+        color: var(--hl-oscuro);
+        transition: .2s;
+    }
+
+    .hl-campo input::placeholder {
+        color: #91a09e;
+    }
+
+    .hl-campo input:focus {
+        outline: none;
+        background: white;
+        border-color: var(--hl-verde);
+        box-shadow: 0 0 0 3px rgba(0,127,131,.10);
+    }
+
+    .hl-ver-contrasena {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        border: none;
+        color: var(--hl-gris);
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 7px;
+    }
+
+    .hl-ver-contrasena:hover {
+        color: var(--hl-verde);
+        background: #e1f1ed;
+    }
+
+    /* =====================================
+       BOTONES
+    ===================================== */
+
+    .hl-boton {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 52px;
+        padding: 14px 20px;
+        border: 1px solid var(--hl-verde);
+        border-radius: 10px;
+        background: var(--hl-verde);
+        color: white;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .hl-boton:hover {
+        background: #00666b;
+        color: white;
+        transform: translateY(-1px);
+    }
+
+    .hl-boton:focus-visible,
+    .hl-ver-contrasena:focus-visible,
+    .hl-regresar:focus-visible {
+        outline: 3px solid var(--hl-dorado);
+        outline-offset: 3px;
+    }
+
+    .hl-boton-secundario {
+        background: white;
+        border-color: var(--hl-borde);
+        color: var(--hl-verde);
+    }
+
+    .hl-boton-secundario:hover {
+        background: #e1f1ed;
+        color: var(--hl-verde);
+    }
+
+    .hl-separador {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--hl-gris);
+        font-size: 12px;
+        margin: 25px 0;
+    }
+
+    .hl-separador::before,
+    .hl-separador::after {
+        content: "";
+        height: 1px;
+        background: var(--hl-borde);
+        flex: 1;
+    }
+
+    /* =====================================
+       PIE DEL FORMULARIO
+    ===================================== */
+
+    .hl-seguridad {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: var(--hl-crema);
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 25px;
+        color: var(--hl-gris);
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .hl-seguridad i {
+        color: var(--hl-verde);
+        font-size: 17px;
+        margin-top: 3px;
+    }
+
+    /* =====================================
+       DISEÑO RESPONSIVO
+    ===================================== */
+
+    @media (max-width: 850px) {
+
+        .hl-contenido {
+            padding: 30px;
+        }
+
+        .hl-portada {
+            padding: 25px;
+        }
+
+        .hl-portada h2 {
+            font-size: 30px;
+        }
+
+    }
+
+    @media (max-width: 700px) {
+
+        .hl-pagina {
+            padding: 25px 15px;
+        }
+
+        .hl-contenedor {
+            grid-template-columns: 1fr;
+        }
+
+        .hl-portada {
+            min-height: 290px;
+            padding: 25px;
+        }
+
+        .hl-portada img {
+            object-position: center 40%;
+        }
+
+        .hl-portada h2 {
+            font-size: 27px;
+            margin: 12px 0 8px;
+        }
+
+        .hl-portada p {
+            font-size: 12px;
+        }
+
+        .hl-contenido {
+            padding: 30px 24px;
+        }
+
+    }
+
+    @media (max-width: 400px) {
+
+        .hl-contenido {
+            padding: 25px 18px;
+        }
+
+        .hl-portada {
+            min-height: 250px;
+        }
+
+        .hl-portada h2 {
+            font-size: 24px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .hl-pagina * {
+            transition: none !important;
+        }
+
+    }
+
+</style>
+
+
+<!-- =====================================
+     PÁGINA DE INICIO DE SESIÓN
+====================================== -->
+
+<section class="hl-pagina">
+
+    <div class="hl-contenedor">
+
+        <!-- PORTADA IZQUIERDA -->
+
+        <div class="hl-portada">
+
+            <img
+                src="{% static 'mascotas/img/portada-huellitas.jpg' %}"
+                alt="Perro y gato esperando un hogar"
+            >
+
+            <div class="hl-portada-texto">
+
+                <span class="hl-portada-etiqueta">
+
+                    <i class="fas fa-paw"></i>
+
+                    HUELLITAS DE AMOR
+
+                </span>
+
+                <h2>
+
+                    Las mejores historias comienzan
+                    con una <span>huellita.</span>
+
+                </h2>
+
+                <p>
+
+                    Forma parte de una comunidad que cree
+                    en las segundas oportunidades y en el
+                    amor incondicional de las mascotas.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTENIDO DERECHO -->
+
+        <div class="hl-contenido">
+
+            <a href="{% url 'inicio' %}"
+               class="hl-regresar">
+
+                <i class="fas fa-arrow-left"></i>
+
+                Volver al inicio
+
+            </a>
+
+
+            <!-- ENCABEZADO -->
+
+            <div class="hl-icono">
+
+                <i class="fas fa-paw"></i>
+
+            </div>
+
+            <span class="hl-etiqueta">
+
+                TU ESPACIO PERSONAL
+
+            </span>
+
+            <h1>
+
+                ¡Bienvenido <span>de nuevo!</span>
+
+            </h1>
+
+            <p class="hl-descripcion">
+
+                Inicia sesión para continuar formando
+                parte de Huellitas de Amor.
+
+            </p>
+
+            <div class="hl-linea"></div>
+
+
+            <!-- FORMULARIO -->
+
+            <form method="POST"
+                  class="hl-formulario">
+
+                {% csrf_token %}
+
+
+                <!-- USUARIO -->
+
+                <div class="hl-grupo">
+
+                    <label for="username">
+
+                        Nombre de usuario
+
+                    </label>
+
+                    <div class="hl-campo">
+
+                        <i class="fas fa-user hl-campo-icono"></i>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Escribe tu usuario"
+                            value="{{ request.POST.username|default:'' }}"
+                            autocomplete="username"
+                            maxlength="150"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTRASEÑA -->
+
+                <div class="hl-grupo">
+
+                    <label for="password">
+
+                        Contraseña
+
+                    </label>
+
+                    <div class="hl-campo">
+
+                        <i class="fas fa-lock hl-campo-icono"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Escribe tu contraseña"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="hl-ver-contrasena"
+                            id="hl-ver-contrasena"
+                            aria-label="Mostrar contraseña"
+                            aria-pressed="false"
+                            title="Mostrar contraseña"
+                        >
+
+                            <i class="fas fa-eye"
+                               id="hl-icono-contrasena"
+                               aria-hidden="true"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INICIAR SESIÓN -->
+
+                <button
+                    type="submit"
+                    class="hl-boton"
+                >
+
+                    <i class="fas fa-sign-in-alt"></i>
+
+                    Iniciar sesión
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- REGISTRO -->
+
+            <div class="hl-separador">
+
+                ¿Todavía no tienes una cuenta?
+
+            </div>
+
+            <a href="{% url 'registro' %}"
+               class="hl-boton hl-boton-secundario">
+
+                <i class="fas fa-user-plus"></i>
+
+                Crear una cuenta
+
+            </a>
+
+
+            <!-- INFORMACIÓN -->
+
+            <div class="hl-seguridad">
+
+                <i class="fas fa-shield-alt"></i>
+
+                <span>
+
+                    Tu cuenta es personal. Nunca compartas
+                    tu contraseña con otras personas.
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     MOSTRAR Y OCULTAR CONTRASEÑA
+====================================== -->
+
+<script>
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            const contrasena = document.getElementById(
+                "password"
+            );
+
+            const boton = document.getElementById(
+                "hl-ver-contrasena"
+            );
+
+            const icono = document.getElementById(
+                "hl-icono-contrasena"
+            );
+
+
+            if (contrasena && boton && icono) {
+
+                boton.addEventListener(
+                    "click",
+                    function () {
+
+                        const mostrar =
+                            contrasena.type === "password";
+
+                        contrasena.type = mostrar
+                            ? "text"
+                            : "password";
+
+                        icono.className = mostrar
+                            ? "fas fa-eye-slash"
+                            : "fas fa-eye";
+
+                        boton.setAttribute(
+                            "aria-label",
+                            mostrar
+                                ? "Ocultar contraseña"
+                                : "Mostrar contraseña"
+                        );
+
+                        boton.setAttribute(
+                            "aria-pressed",
+                            String(mostrar)
+                        );
+
+                        boton.title = mostrar
+                            ? "Ocultar contraseña"
+                            : "Mostrar contraseña";
+
+                    }
+                );
+
+            }
+
+        }
+    );
+
+</script>
+
+{% endblock %}

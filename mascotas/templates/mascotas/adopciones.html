@@ -1,0 +1,2080 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}
+Adopciones | Huellitas de Amor
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .ha-adopciones {
+        --verde: #007f83;
+        --verde-oscuro: #005e63;
+        --verde-claro: #e0f0ec;
+        --crema: #f7f2e8;
+        --dorado: #eab54e;
+        --texto: #20383e;
+        --gris: #687e82;
+        --borde: #dce8e5;
+
+        max-width: 1350px;
+        margin: 30px auto 70px;
+        padding: 0 24px;
+        color: var(--texto);
+    }
+
+    .ha-adopciones * {
+        box-sizing: border-box;
+    }
+
+    .ha-adopciones h1,
+    .ha-adopciones h2,
+    .ha-adopciones h3 {
+        font-family: Georgia, 'Times New Roman', serif;
+        color: var(--texto);
+    }
+
+    .ha-adopciones h1 span,
+    .ha-adopciones h2 span {
+        color: var(--verde);
+    }
+
+    .ha-adopciones p {
+        line-height: 1.8;
+        color: var(--gris);
+    }
+
+    .ha-etiqueta {
+        display: inline-block;
+        color: var(--verde);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+    }
+
+    .ha-boton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 14px 23px;
+        border-radius: 9px;
+        border: 1px solid transparent;
+        background: var(--verde);
+        color: white;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.25s;
+    }
+
+    .ha-boton:hover {
+        background: var(--verde-oscuro);
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .ha-boton-secundario {
+        background: white;
+        border-color: var(--borde);
+        color: var(--verde);
+    }
+
+    .ha-boton-secundario:hover {
+        background: var(--verde-claro);
+        color: var(--verde);
+    }
+
+    /* PORTADA PRINCIPAL */
+
+    .ha-hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        background: var(--crema);
+        border-radius: 24px;
+        overflow: hidden;
+        min-height: 390px;
+    }
+
+    .ha-hero-texto {
+        padding: 55px 45px;
+    }
+
+    .ha-hero h1 {
+        font-size: clamp(35px, 4.5vw, 59px);
+        line-height: 1.08;
+        margin: 0 0 20px;
+        letter-spacing: -1px;
+    }
+
+    .ha-hero p {
+        max-width: 520px;
+        font-size: 15px;
+        margin-bottom: 25px;
+    }
+
+    .ha-hero-botones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .ha-hero-imagen {
+        position: relative;
+        height: 100%;
+        min-height: 390px;
+        background: var(--verde);
+        border-radius: 45% 0 0 45%;
+        overflow: hidden;
+    }
+
+    .ha-hero-imagen img {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        object-fit: cover;
+    }
+
+    .ha-hero-sello {
+        position: absolute;
+        right: 20px;
+        bottom: 22px;
+        background: white;
+        color: var(--verde);
+        border-radius: 12px;
+        padding: 14px 20px;
+        font-weight: 700;
+        font-size: 13px;
+        box-shadow: 0 8px 25px #00000015;
+    }
+
+    /* FRANJA INFORMATIVA */
+
+    .ha-beneficios {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 14px;
+        margin-top: 18px;
+        padding: 24px;
+        gap: 20px;
+    }
+
+    .ha-beneficio {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .ha-beneficio-icono {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 13px;
+        background: var(--verde-claro);
+        color: var(--verde);
+        font-size: 21px;
+    }
+
+    .ha-beneficio strong {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+
+    .ha-beneficio small {
+        color: var(--gris);
+        font-size: 12px;
+    }
+
+    /* SECCIONES GENERALES */
+
+    .ha-seccion {
+        margin-top: 65px;
+        scroll-margin-top: 100px;
+    }
+
+    .ha-titulo {
+        margin-bottom: 28px;
+    }
+
+    .ha-titulo h2 {
+        font-size: clamp(27px, 3vw, 36px);
+        margin: 0 0 12px;
+    }
+
+    .ha-titulo h2::after {
+        content: '';
+        display: block;
+        width: 45px;
+        height: 4px;
+        background: var(--dorado);
+        margin-top: 13px;
+        border-radius: 5px;
+    }
+
+    .ha-titulo p {
+        font-size: 14px;
+        margin: 0;
+    }
+
+    /* PROCESO DE ADOPCIÓN */
+
+    .ha-pasos {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .ha-paso {
+        position: relative;
+        background: white;
+        border: 1px solid var(--borde);
+        padding: 27px 23px;
+        border-radius: 16px;
+        transition: 0.25s;
+    }
+
+    .ha-paso:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px #007f8310;
+    }
+
+    .ha-paso-numero {
+        position: absolute;
+        right: 18px;
+        top: 18px;
+        color: #9abcb8;
+        font-size: 23px;
+        font-weight: 800;
+    }
+
+    .ha-paso-icono {
+        width: 55px;
+        height: 55px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: var(--verde-claro);
+        color: var(--verde);
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .ha-paso h3 {
+        font-size: 21px;
+        margin: 0 0 12px;
+    }
+
+    .ha-paso p {
+        font-size: 13px;
+        margin: 0;
+    }
+
+    /* ADOPCIÓN RESPONSABLE */
+
+    .ha-preparacion {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 30px;
+        padding: 35px;
+        background: var(--crema);
+        border-radius: 20px;
+        align-items: start;
+    }
+
+    .ha-preparacion h2 {
+        font-size: 34px;
+        margin: 0 0 18px;
+    }
+
+    .ha-preparacion p {
+        font-size: 14px;
+    }
+
+    .ha-aviso {
+        background: #fffaf0;
+        border-left: 4px solid var(--dorado);
+        border-radius: 8px;
+        padding: 16px;
+        margin-top: 22px;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .ha-checklist {
+        background: white;
+        padding: 26px;
+        border-radius: 16px;
+        border: 1px solid var(--borde);
+    }
+
+    .ha-checklist h3 {
+        margin: 0 0 8px;
+        font-size: 23px;
+    }
+
+    .ha-checklist > p {
+        font-size: 13px;
+        margin: 0 0 20px;
+    }
+
+    .ha-check-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 15px 0;
+        border-bottom: 1px solid #edf2f0;
+        cursor: pointer;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .ha-check-item input {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+        accent-color: var(--verde);
+        cursor: pointer;
+    }
+
+    .ha-progreso-info {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--verde);
+        margin: 23px 0 10px;
+    }
+
+    .ha-progreso {
+        height: 9px;
+        border-radius: 10px;
+        background: #e7efed;
+        overflow: hidden;
+    }
+
+    .ha-progreso-barra {
+        width: 0%;
+        height: 100%;
+        background: var(--verde);
+        border-radius: 10px;
+        transition: width 0.3s;
+    }
+
+    .ha-resultado {
+        background: var(--verde-claro);
+        padding: 13px;
+        border-radius: 8px;
+        font-size: 13px;
+        color: var(--verde-oscuro);
+        margin-top: 17px;
+        line-height: 1.6;
+    }
+
+    /* MASCOTAS DISPONIBLES */
+
+    .ha-mascotas {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 23px;
+    }
+
+    .ha-mascota {
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 17px;
+        overflow: hidden;
+        transition: 0.25s;
+    }
+
+    .ha-mascota:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 25px #00000009;
+    }
+
+    .ha-mascota-imagen {
+        position: relative;
+        height: 230px;
+        background: var(--verde-claro);
+        overflow: hidden;
+    }
+
+    .ha-mascota-imagen img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .ha-sin-foto {
+        display: grid;
+        place-items: center;
+        height: 100%;
+        font-size: 55px;
+        color: var(--verde);
+    }
+
+    .ha-disponible {
+        position: absolute;
+        left: 13px;
+        bottom: 13px;
+        background: #e6f7e9;
+        color: #247448;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 7px 12px;
+        border-radius: 30px;
+    }
+
+    .ha-mascota-info {
+        padding: 23px;
+    }
+
+    .ha-mascota-info h3 {
+        font-size: 26px;
+        margin: 0 0 8px;
+    }
+
+    .ha-mascota-info p {
+        font-size: 13px;
+        margin: 0 0 18px;
+    }
+
+    .ha-mascota-datos {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+        margin-bottom: 18px;
+    }
+
+    .ha-mascota-dato {
+        background: #f2f7f5;
+        border-radius: 9px;
+        padding: 12px;
+    }
+
+    .ha-mascota-dato small {
+        display: block;
+        font-size: 11px;
+        color: var(--gris);
+        margin-bottom: 5px;
+    }
+
+    .ha-mascota-dato strong {
+        font-size: 13px;
+    }
+
+    .ha-mascota-info .ha-boton {
+        width: 100%;
+    }
+
+    .ha-centrado {
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    /* HISTORIAL DE SOLICITUDES */
+
+    .ha-estadisticas {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 17px;
+        margin-bottom: 25px;
+    }
+
+    .ha-estadistica {
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 14px;
+        padding: 22px;
+    }
+
+    .ha-estadistica strong {
+        display: block;
+        font-size: 30px;
+        margin: 10px 0 5px;
+    }
+
+    .ha-estadistica small {
+        color: var(--gris);
+        font-size: 12px;
+    }
+
+    .ha-pendiente-color {
+        color: #b58320;
+    }
+
+    .ha-aprobada-color {
+        color: #248653;
+    }
+
+    .ha-rechazada-color {
+        color: #c44c5b;
+    }
+
+    .ha-historial {
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 18px;
+        padding: 25px;
+    }
+
+    .ha-filtros {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+
+    .ha-filtro {
+        border: 1px solid var(--borde);
+        background: white;
+        color: var(--texto);
+        border-radius: 8px;
+        padding: 10px 15px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .ha-filtro.activo {
+        background: var(--verde);
+        border-color: var(--verde);
+        color: white;
+    }
+
+    .ha-solicitud {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--borde);
+    }
+
+    .ha-solicitud[hidden] {
+        display: none !important;
+    }
+
+    .ha-solicitud-foto {
+        width: 75px;
+        height: 75px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--verde-claro);
+        display: grid;
+        place-items: center;
+        color: var(--verde);
+        font-size: 26px;
+    }
+
+    .ha-solicitud-foto img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .ha-solicitud-info {
+        flex: 1;
+    }
+
+    .ha-solicitud-info h3 {
+        font-size: 21px;
+        margin: 0 0 6px;
+    }
+
+    .ha-solicitud-info p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .ha-estado {
+        display: inline-block;
+        border-radius: 30px;
+        padding: 8px 13px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .ha-estado.pendiente {
+        background: #fff2d5;
+        color: #986b13;
+    }
+
+    .ha-estado.aprobada {
+        background: #dcf4e4;
+        color: #247448;
+    }
+
+    .ha-estado.rechazada {
+        background: #fce4e8;
+        color: #a83949;
+    }
+
+    .ha-vacio {
+        grid-column: 1 / -1;
+        padding: 35px 20px;
+        text-align: center;
+        background: #f2f7f5;
+        color: var(--gris);
+        border-radius: 13px;
+        font-size: 14px;
+    }
+
+    /* PREGUNTAS FRECUENTES */
+
+    .ha-preguntas {
+        display: grid;
+        grid-template-columns: 0.7fr 1.3fr;
+        gap: 30px;
+        align-items: start;
+    }
+
+    .ha-faq details {
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 12px;
+        margin-bottom: 12px;
+        overflow: hidden;
+    }
+
+    .ha-faq summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 20px;
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .ha-faq summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .ha-faq summary::after {
+        content: '+';
+        color: var(--verde);
+        font-size: 20px;
+    }
+
+    .ha-faq details[open] summary::after {
+        content: '−';
+    }
+
+    .ha-faq details[open] summary {
+        color: var(--verde);
+        background: #f4faf8;
+    }
+
+    .ha-faq details p {
+        padding: 0 20px 20px;
+        font-size: 13px;
+        margin: 15px 0 0;
+    }
+
+    /* BANNER FINAL */
+
+    .ha-banner {
+        background: var(--verde);
+        color: white;
+        border-radius: 20px;
+        padding: 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .ha-banner h2 {
+        color: white;
+        font-size: 31px;
+        margin: 0 0 12px;
+    }
+
+    .ha-banner p {
+        color: #e0f5f2;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .ha-banner .ha-boton {
+        background: var(--dorado);
+        color: #263238;
+        flex-shrink: 0;
+    }
+
+    /* DISEÑO RESPONSIVO */
+
+    @media (max-width: 1000px) {
+
+        .ha-pasos {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .ha-mascotas {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .ha-hero-texto {
+            padding: 35px;
+        }
+
+        .ha-preparacion {
+            padding: 25px;
+        }
+
+    }
+
+    @media (max-width: 750px) {
+
+        .ha-adopciones {
+            padding: 0 15px;
+            margin-top: 20px;
+        }
+
+        .ha-hero,
+        .ha-preparacion,
+        .ha-preguntas,
+        .ha-beneficios {
+            grid-template-columns: 1fr;
+        }
+
+        .ha-hero-imagen {
+            min-height: 280px;
+            border-radius: 0;
+        }
+
+        .ha-hero-texto {
+            padding: 32px 25px;
+        }
+
+        .ha-banner {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 28px;
+        }
+
+        .ha-seccion {
+            margin-top: 45px;
+        }
+
+    }
+
+    @media (max-width: 500px) {
+
+        .ha-pasos,
+        .ha-mascotas,
+        .ha-estadisticas {
+            grid-template-columns: 1fr;
+        }
+
+        .ha-hero-botones .ha-boton {
+            width: 100%;
+        }
+
+        .ha-preparacion,
+        .ha-checklist,
+        .ha-historial {
+            padding: 18px;
+        }
+
+        .ha-solicitud {
+            flex-wrap: wrap;
+        }
+
+        .ha-solicitud-info {
+            min-width: 120px;
+        }
+
+        .ha-banner .ha-boton {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+
+<div class="ha-adopciones">
+
+    <!-- =====================================
+         PORTADA PRINCIPAL
+    ====================================== -->
+
+    <section class="ha-hero">
+
+        <div class="ha-hero-texto">
+
+            <span class="ha-etiqueta">
+                ADOPTA · RESCATA · TRANSFORMA
+            </span>
+
+            <h1>
+                Una segunda oportunidad,
+                <span>una nueva historia.</span>
+            </h1>
+
+            <p>
+                Miles de animales necesitan un hogar
+                donde puedan sentirse seguros y queridos.
+                En Huellitas de Amor facilitamos el proceso
+                de adopción responsable para conectar
+                mascotas con familias comprometidas.
+            </p>
+
+            <div class="ha-hero-botones">
+
+                <a href="{% url 'catalogo' %}"
+                   class="ha-boton">
+
+                    <i class="fas fa-paw"></i>
+                    Encontrar una mascota
+
+                </a>
+
+                <a href="#proceso-adopcion"
+                   class="ha-boton ha-boton-secundario">
+
+                    <i class="fas fa-heart"></i>
+                    Cómo adoptar
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="ha-hero-imagen">
+
+            <img
+                src="{% static 'mascotas/img/Perros-y-gatos.png' %}"
+                alt="Perro y gato esperando un hogar"
+            >
+
+            <div class="ha-hero-sello">
+
+                <i class="fas fa-heart"></i>
+                Adoptar cambia vidas
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         BENEFICIOS
+    ====================================== -->
+
+    <div class="ha-beneficios">
+
+        <div class="ha-beneficio">
+
+            <div class="ha-beneficio-icono">
+                <i class="fas fa-home"></i>
+            </div>
+
+            <div>
+                <strong>Adopción responsable</strong>
+                <small>Un hogar seguro para cada mascota.</small>
+            </div>
+
+        </div>
+
+        <div class="ha-beneficio">
+
+            <div class="ha-beneficio-icono">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+
+            <div>
+                <strong>Solicitudes con seguimiento</strong>
+                <small>Consulta el estado de tu adopción.</small>
+            </div>
+
+        </div>
+
+        <div class="ha-beneficio">
+
+            <div class="ha-beneficio-icono">
+                <i class="fas fa-comments"></i>
+            </div>
+
+            <div>
+                <strong>Acompañamiento</strong>
+                <small>Comunicación con nuestro equipo.</small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         PROCESO DE ADOPCIÓN
+    ====================================== -->
+
+    <section class="ha-seccion"
+             id="proceso-adopcion">
+
+        <div class="ha-titulo">
+
+            <span class="ha-etiqueta">
+                TU NUEVA HISTORIA COMIENZA AQUÍ
+            </span>
+
+            <h2>
+                ¿Cómo funciona la <span>adopción?</span>
+            </h2>
+
+            <p>
+                Conoce los cuatro pasos para ofrecerle
+                una nueva oportunidad a una mascota.
+            </p>
+
+        </div>
+
+        <div class="ha-pasos">
+
+            <article class="ha-paso">
+
+                <span class="ha-paso-numero">01</span>
+
+                <div class="ha-paso-icono">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <h3>Encuentra</h3>
+
+                <p>
+                    Explora nuestro catálogo, utiliza
+                    los filtros de búsqueda y conoce
+                    las características de cada mascota.
+                </p>
+
+            </article>
+
+            <article class="ha-paso">
+
+                <span class="ha-paso-numero">02</span>
+
+                <div class="ha-paso-icono">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+
+                <h3>Envía tu solicitud</h3>
+
+                <p>
+                    Inicia sesión y completa el formulario
+                    de adopción. Cuéntanos sobre el hogar
+                    y los cuidados que puedes ofrecer.
+                </p>
+
+            </article>
+
+            <article class="ha-paso">
+
+                <span class="ha-paso-numero">03</span>
+
+                <div class="ha-paso-icono">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+
+                <h3>Revisión</h3>
+
+                <p>
+                    Nuestro equipo revisará tu solicitud.
+                    Puedes consultar su estado desde
+                    tu cuenta y comunicarte con nosotros.
+                </p>
+
+            </article>
+
+            <article class="ha-paso">
+
+                <span class="ha-paso-numero">04</span>
+
+                <div class="ha-paso-icono">
+                    <i class="fas fa-home"></i>
+                </div>
+
+                <h3>Un nuevo hogar</h3>
+
+                <p>
+                    Si tu solicitud es aprobada,
+                    contacta con nuestro equipo para
+                    coordinar los siguientes pasos
+                    de la adopción.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         PREPARACIÓN PARA ADOPTAR
+    ====================================== -->
+
+    <section class="ha-seccion">
+
+        <div class="ha-preparacion">
+
+            <div>
+
+                <span class="ha-etiqueta">
+                    BIENESTAR ANIMAL
+                </span>
+
+                <h2>
+                    ¿Estás preparado
+                    <span>para adoptar?</span>
+                </h2>
+
+                <p>
+                    Adoptar una mascota significa asumir
+                    una responsabilidad a largo plazo.
+                    Antes de tomar esta decisión, es
+                    importante considerar sus necesidades
+                    físicas, emocionales y de salud.
+                </p>
+
+                <p>
+                    Nuestra plataforma busca reducir
+                    el abandono animal promoviendo
+                    decisiones informadas y hogares
+                    responsables.
+                </p>
+
+                <div class="ha-aviso">
+
+                    <i class="fas fa-info-circle"></i>
+
+                    <strong>Recuerda:</strong>
+
+                    Una mascota no es un regalo temporal.
+                    Necesita tiempo, atención, alimentación,
+                    cuidados veterinarios y cariño durante
+                    toda su vida.
+
+                </div>
+
+            </div>
+
+
+            <!-- LISTA INTERACTIVA -->
+
+            <div class="ha-checklist">
+
+                <h3>Evalúa tu preparación</h3>
+
+                <p>
+                    Selecciona las condiciones que cumples
+                    antes de comenzar una adopción.
+                </p>
+
+                <label class="ha-check-item">
+
+                    <input type="checkbox"
+                           class="ha-check">
+
+                    <span>
+                        Tengo tiempo suficiente para
+                        cuidar y acompañar a una mascota.
+                    </span>
+
+                </label>
+
+                <label class="ha-check-item">
+
+                    <input type="checkbox"
+                           class="ha-check">
+
+                    <span>
+                        Mi hogar cuenta con un espacio
+                        seguro y adecuado.
+                    </span>
+
+                </label>
+
+                <label class="ha-check-item">
+
+                    <input type="checkbox"
+                           class="ha-check">
+
+                    <span>
+                        Puedo cubrir los gastos de
+                        alimentación y atención veterinaria.
+                    </span>
+
+                </label>
+
+                <label class="ha-check-item">
+
+                    <input type="checkbox"
+                           class="ha-check">
+
+                    <span>
+                        Las personas con quienes vivo
+                        están de acuerdo con la adopción.
+                    </span>
+
+                </label>
+
+                <label class="ha-check-item">
+
+                    <input type="checkbox"
+                           class="ha-check">
+
+                    <span>
+                        Comprendo que adoptar es un
+                        compromiso a largo plazo.
+                    </span>
+
+                </label>
+
+                <div class="ha-progreso-info">
+
+                    <span>Tu preparación</span>
+
+                    <span id="ha-porcentaje">0%</span>
+
+                </div>
+
+                <div class="ha-progreso"
+                     role="progressbar"
+                     aria-label="Preparación para adoptar"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="0"
+                     id="ha-progreso">
+
+                    <div class="ha-progreso-barra"
+                         id="ha-barra">
+                    </div>
+
+                </div>
+
+                <div class="ha-resultado"
+                     id="ha-resultado"
+                     aria-live="polite">
+
+                    Completa la lista para conocer
+                    tu avance de preparación.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         MASCOTAS DISPONIBLES
+    ====================================== -->
+
+    <section class="ha-seccion">
+
+        <div class="ha-titulo">
+
+            <span class="ha-etiqueta">
+                EL AMOR TIENE CUATRO PATAS
+            </span>
+
+            <h2>
+                Mascotas que esperan <span>un hogar</span>
+            </h2>
+
+            <p>
+                Conoce a algunos de nuestros compañeros
+                disponibles para adopción.
+            </p>
+
+        </div>
+
+        <div class="ha-mascotas">
+
+            {% for mascota in mascotas %}
+
+                <article class="ha-mascota">
+
+                    <div class="ha-mascota-imagen">
+
+                        {% if mascota.foto %}
+
+                            <img
+                                src="{{ mascota.foto.url }}"
+                                alt="Fotografía de {{ mascota.nombre }}"
+                                loading="lazy"
+                            >
+
+                        {% else %}
+
+                            <div class="ha-sin-foto">
+                                <i class="fas fa-paw"></i>
+                            </div>
+
+                        {% endif %}
+
+                        {% if mascota.disponible %}
+
+                            <span class="ha-disponible">
+                                ● Disponible
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="ha-mascota-info">
+
+                        <h3>{{ mascota.nombre }}</h3>
+
+                        <p>
+                            {{ mascota.especie }}
+                            ·
+                            {{ mascota.raza|default:"Raza no especificada" }}
+                        </p>
+
+                        <div class="ha-mascota-datos">
+
+                            <div class="ha-mascota-dato">
+
+                                <small>Edad</small>
+
+                                <strong>
+                                    {{ mascota.edad }} meses
+                                </strong>
+
+                            </div>
+
+                            <div class="ha-mascota-dato">
+
+                                <small>Tamaño</small>
+
+                                <strong>
+                                    {{ mascota.get_tamano_display|default:"Sin especificar" }}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <a href="{% url 'detalle_mascota' mascota.id %}"
+                           class="ha-boton">
+
+                            Conocer a {{ mascota.nombre }}
+
+                            <i class="fas fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="ha-vacio">
+
+                    <i class="fas fa-paw"></i>
+
+                    <p>
+                        Actualmente no hay mascotas
+                        disponibles para mostrar.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="ha-centrado">
+
+            <a href="{% url 'catalogo' %}"
+               class="ha-boton ha-boton-secundario">
+
+                Ver todas las mascotas
+
+                <i class="fas fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         HISTORIAL DE ADOPCIONES
+    ====================================== -->
+
+    {% if user.is_authenticated and not user.is_staff and not user.is_superuser %}
+
+        <section class="ha-seccion"
+                 id="mis-solicitudes">
+
+            <div class="ha-titulo">
+
+                <span class="ha-etiqueta">
+                    SEGUIMIENTO PERSONALIZADO
+                </span>
+
+                <h2>
+                    Mis solicitudes de <span>adopción</span>
+                </h2>
+
+                <p>
+                    Consulta el estado de tus solicitudes
+                    recientes y mantente informado sobre
+                    tu proceso de adopción.
+                </p>
+
+            </div>
+
+
+            <!-- INDICADORES -->
+
+            <div class="ha-estadisticas">
+
+                <div class="ha-estadistica">
+
+                    <i class="fas fa-clock ha-pendiente-color"></i>
+
+                    <strong
+                        id="ha-total-pendientes"
+                        class="ha-pendiente-color">
+                        0
+                    </strong>
+
+                    <small>Solicitudes pendientes</small>
+
+                </div>
+
+                <div class="ha-estadistica">
+
+                    <i class="fas fa-check-circle ha-aprobada-color"></i>
+
+                    <strong
+                        id="ha-total-aprobadas"
+                        class="ha-aprobada-color">
+                        0
+                    </strong>
+
+                    <small>Solicitudes aprobadas</small>
+
+                </div>
+
+                <div class="ha-estadistica">
+
+                    <i class="fas fa-times-circle ha-rechazada-color"></i>
+
+                    <strong
+                        id="ha-total-rechazadas"
+                        class="ha-rechazada-color">
+                        0
+                    </strong>
+
+                    <small>Solicitudes rechazadas</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="ha-historial">
+
+                <!-- FILTROS -->
+
+                <div class="ha-filtros">
+
+                    <button type="button"
+                            class="ha-filtro activo"
+                            data-estado="Todas"
+                            aria-pressed="true">
+                        Todas
+                    </button>
+
+                    <button type="button"
+                            class="ha-filtro"
+                            data-estado="Pendiente"
+                            aria-pressed="false">
+                        Pendientes
+                    </button>
+
+                    <button type="button"
+                            class="ha-filtro"
+                            data-estado="Aprobada"
+                            aria-pressed="false">
+                        Aprobadas
+                    </button>
+
+                    <button type="button"
+                            class="ha-filtro"
+                            data-estado="Rechazada"
+                            aria-pressed="false">
+                        Rechazadas
+                    </button>
+
+                </div>
+
+
+                <!-- SOLICITUDES REALES -->
+
+                {% for solicitud in solicitudes %}
+
+                    <article
+                        class="ha-solicitud"
+                        data-estado="{{ solicitud.estado }}"
+                    >
+
+                        <div class="ha-solicitud-foto">
+
+                            {% if solicitud.mascota.foto %}
+
+                                <img
+                                    src="{{ solicitud.mascota.foto.url }}"
+                                    alt="{{ solicitud.mascota.nombre }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <i class="fas fa-paw"></i>
+
+                            {% endif %}
+
+                        </div>
+
+                        <div class="ha-solicitud-info">
+
+                            <h3>
+                                {{ solicitud.mascota.nombre }}
+                            </h3>
+
+                            <p>
+                                Solicitud #{{ solicitud.id }}
+                            </p>
+
+                            <p>
+                                Enviada el
+                                {{ solicitud.fecha|date:"d/m/Y" }}
+                            </p>
+
+                        </div>
+
+                        {% if solicitud.estado == 'Aprobada' %}
+
+                            <span class="ha-estado aprobada">
+
+                                <i class="fas fa-check-circle"></i>
+                                Aprobada
+
+                            </span>
+
+                        {% elif solicitud.estado == 'Rechazada' %}
+
+                            <span class="ha-estado rechazada">
+
+                                <i class="fas fa-times-circle"></i>
+                                Rechazada
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="ha-estado pendiente">
+
+                                <i class="fas fa-clock"></i>
+                                Pendiente
+
+                            </span>
+
+                        {% endif %}
+
+                        <a
+                            href="{% url 'detalle_mascota' solicitud.mascota.id %}"
+                            class="ha-boton ha-boton-secundario"
+                        >
+                            Ver mascota
+                        </a>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="ha-vacio"
+                         id="ha-sin-solicitudes">
+
+                        <i class="fas fa-clipboard-list"></i>
+
+                        <p>
+                            Todavía no has enviado
+                            solicitudes de adopción.
+                        </p>
+
+                        <a href="{% url 'catalogo' %}"
+                           class="ha-boton">
+
+                            Explorar mascotas
+
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+
+                <div class="ha-vacio"
+                     id="ha-sin-resultados"
+                     style="display: none;">
+
+                    No tienes solicitudes con este estado.
+
+                </div>
+
+
+                <div class="ha-centrado">
+
+                    <a href="{% url 'perfil' %}"
+                       class="ha-boton ha-boton-secundario">
+
+                        <i class="fas fa-user"></i>
+
+                        Consultar mi perfil
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    {% elif not user.is_authenticated %}
+
+        <section class="ha-seccion">
+
+            <div class="ha-preparacion">
+
+                <div>
+
+                    <span class="ha-etiqueta">
+                        SEGUIMIENTO DE ADOPCIONES
+                    </span>
+
+                    <h2>
+                        Consulta tus <span>solicitudes</span>
+                    </h2>
+
+                    <p>
+                        Inicia sesión para enviar solicitudes,
+                        consultar su estado, guardar mascotas
+                        favoritas y comunicarte con nuestro equipo.
+                    </p>
+
+                </div>
+
+                <div class="ha-checklist">
+
+                    <h3>Forma parte de nuestra comunidad</h3>
+
+                    <p>
+                        Crea una cuenta para comenzar
+                        tu proceso de adopción.
+                    </p>
+
+                    <div class="ha-hero-botones">
+
+                        <a href="{% url 'login' %}"
+                           class="ha-boton">
+
+                            Iniciar sesión
+
+                        </a>
+
+                        <a href="{% url 'registro' %}"
+                           class="ha-boton ha-boton-secundario">
+
+                            Crear cuenta
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- =====================================
+         PREGUNTAS FRECUENTES
+    ====================================== -->
+
+    <section class="ha-seccion">
+
+        <div class="ha-preguntas">
+
+            <div class="ha-titulo">
+
+                <span class="ha-etiqueta">
+                    ESTAMOS PARA AYUDARTE
+                </span>
+
+                <h2>
+                    Preguntas <span>frecuentes</span>
+                </h2>
+
+                <p>
+                    Resuelve tus dudas antes de comenzar
+                    una nueva historia con tu mascota.
+                </p>
+
+                <br>
+
+                {% if user.is_authenticated %}
+
+                    {% if user.is_staff or user.is_superuser %}
+
+                        <a href="{% url 'bandeja_mensajes' %}"
+                           class="ha-boton ha-boton-secundario">
+
+                            <i class="fas fa-comments"></i>
+                            Consultar mensajes
+
+                        </a>
+
+                    {% else %}
+
+                        <a href="{% url 'chat_usuario' %}"
+                           class="ha-boton ha-boton-secundario">
+
+                            <i class="fas fa-comments"></i>
+                            Hablar con nuestro equipo
+
+                        </a>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <a href="{% url 'login' %}"
+                       class="ha-boton ha-boton-secundario">
+
+                        Iniciar sesión para contactarnos
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+            <div class="ha-faq">
+
+                <details>
+
+                    <summary>
+                        ¿Cómo puedo solicitar una adopción?
+                    </summary>
+
+                    <p>
+                        Crea una cuenta, inicia sesión,
+                        selecciona una mascota disponible
+                        y completa el formulario que aparece
+                        en su página de información.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        ¿Cómo sé si aprobaron mi solicitud?
+                    </summary>
+
+                    <p>
+                        Puedes consultar el estado de tu
+                        solicitud desde tu perfil o desde
+                        esta página, en el apartado
+                        Mis solicitudes de adopción.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        ¿Qué sucede si mi solicitud es rechazada?
+                    </summary>
+
+                    <p>
+                        Puedes comunicarte con nuestro equipo
+                        para recibir orientación y conocer
+                        otras mascotas disponibles que se
+                        adapten a tus posibilidades.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        ¿Puedo guardar mascotas para verlas después?
+                    </summary>
+
+                    <p>
+                        Sí. Inicia sesión y presiona el corazón
+                        de una mascota en el catálogo.
+                        Podrás encontrarla posteriormente
+                        en la sección Mis favoritos de tu perfil.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        ¿Cómo puedo conocer el estado de salud
+                        de una mascota?
+                    </summary>
+
+                    <p>
+                        Consulta su ficha de información.
+                        Cuando estos datos estén registrados,
+                        podrás conocer su estado de vacunación
+                        y esterilización. Si tienes dudas,
+                        comunícate con nuestro equipo.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        ¿Una solicitud aprobada significa
+                        que la adopción está finalizada?
+                    </summary>
+
+                    <p>
+                        No necesariamente. La aprobación
+                        permite continuar con el proceso.
+                        Es importante contactar con el equipo
+                        para coordinar los pasos restantes.
+                    </p>
+
+                </details>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         BANNER FINAL
+    ====================================== -->
+
+    <section class="ha-seccion">
+
+        <div class="ha-banner">
+
+            <div>
+
+                <h2>
+                    <i class="fas fa-paw"></i>
+                    Cambia una vida. Encuentra un amigo.
+                </h2>
+
+                <p>
+                    El hogar que una mascota necesita
+                    podría ser el tuyo.
+                </p>
+
+            </div>
+
+            <a href="{% url 'catalogo' %}"
+               class="ha-boton">
+
+                <i class="fas fa-heart"></i>
+                Encontrar mi compañero
+
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- =====================================
+     FUNCIONALIDADES JAVASCRIPT
+====================================== -->
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const pagina = document.querySelector('.ha-adopciones');
+
+    if (!pagina) {
+        return;
+    }
+
+
+    // =====================================
+    // EVALUACIÓN DE PREPARACIÓN
+    // =====================================
+
+    const casillas = pagina.querySelectorAll('.ha-check');
+
+    const barra = document.getElementById('ha-barra');
+
+    const progreso = document.getElementById('ha-progreso');
+
+    const porcentaje = document.getElementById('ha-porcentaje');
+
+    const resultado = document.getElementById('ha-resultado');
+
+
+    function actualizarPreparacion() {
+
+        if (!casillas.length || !barra ||
+            !porcentaje || !resultado || !progreso) {
+            return;
+        }
+
+        let seleccionadas = 0;
+
+        casillas.forEach(function (casilla) {
+
+            if (casilla.checked) {
+                seleccionadas++;
+            }
+
+        });
+
+        const avance = Math.round(
+            (seleccionadas / casillas.length) * 100
+        );
+
+        barra.style.width = avance + '%';
+
+        porcentaje.textContent = avance + '%';
+
+        progreso.setAttribute('aria-valuenow', avance);
+
+
+        if (avance === 100) {
+
+            resultado.textContent =
+                '¡Has completado la lista! Considera estas condiciones antes de enviar tu solicitud. Esta evaluación no garantiza la aprobación de una adopción.';
+
+        } else if (avance >= 60) {
+
+            resultado.textContent =
+                'Vas por buen camino. Revisa las condiciones que todavía tienes pendientes.';
+
+        } else if (avance > 0) {
+
+            resultado.textContent =
+                'Continúa evaluando las responsabilidades que implica adoptar una mascota.';
+
+        } else {
+
+            resultado.textContent =
+                'Completa la lista para conocer tu avance de preparación.';
+
+        }
+
+    }
+
+
+    casillas.forEach(function (casilla) {
+
+        casilla.addEventListener(
+            'change',
+            actualizarPreparacion
+        );
+
+    });
+
+    actualizarPreparacion();
+
+
+    // =====================================
+    // INDICADORES DE SOLICITUDES
+    // =====================================
+
+    const solicitudes = pagina.querySelectorAll(
+        '.ha-solicitud'
+    );
+
+    let pendientes = 0;
+    let aprobadas = 0;
+    let rechazadas = 0;
+
+
+    solicitudes.forEach(function (solicitud) {
+
+        const estado = solicitud.dataset.estado;
+
+        if (estado === 'Pendiente') {
+
+            pendientes++;
+
+        } else if (estado === 'Aprobada') {
+
+            aprobadas++;
+
+        } else if (estado === 'Rechazada') {
+
+            rechazadas++;
+
+        }
+
+    });
+
+
+    const totalPendientes = document.getElementById(
+        'ha-total-pendientes'
+    );
+
+    const totalAprobadas = document.getElementById(
+        'ha-total-aprobadas'
+    );
+
+    const totalRechazadas = document.getElementById(
+        'ha-total-rechazadas'
+    );
+
+
+    if (totalPendientes) {
+
+        totalPendientes.textContent = pendientes;
+
+    }
+
+    if (totalAprobadas) {
+
+        totalAprobadas.textContent = aprobadas;
+
+    }
+
+    if (totalRechazadas) {
+
+        totalRechazadas.textContent = rechazadas;
+
+    }
+
+
+    // =====================================
+    // FILTRAR SOLICITUDES
+    // =====================================
+
+    const filtros = pagina.querySelectorAll('.ha-filtro');
+
+    const sinResultados = document.getElementById(
+        'ha-sin-resultados'
+    );
+
+    const sinSolicitudes = document.getElementById(
+        'ha-sin-solicitudes'
+    );
+
+
+    filtros.forEach(function (filtro) {
+
+        filtro.addEventListener('click', function () {
+
+            const estadoSeleccionado = filtro.dataset.estado;
+
+            filtros.forEach(function (boton) {
+
+                boton.classList.remove('activo');
+
+                boton.setAttribute(
+                    'aria-pressed',
+                    'false'
+                );
+
+            });
+
+            filtro.classList.add('activo');
+
+            filtro.setAttribute('aria-pressed', 'true');
+
+            let visibles = 0;
+
+
+            solicitudes.forEach(function (solicitud) {
+
+                const mostrar =
+                    estadoSeleccionado === 'Todas' ||
+                    solicitud.dataset.estado === estadoSeleccionado;
+
+                solicitud.hidden = !mostrar;
+
+                if (mostrar) {
+                    visibles++;
+                }
+
+            });
+
+
+            if (sinSolicitudes) {
+
+                sinSolicitudes.style.display =
+                    estadoSeleccionado === 'Todas'
+                    ? 'block'
+                    : 'none';
+
+            }
+
+
+            if (sinResultados) {
+
+                const mostrarVacio =
+                    visibles === 0 &&
+                    (
+                        solicitudes.length > 0 ||
+                        estadoSeleccionado !== 'Todas'
+                    );
+
+                sinResultados.style.display =
+                    mostrarVacio ? 'block' : 'none';
+
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

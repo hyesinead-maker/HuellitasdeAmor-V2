@@ -1,0 +1,1448 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Huellitas de Amor. Encuentra a tu compañero ideal mediante la adopción responsable.">
+
+    <meta name="theme-color" content="#007D80">
+
+    <title>
+        {% block title %}Huellitas de Amor{% endblock %}
+    </title>
+
+    <!-- TIPOGRAFÍAS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- ICONOS -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- ESTILOS PRINCIPALES -->
+
+    <link rel="stylesheet"
+          href="{% static 'mascotas/css/estilos.css' %}">
+
+    {% block extra_css %}
+    {% endblock %}
+
+    <style>
+
+        /* ======================================
+           IDENTIDAD VISUAL DEL SITIO
+        ====================================== */
+
+        :root {
+            --ha-turquesa: #007D80;
+            --ha-turquesa-oscuro: #00676A;
+            --ha-crema: #FAF7F0;
+            --ha-dorado: #EAB34F;
+            --ha-negro: #242424;
+            --ha-texto: #252525;
+        }
+
+        body.sitio-huellistas {
+            margin: 0;
+            background: var(--ha-crema);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ha-texto);
+        }
+
+        /* ======================================
+           ENCABEZADO
+        ====================================== */
+
+        .sitio-huellistas .encabezado {
+            background: #FFFCF7;
+            border-bottom: 1px solid #E9E4DA;
+            width: 100%;
+            position: relative;
+            z-index: 1000;
+            box-shadow: none;
+        }
+
+        .sitio-huellistas .navegacion {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            box-sizing: border-box;
+        }
+
+        /* ======================================
+           LOGOTIPO
+        ====================================== */
+
+        .sitio-huellistas .logo {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            text-decoration: none;
+            flex-shrink: 0;
+            padding-right: 22px;
+            border-right: 1px solid #D9D4CB;
+        }
+
+        .sitio-huellistas .logo-huella {
+            color: #329E9E;
+            display: flex;
+            align-items: center;
+        }
+
+        .sitio-huellistas .logo-huella svg {
+            width: 52px;
+            height: 52px;
+        }
+
+        .sitio-huellistas .logo-texto {
+            display: flex;
+            flex-direction: column;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 27px;
+            line-height: 0.95;
+            letter-spacing: -1px;
+        }
+
+        .sitio-huellistas .logo-texto strong:first-child {
+            color: #242424;
+        }
+
+        .sitio-huellistas .logo-texto strong:last-child {
+            color: var(--ha-turquesa);
+        }
+
+        /* ======================================
+           MENÚ PRINCIPAL
+        ====================================== */
+
+        .sitio-huellistas .menu {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .sitio-huellistas .menu-enlace {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 18px;
+            color: #222222;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 30px;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .sitio-huellistas .menu-enlace::after {
+            display: none;
+        }
+
+        .sitio-huellistas .menu-enlace:hover {
+            background: #E3F1EE;
+            color: var(--ha-turquesa);
+        }
+
+        .sitio-huellistas .menu-enlace.activo {
+            background: var(--ha-turquesa);
+            color: white;
+        }
+
+        .sitio-huellistas .menu-movil-boton {
+            display: none;
+        }
+
+        /* ======================================
+           BOTONES DE USUARIO
+        ====================================== */
+
+        .sitio-huellistas .navegacion-usuario {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .sitio-huellistas .enlace-iniciar-sesion,
+        .sitio-huellistas .btn-registro {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 11px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .sitio-huellistas .enlace-iniciar-sesion {
+            border: 1px solid var(--ha-turquesa);
+            color: #242424;
+            background: transparent;
+        }
+
+        .sitio-huellistas .enlace-iniciar-sesion:hover {
+            background: #E3F1EE;
+        }
+
+        .sitio-huellistas .btn-registro {
+            background: var(--ha-turquesa);
+            border: 1px solid var(--ha-turquesa);
+            color: white;
+        }
+
+        .sitio-huellistas .btn-registro:hover {
+            background: var(--ha-turquesa-oscuro);
+        }
+
+        /* ======================================
+           MENÚ DESPLEGABLE DE LA CUENTA
+        ====================================== */
+
+        .sitio-huellistas .menu-usuario {
+            position: relative;
+        }
+
+        .sitio-huellistas .usuario-boton {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 12px;
+            border-radius: 30px;
+            cursor: pointer;
+            list-style: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .sitio-huellistas .usuario-boton::-webkit-details-marker {
+            display: none;
+        }
+
+        .sitio-huellistas .usuario-avatar {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #DDEEEA;
+            color: var(--ha-turquesa);
+            border-radius: 50%;
+        }
+
+        .sitio-huellistas .usuario-flecha {
+            font-size: 10px;
+        }
+
+        .sitio-huellistas .usuario-desplegable {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 12px);
+            width: 270px;
+            background: white;
+            border: 1px solid #DFE8E4;
+            border-radius: 15px;
+            padding: 10px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+            z-index: 1100;
+            box-sizing: border-box;
+        }
+
+        .sitio-huellistas .usuario-info {
+            padding: 13px;
+            border-bottom: 1px solid #E5EDE9;
+            margin-bottom: 7px;
+        }
+
+        .sitio-huellistas .usuario-info strong {
+            display: block;
+            color: var(--ha-turquesa);
+        }
+
+        .sitio-huellistas .usuario-info small {
+            display: block;
+            color: #777777;
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .sitio-huellistas .usuario-desplegable a,
+        .sitio-huellistas .btn-salir {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px;
+            color: #333333;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .sitio-huellistas .usuario-desplegable a i {
+            width: 18px;
+            color: var(--ha-turquesa);
+        }
+
+        .sitio-huellistas .usuario-desplegable a:hover {
+            background: #E5F2EF;
+        }
+
+        .sitio-huellistas .formulario-logout {
+            margin: 6px 0 0;
+            padding-top: 6px;
+            border-top: 1px solid #E5EDE9;
+        }
+
+        .sitio-huellistas .btn-salir {
+            border: none;
+            background: transparent;
+            color: #BC3F45;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .sitio-huellistas .btn-salir:hover {
+            background: #FFF0F0;
+        }
+
+        /* ======================================
+           MENSAJES DEL SISTEMA
+        ====================================== */
+
+        .sitio-huellistas .contenedor-mensajes {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 25px;
+        }
+
+        .sitio-huellistas .mensaje {
+            padding: 14px 18px;
+            border-radius: 9px;
+            background: #E1F2EE;
+            color: #00676A;
+            border-left: 4px solid #007D80;
+            margin-bottom: 10px;
+        }
+
+        .sitio-huellistas .mensaje.success {
+            background: #DDF5E8;
+            color: #166534;
+            border-left-color: #16A34A;
+        }
+
+        .sitio-huellistas .mensaje.error {
+            background: #FDE8E8;
+            color: #991B1B;
+            border-left-color: #DC2626;
+        }
+
+        .sitio-huellistas .mensaje.warning {
+            background: #FFF3D8;
+            color: #92400E;
+            border-left-color: #EAB34F;
+        }
+
+        /* ======================================
+           PIE DE PÁGINA
+        ====================================== */
+
+        .sitio-huellistas .pie {
+            background: #242424;
+            color: white;
+            padding: 38px 30px 0;
+            margin-top: 0;
+        }
+
+        .sitio-huellistas .pie-contenedor {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.3fr 1.2fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .sitio-huellistas .pie-marca {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .sitio-huellistas .pie-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .sitio-huellistas .pie-logo-icono {
+            color: #36A5A5;
+            display: flex;
+            align-items: center;
+        }
+
+        .sitio-huellistas .pie-logo-icono svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        .sitio-huellistas .pie-logo-texto {
+            color: white;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 25px;
+            line-height: 1;
+        }
+
+        .sitio-huellistas .pie-logo-texto strong {
+            color: #48ADAD;
+        }
+
+        .sitio-huellistas .pie-marca p {
+            border-left: 1px solid #777777;
+            padding-left: 20px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #EEEEEE;
+        }
+
+        .sitio-huellistas .pie-columna h3 {
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            margin: 0 0 15px;
+        }
+
+        .sitio-huellistas .pie-columna a,
+        .sitio-huellistas .pie-columna p {
+            color: #E9E9E9;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .sitio-huellistas .pie-columna a {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            text-decoration: none;
+            margin-bottom: 5px;
+        }
+
+        .sitio-huellistas .pie-columna a:hover {
+            color: #65CECE;
+        }
+
+        .sitio-huellistas .pie-valores {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin: 15px 0;
+        }
+
+        .sitio-huellistas .pie-valores span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: white;
+            font-size: 12px;
+            padding: 9px 12px;
+            background: #007D80;
+            border-radius: 25px;
+        }
+
+        .sitio-huellistas .pie-inferior {
+            max-width: 1400px;
+            margin: 30px auto 0;
+            padding: 17px 0;
+            border-top: 1px solid #484848;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .sitio-huellistas .pie-inferior p {
+            margin: 0;
+            color: #BDBDBD;
+            font-size: 12px;
+        }
+
+        .sitio-huellistas .pie-inferior i {
+            color: #48ADAD;
+        }
+
+        /* ======================================
+           DISEÑO RESPONSIVO
+        ====================================== */
+
+        @media (max-width: 1150px) {
+
+            .sitio-huellistas .navegacion {
+                gap: 12px;
+                padding: 12px 20px;
+            }
+
+            .sitio-huellistas .menu-enlace {
+                padding: 10px 11px;
+                font-size: 13px;
+            }
+
+            .sitio-huellistas .logo-texto {
+                font-size: 23px;
+            }
+
+            .sitio-huellistas .logo {
+                padding-right: 12px;
+            }
+
+            .sitio-huellistas .pie-contenedor {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+        @media (max-width: 1000px) {
+
+            .sitio-huellistas .navegacion {
+                flex-wrap: wrap;
+            }
+
+            .sitio-huellistas .logo {
+                border-right: none;
+                margin-right: auto;
+            }
+
+            .sitio-huellistas .menu-movil-boton {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                border: 1px solid #D7E5E0;
+                border-radius: 10px;
+                background: white;
+                color: var(--ha-turquesa);
+                font-size: 19px;
+                cursor: pointer;
+            }
+
+            .sitio-huellistas .menu {
+                display: none;
+                order: 4;
+                flex: 0 0 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 5px;
+                padding: 10px 0;
+            }
+
+            .sitio-huellistas .menu.menu-abierto {
+                display: flex;
+            }
+
+            .sitio-huellistas .menu-enlace {
+                justify-content: flex-start;
+                border-radius: 9px;
+                padding: 12px 16px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .sitio-huellistas .navegacion {
+                padding: 12px 15px;
+            }
+
+            .sitio-huellistas .logo-texto {
+                font-size: 21px;
+            }
+
+            .sitio-huellistas .logo-huella svg {
+                width: 43px;
+                height: 43px;
+            }
+
+            .sitio-huellistas .navegacion-usuario {
+                gap: 6px;
+            }
+
+            .sitio-huellistas .enlace-iniciar-sesion,
+            .sitio-huellistas .btn-registro {
+                font-size: 11px;
+                padding: 9px 12px;
+            }
+
+            .sitio-huellistas .pie {
+                padding: 30px 20px 0;
+            }
+
+            .sitio-huellistas .pie-contenedor {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .sitio-huellistas .pie-marca {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .sitio-huellistas .pie-marca p {
+                border-left: none;
+                padding-left: 0;
+            }
+
+            .sitio-huellistas .pie-inferior {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="sitio-huellistas">
+
+    <!-- ======================================
+         ENCABEZADO PRINCIPAL
+    ====================================== -->
+
+    <header class="encabezado">
+
+        <nav class="navegacion"
+             aria-label="Navegación principal">
+
+            <!-- LOGOTIPO -->
+
+            <a href="{% url 'inicio' %}"
+               class="logo"
+               aria-label="Huellitas de Amor - Inicio">
+
+                <span class="logo-huella"
+                      aria-hidden="true">
+
+                    <svg viewBox="0 0 64 64"
+                         fill="none">
+
+                        <path
+                            d="M32 57 L9 34 C-5 18 15 1 32 18 C49 1 69 18 55 34 Z"
+                            stroke="currentColor"
+                            stroke-width="4.5"
+                            stroke-linejoin="round"/>
+
+                        <ellipse cx="21" cy="27"
+                                 rx="4" ry="5.5"
+                                 fill="currentColor"/>
+
+                        <ellipse cx="29" cy="21"
+                                 rx="4" ry="5.5"
+                                 fill="currentColor"/>
+
+                        <ellipse cx="38" cy="22"
+                                 rx="4" ry="5.5"
+                                 fill="currentColor"/>
+
+                        <ellipse cx="45" cy="29"
+                                 rx="4" ry="5.5"
+                                 fill="currentColor"/>
+
+                        <path
+                            d="M22 39 C22 33 28 29 33 30 C39 30 44 35 43 40 C42 47 35 42 32 42 C28 42 22 47 22 39 Z"
+                            fill="currentColor"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="logo-texto">
+
+                    <strong>Huellitas</strong>
+
+                    <strong>de Amor</strong>
+
+                </span>
+
+            </a>
+
+            <!-- MENÚ MÓVIL -->
+
+            <button type="button"
+                    class="menu-movil-boton"
+                    id="menu-movil-boton"
+                    aria-label="Abrir menú"
+                    aria-controls="menu-principal"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars"
+                   aria-hidden="true"></i>
+
+            </button>
+
+            <!-- MENÚ PRINCIPAL -->
+
+            <div class="menu" id="menu-principal">
+
+                <a href="{% url 'inicio' %}"
+                   class="menu-enlace {% if request.resolver_match.url_name == 'inicio' %}activo{% endif %}">
+                    Inicio
+                </a>
+
+                <a href="{% url 'catalogo' %}"
+                   class="menu-enlace {% if request.resolver_match.url_name == 'catalogo' or request.resolver_match.url_name == 'detalle_mascota' %}activo{% endif %}">
+                    Mascotas
+                </a>
+
+                <a href="{% url 'adopciones' %}"
+                   class="menu-enlace {% if request.resolver_match.url_name == 'adopciones' %}activo{% endif %}">
+                    Adopciones
+                </a>
+
+                <a href="{% url 'nosotros' %}"
+                   class="menu-enlace {% if request.resolver_match.url_name == 'nosotros' %}activo{% endif %}">
+                    Nosotros
+                </a>
+
+                {% url 'historias' as historias_url %}
+
+                {% if historias_url %}
+
+                    <a href="{{ historias_url }}"
+                       class="menu-enlace {% if request.resolver_match.url_name == 'historias' %}activo{% endif %}">
+                        Historias
+                    </a>
+
+                {% endif %}
+
+                <a href="{% url 'ver_resenas' %}"
+                   class="menu-enlace {% if request.resolver_match.url_name == 'ver_resenas' or request.resolver_match.url_name == 'crear_resena' or request.resolver_match.url_name == 'editar_resena' or request.resolver_match.url_name == 'eliminar_resena' %}activo{% endif %}">
+                    Reseñas
+                </a>
+
+            </div>
+
+            <!-- ======================================
+                 ZONA DE USUARIO
+            ====================================== -->
+
+            <div class="navegacion-usuario">
+
+                {% if user.is_authenticated %}
+
+                    <details class="menu-usuario">
+
+                        <summary class="usuario-boton">
+
+                            <span class="usuario-avatar">
+
+                                <i class="fa-regular fa-user"></i>
+
+                            </span>
+
+                            <span class="usuario-nombre">
+
+                                {% if user.is_staff or user.is_superuser %}
+
+                                    Administrador
+
+                                {% else %}
+
+                                    Mi cuenta
+
+                                {% endif %}
+
+                            </span>
+
+                            <span class="usuario-flecha">
+
+                                <i class="fa-solid fa-chevron-down"></i>
+
+                            </span>
+
+                        </summary>
+
+                        <div class="usuario-desplegable">
+
+                            <div class="usuario-info">
+
+                                <strong>
+                                    {{ user.first_name|default:user.username }}
+                                </strong>
+
+                                <small>
+                                    {{ user.email|default:"Cuenta registrada" }}
+                                </small>
+
+                            </div>
+
+                            {% if user.is_superuser %}
+
+                                <!-- SUPERUSUARIO -->
+
+                                <a href="{% url 'panel_administrador' %}"
+                                   class="enlace-admin">
+
+                                    <i class="fa-solid fa-chart-line"></i>
+
+                                    Panel administrativo
+
+                                </a>
+
+                                <a href="{% url 'agregar_mascota' %}">
+
+                                    <i class="fa-solid fa-circle-plus"></i>
+
+                                    Agregar mascota
+
+                                </a>
+
+                                <a href="{% url 'gestionar_mascotas' %}">
+
+                                    <i class="fa-solid fa-paw"></i>
+
+                                    Gestionar mascotas
+
+                                </a>
+
+                                <a href="{% url 'gestionar_solicitudes' %}">
+
+                                    <i class="fa-solid fa-clipboard-list"></i>
+
+                                    Solicitudes de adopción
+
+                                </a>
+
+                                <a href="{% url 'gestionar_usuarios' %}">
+
+                                    <i class="fa-solid fa-users"></i>
+
+                                    Gestionar usuarios
+
+                                </a>
+
+                                <a href="{% url 'gestionar_resenas' %}">
+
+                                    <i class="fa-regular fa-star"></i>
+
+                                    Gestionar reseñas
+
+                                </a>
+
+                                <a href="{% url 'bandeja_mensajes' %}">
+
+                                    <i class="fa-regular fa-envelope"></i>
+
+                                    Bandeja de mensajes
+
+                                </a>
+
+                            {% elif user.is_staff %}
+
+                                <!-- PERSONAL ADMINISTRATIVO -->
+
+                                <a href="{% url 'admin:index' %}"
+                                   class="enlace-admin">
+
+                                    <i class="fa-solid fa-gear"></i>
+
+                                    Administración
+
+                                </a>
+
+                                <a href="{% url 'catalogo' %}">
+
+                                    <i class="fa-solid fa-paw"></i>
+
+                                    Ver mascotas
+
+                                </a>
+
+                            {% else %}
+
+                                <!-- USUARIO NORMAL -->
+
+                                <a href="{% url 'perfil' %}"
+                                   class="enlace-perfil">
+
+                                    <i class="fa-regular fa-user"></i>
+
+                                    Mi perfil
+
+                                </a>
+
+                                <a href="{% url 'perfil' %}">
+
+                                    <i class="fa-regular fa-heart"></i>
+
+                                    Mis favoritos
+
+                                </a>
+
+                                <a href="{% url 'adopciones' %}">
+
+                                    <i class="fa-solid fa-clipboard-list"></i>
+
+                                    Mis solicitudes
+
+                                </a>
+
+                                <a href="{% url 'perfil' %}">
+
+                                    <i class="fa-regular fa-star"></i>
+
+                                    Mis reseñas
+
+                                </a>
+
+                                <a href="{% url 'chat_usuario' %}">
+
+                                    <i class="fa-regular fa-comments"></i>
+
+                                    Mis mensajes
+
+                                </a>
+
+                                <a href="{% url 'editar_perfil' %}">
+
+                                    <i class="fa-solid fa-user-pen"></i>
+
+                                    Editar perfil
+
+                                </a>
+
+                                <a href="{% url 'cambiar_contrasena' %}">
+
+                                    <i class="fa-solid fa-lock"></i>
+
+                                    Seguridad
+
+                                </a>
+
+                            {% endif %}
+
+                            <!-- CERRAR SESIÓN -->
+
+                            <form method="POST"
+                                  action="{% url 'logout' %}"
+                                  class="formulario-logout">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="btn-salir">
+
+                                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                                    Cerrar sesión
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </details>
+
+                {% else %}
+
+                    <!-- VISITANTES -->
+
+                    <a href="{% url 'login' %}"
+                       class="enlace-iniciar-sesion">
+
+                        <i class="fa-regular fa-user"></i>
+
+                        Iniciar sesión
+
+                    </a>
+
+                    <a href="{% url 'registro' %}"
+                       class="btn-registro">
+
+                        <i class="fa-solid fa-paw"></i>
+
+                        Registrarse
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- ======================================
+         CONTENIDO PRINCIPAL
+    ====================================== -->
+
+    <main class="contenido"
+          id="contenido-principal">
+
+        {% if messages %}
+
+            <div class="contenedor-mensajes"
+                 aria-live="polite">
+
+                {% for message in messages %}
+
+                    <div class="mensaje {{ message.tags }}"
+                         role="status">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <!-- ======================================
+         PIE DE PÁGINA
+    ====================================== -->
+
+    <footer class="pie">
+
+        <div class="pie-contenedor">
+
+            <!-- IDENTIDAD DE LA MARCA -->
+
+            <div class="pie-marca">
+
+                <a href="{% url 'inicio' %}"
+                   class="pie-logo">
+
+                    <span class="pie-logo-icono"
+                          aria-hidden="true">
+
+                        <svg viewBox="0 0 64 64"
+                             fill="none">
+
+                            <path
+                                d="M32 57 L9 34 C-5 18 15 1 32 18 C49 1 69 18 55 34 Z"
+                                stroke="currentColor"
+                                stroke-width="4.5"
+                                stroke-linejoin="round"/>
+
+                            <ellipse cx="21" cy="27"
+                                     rx="4" ry="5.5"
+                                     fill="currentColor"/>
+
+                            <ellipse cx="29" cy="21"
+                                     rx="4" ry="5.5"
+                                     fill="currentColor"/>
+
+                            <ellipse cx="38" cy="22"
+                                     rx="4" ry="5.5"
+                                     fill="currentColor"/>
+
+                            <ellipse cx="45" cy="29"
+                                     rx="4" ry="5.5"
+                                     fill="currentColor"/>
+
+                            <path
+                                d="M22 39 C22 33 28 29 33 30 C39 30 44 35 43 40 C42 47 35 42 32 42 C28 42 22 47 22 39 Z"
+                                fill="currentColor"/>
+
+                        </svg>
+
+                    </span>
+
+                    <span class="pie-logo-texto">
+
+                        Huellitas<br>
+
+                        <strong>de Amor</strong>
+
+                    </span>
+
+                </a>
+
+                <p>
+                    Plataforma de adopción responsable
+                    que conecta mascotas con hogares
+                    llenos de amor.
+                </p>
+
+            </div>
+
+            <!-- ENLACES RÁPIDOS -->
+
+            <div class="pie-columna">
+
+                <h3>Enlaces rápidos</h3>
+
+                <a href="{% url 'inicio' %}">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                    Inicio
+
+                </a>
+
+                <a href="{% url 'catalogo' %}">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                    Mascotas
+
+                </a>
+
+                <a href="{% url 'adopciones' %}">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                    Adopciones
+
+                </a>
+
+                <a href="{% url 'nosotros' %}">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                    Nosotros
+
+                </a>
+
+                {% if historias_url %}
+
+                    <a href="{{ historias_url }}">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                        Historias
+
+                    </a>
+
+                {% endif %}
+
+                <a href="{% url 'ver_resenas' %}">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                    Reseñas
+
+                </a>
+
+            </div>
+
+            <!-- CONTACTO -->
+
+            <div class="pie-columna">
+
+                <h3>Contáctanos</h3>
+
+                <p>
+                    Estamos para ayudarte durante
+                    el proceso de adopción.
+                </p>
+
+                {% if user.is_authenticated %}
+
+                    {% if user.is_superuser %}
+
+                        <a href="{% url 'bandeja_mensajes' %}">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                            Bandeja de mensajes
+
+                        </a>
+
+                    {% elif not user.is_staff %}
+
+                        <a href="{% url 'chat_usuario' %}">
+
+                            <i class="fa-regular fa-comments"></i>
+
+                            Enviar un mensaje
+
+                        </a>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <a href="{% url 'login' %}">
+
+                        <i class="fa-regular fa-envelope"></i>
+
+                        Inicia sesión para contactarnos
+
+                    </a>
+
+                {% endif %}
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    México
+
+                </p>
+
+            </div>
+
+            <!-- COMUNIDAD -->
+
+            <div class="pie-columna">
+
+                <h3>Nuestra comunidad</h3>
+
+                <p>
+                    Juntos podemos transformar
+                    la vida de más animales.
+                </p>
+
+                <div class="pie-valores">
+
+                    <span>
+
+                        <i class="fa-solid fa-paw"></i>
+
+                        Adopta
+
+                    </span>
+
+                    <span>
+
+                        <i class="fa-regular fa-heart"></i>
+
+                        Cuida
+
+                    </span>
+
+                    <span>
+
+                        <i class="fa-solid fa-shield-heart"></i>
+
+                        Protege
+
+                    </span>
+
+                </div>
+
+                <a href="{% url 'catalogo' %}"
+                   class="pie-llamada">
+
+                    Encuentra a tu compañero ideal
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- DERECHOS RESERVADOS -->
+
+        <div class="pie-inferior">
+
+            <p>
+                © {% now "Y" %} Huellitas de Amor.
+                Todos los derechos reservados.
+            </p>
+
+            <p>
+
+                Hecho con
+
+                <i class="fa-solid fa-heart"></i>
+
+                por amor a los animales.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- ======================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const botonMenu = document.getElementById(
+                    "menu-movil-boton"
+                );
+
+                const menu = document.getElementById(
+                    "menu-principal"
+                );
+
+                const menuUsuario = document.querySelector(
+                    ".menu-usuario"
+                );
+
+                function cerrarMenu() {
+
+                    if (!botonMenu || !menu) return;
+
+                    menu.classList.remove("menu-abierto");
+
+                    botonMenu.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                    botonMenu.setAttribute(
+                        "aria-label",
+                        "Abrir menú"
+                    );
+
+                    botonMenu.innerHTML =
+                        '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+
+                }
+
+                if (botonMenu && menu) {
+
+                    botonMenu.addEventListener(
+                        "click",
+                        function () {
+
+                            const abierto = menu.classList.toggle(
+                                "menu-abierto"
+                            );
+
+                            botonMenu.setAttribute(
+                                "aria-expanded",
+                                String(abierto)
+                            );
+
+                            botonMenu.setAttribute(
+                                "aria-label",
+                                abierto
+                                    ? "Cerrar menú"
+                                    : "Abrir menú"
+                            );
+
+                            botonMenu.innerHTML = abierto
+                                ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+                                : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+
+                            if (menuUsuario) {
+
+                                menuUsuario.removeAttribute("open");
+
+                            }
+
+                        }
+                    );
+
+                    menu.querySelectorAll("a").forEach(
+                        function (enlace) {
+
+                            enlace.addEventListener(
+                                "click",
+                                cerrarMenu
+                            );
+
+                        }
+                    );
+
+                }
+
+                document.addEventListener(
+                    "click",
+                    function (evento) {
+
+                        if (
+                            menuUsuario &&
+                            !menuUsuario.contains(evento.target)
+                        ) {
+
+                            menuUsuario.removeAttribute("open");
+
+                        }
+
+                        if (
+                            botonMenu &&
+                            menu &&
+                            !botonMenu.contains(evento.target) &&
+                            !menu.contains(evento.target)
+                        ) {
+
+                            cerrarMenu();
+
+                        }
+
+                    }
+                );
+
+                document.addEventListener(
+                    "keydown",
+                    function (evento) {
+
+                        if (evento.key === "Escape") {
+
+                            cerrarMenu();
+
+                            if (menuUsuario) {
+
+                                menuUsuario.removeAttribute("open");
+
+                            }
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+
+</html>

@@ -1,0 +1,1428 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}
+{{ mascota.nombre }} | Huellitas de Amor
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .hd-pagina {
+        --turquesa: #007f83;
+        --turquesa-oscuro: #00666b;
+        --crema: #f7f2e8;
+        --dorado: #edb344;
+        --texto: #203b43;
+        --gris: #647b80;
+        --borde: #dce5e2;
+
+        max-width: 1250px;
+        margin: 0 auto;
+        padding: 35px 24px 70px;
+        color: var(--texto);
+    }
+
+    .hd-pagina * {
+        box-sizing: border-box;
+    }
+
+    .hd-pagina h1,
+    .hd-pagina h2,
+    .hd-pagina h3 {
+        font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    .hd-pagina h2 span {
+        color: var(--turquesa);
+    }
+
+    .hd-regresar {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--turquesa);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        margin-bottom: 25px;
+    }
+
+    .hd-principal {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+        align-items: stretch;
+    }
+
+    .hd-fotografia {
+        position: relative;
+        min-height: 460px;
+        background: #dcefeb;
+        border-radius: 24px;
+        overflow: hidden;
+    }
+
+    .hd-fotografia > img {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        object-fit: cover;
+    }
+
+    .hd-sin-foto {
+        min-height: 460px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 100px;
+        color: var(--turquesa);
+    }
+
+    .hd-foto-etiqueta {
+        position: absolute;
+        left: 20px;
+        bottom: 20px;
+        background: white;
+        color: var(--turquesa);
+        border-radius: 30px;
+        padding: 11px 18px;
+        font-size: 13px;
+        font-weight: 700;
+        box-shadow: 0 4px 20px #00000012;
+    }
+
+    .hd-favorito-form {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        margin: 0;
+        z-index: 5;
+    }
+
+    .hd-corazon {
+        width: 48px;
+        height: 48px;
+        border: none;
+        border-radius: 50%;
+        background: white;
+        color: #d94c70;
+        cursor: pointer;
+        font-size: 23px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px #00000018;
+        transition: 0.2s;
+    }
+
+    .hd-corazon-activo {
+        background: #ffe5ec;
+        color: #d94c70;
+    }
+
+    .hd-corazon:hover {
+        background: #ffe5ec;
+        transform: scale(1.08);
+    }
+
+    .hd-informacion {
+        background: #fffdfa;
+        border: 1px solid var(--borde);
+        border-radius: 24px;
+        padding: 32px;
+    }
+
+    .hd-subtitulo {
+        color: var(--turquesa);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .hd-informacion h1 {
+        font-size: clamp(38px, 5vw, 58px);
+        line-height: 1.1;
+        margin: 12px 0;
+        color: var(--texto);
+    }
+
+    .hd-raza {
+        color: var(--gris);
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    .hd-estado {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 30px;
+        padding: 9px 15px;
+        background: #dcf4e7;
+        color: #21734d;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .hd-no-disponible {
+        background: #f2e8da;
+        color: #93682d;
+    }
+
+    .hd-datos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 25px 0;
+    }
+
+    .hd-dato {
+        background: #f0f6f3;
+        border-radius: 13px;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+    }
+
+    .hd-dato-icono {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 11px;
+        background: #d9eeea;
+        color: var(--turquesa);
+        font-size: 18px;
+    }
+
+    .hd-dato small {
+        display: block;
+        color: var(--gris);
+        font-size: 11px;
+        margin-bottom: 5px;
+    }
+
+    .hd-dato strong {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .hd-salud {
+        border-top: 1px solid var(--borde);
+        padding-top: 18px;
+        margin-bottom: 24px;
+    }
+
+    .hd-salud h3 {
+        font-size: 19px;
+        margin: 0 0 15px;
+    }
+
+    .hd-salud-lista {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .hd-salud-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 12px;
+        border-radius: 9px;
+        background: #e2f3e9;
+        color: #28784f;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .hd-salud-pendiente {
+        background: #f7edda;
+        color: #93682d;
+    }
+
+    .hd-boton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 15px 22px;
+        background: var(--turquesa);
+        color: white;
+        border: 1px solid var(--turquesa);
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+        width: 100%;
+    }
+
+    .hd-boton:hover {
+        background: var(--turquesa-oscuro);
+        color: white;
+    }
+
+    .hd-boton-secundario {
+        background: white;
+        color: var(--turquesa);
+        border: 1px solid #c9dfda;
+    }
+
+    .hd-boton-secundario:hover {
+        background: #e4f3ef;
+        color: var(--turquesa);
+    }
+
+    .hd-acciones {
+        display: grid;
+        gap: 10px;
+    }
+
+    .hd-contenido {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        align-items: start;
+        gap: 25px;
+        margin-top: 30px;
+    }
+
+    .hd-columna {
+        display: grid;
+        gap: 22px;
+        min-width: 0;
+    }
+
+    .hd-tarjeta {
+        background: #fffdfa;
+        border: 1px solid var(--borde);
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 6px 24px #173b3b05;
+    }
+
+    .hd-tarjeta h2 {
+        font-size: 28px;
+        margin: 0 0 15px;
+        line-height: 1.2;
+    }
+
+    .hd-tarjeta p {
+        color: var(--gris);
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .hd-descripcion {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .hd-linea {
+        width: 42px;
+        height: 4px;
+        border-radius: 10px;
+        background: var(--dorado);
+        margin-bottom: 20px;
+    }
+
+    .hd-paso {
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+        margin-top: 24px;
+    }
+
+    .hd-numero {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: #dcefeb;
+        color: var(--turquesa);
+        font-weight: 800;
+    }
+
+    .hd-paso strong {
+        font-size: 14px;
+    }
+
+    .hd-paso p {
+        margin: 5px 0 0;
+        font-size: 13px;
+    }
+
+    .hd-formulario {
+        border-top: 4px solid var(--turquesa);
+        scroll-margin-top: 30px;
+    }
+
+    .hd-formulario label {
+        display: block;
+        margin: 20px 0 10px;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .hd-formulario textarea {
+        width: 100%;
+        min-height: 175px;
+        resize: vertical;
+        background: #f4f8f6;
+        border: 1px solid #d4e3df;
+        border-radius: 12px;
+        padding: 16px;
+        font: inherit;
+        font-size: 14px;
+        line-height: 1.7;
+        color: var(--texto);
+    }
+
+    .hd-formulario textarea:focus {
+        outline: none;
+        border-color: var(--turquesa);
+        box-shadow: 0 0 0 3px #007f8315;
+    }
+
+    .hd-contador {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 8px;
+        font-size: 11px;
+        color: var(--gris);
+    }
+
+    .hd-aviso {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        background: var(--crema);
+        padding: 16px;
+        border-radius: 12px;
+        margin: 20px 0;
+        color: #75674d;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .hd-aviso i {
+        color: var(--turquesa);
+        margin-top: 3px;
+        font-size: 18px;
+    }
+
+    .hd-nota {
+        text-align: center;
+        font-size: 12px !important;
+        margin-top: 15px;
+    }
+
+    .hd-nota a {
+        color: var(--turquesa);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .hd-ayuda .hd-boton {
+        margin-top: 10px;
+    }
+
+    .hd-banner {
+        display: grid;
+        grid-template-columns: 280px 1fr auto;
+        align-items: center;
+        gap: 25px;
+        background: linear-gradient(
+            120deg, #00888c, #00666b
+        );
+        color: white;
+        border-radius: 22px;
+        padding: 20px 30px;
+        margin-top: 40px;
+    }
+
+    .hd-banner img {
+        width: 100%;
+        max-height: 165px;
+        object-fit: contain;
+    }
+
+    .hd-banner h2 {
+        font-size: 28px;
+        margin: 0 0 10px;
+        color: white;
+    }
+
+    .hd-banner p {
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0;
+        color: #e6f5f3;
+    }
+
+    .hd-banner-boton {
+        background: var(--dorado);
+        color: #26383a;
+        padding: 14px 22px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .hd-banner-boton:hover {
+        background: #f6c76d;
+        color: #26383a;
+    }
+
+    @media (max-width: 900px) {
+
+        .hd-principal,
+        .hd-contenido {
+            grid-template-columns: 1fr;
+        }
+
+        .hd-fotografia {
+            min-height: 400px;
+        }
+
+        .hd-banner {
+            grid-template-columns: 180px 1fr;
+        }
+
+        .hd-banner-boton {
+            grid-column: 1 / -1;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 520px) {
+
+        .hd-pagina {
+            padding: 22px 14px 45px;
+        }
+
+        .hd-fotografia,
+        .hd-sin-foto {
+            min-height: 320px;
+        }
+
+        .hd-informacion,
+        .hd-tarjeta {
+            padding: 20px;
+        }
+
+        .hd-dato {
+            padding: 12px;
+            gap: 8px;
+        }
+
+        .hd-dato-icono {
+            width: 32px;
+            height: 32px;
+            font-size: 14px;
+        }
+
+        .hd-dato strong {
+            font-size: 12px;
+        }
+
+        .hd-banner {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .hd-banner img {
+            max-height: 140px;
+        }
+    }
+
+</style>
+
+
+<div class="hd-pagina">
+
+    <!-- REGRESAR AL CATÁLOGO -->
+
+    <a href="{% url 'catalogo' %}"
+       class="hd-regresar">
+
+        <i class="fas fa-arrow-left"></i>
+        Volver al catálogo
+
+    </a>
+
+
+    <!-- INFORMACIÓN PRINCIPAL -->
+
+    <section class="hd-principal">
+
+        <div class="hd-fotografia">
+
+            {% if mascota.foto %}
+
+                <img
+                    src="{{ mascota.foto.url }}"
+                    alt="Fotografía de {{ mascota.nombre }}"
+                >
+
+            {% else %}
+
+                <div class="hd-sin-foto">
+                    <i class="fas fa-paw"></i>
+                </div>
+
+            {% endif %}
+
+
+            <!-- FAVORITOS -->
+
+            {% if user.is_authenticated %}
+
+                {% if not user.is_staff and not user.is_superuser %}
+
+                    <form
+                        method="POST"
+                        action="{% url 'cambiar_favorito' mascota.id %}"
+                        class="hd-favorito-form"
+                    >
+
+                        {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="next"
+                            value="{{ request.path }}"
+                        >
+
+                        <button
+                            type="submit"
+                            class="hd-corazon{% if es_favorito %} hd-corazon-activo{% endif %}"
+                            title="{% if es_favorito %}Quitar de favoritos{% else %}Agregar a favoritos{% endif %}"
+                            aria-label="{% if es_favorito %}Quitar de favoritos{% else %}Agregar a favoritos{% endif %}"
+                            aria-pressed="{% if es_favorito %}true{% else %}false{% endif %}"
+                        >
+
+                            <i class="{% if es_favorito %}fas{% else %}far{% endif %} fa-heart"
+                               aria-hidden="true"></i>
+
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            {% endif %}
+
+
+            <div class="hd-foto-etiqueta">
+
+                <i class="fas fa-paw"></i>
+                Una segunda oportunidad
+
+            </div>
+
+        </div>
+
+
+        <!-- INFORMACIÓN DE LA MASCOTA -->
+
+        <div class="hd-informacion">
+
+            <span class="hd-subtitulo">
+                CONOCE A TU NUEVO MEJOR AMIGO
+            </span>
+
+            <h1>{{ mascota.nombre }}</h1>
+
+            <p class="hd-raza">
+
+                {{ mascota.especie }}
+
+                ·
+
+                {{ mascota.raza|default:"Raza sin especificar" }}
+
+            </p>
+
+
+            {% if mascota.disponible %}
+
+                <span class="hd-estado">
+
+                    <i class="fas fa-check-circle"></i>
+
+                    Disponible para adopción
+
+                </span>
+
+            {% else %}
+
+                <span class="hd-estado hd-no-disponible">
+
+                    <i class="fas fa-home"></i>
+
+                    No disponible para adopción
+
+                </span>
+
+            {% endif %}
+
+
+            <!-- CARACTERÍSTICAS -->
+
+            <div class="hd-datos">
+
+                <div class="hd-dato">
+
+                    <div class="hd-dato-icono">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+
+                    <div>
+
+                        <small>Edad</small>
+
+                        <strong>
+                            {{ mascota.edad }} meses
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hd-dato">
+
+                    <div class="hd-dato-icono">
+                        <i class="fas fa-ruler"></i>
+                    </div>
+
+                    <div>
+
+                        <small>Tamaño</small>
+
+                        <strong>
+                            {{ mascota.get_tamano_display|default:"Sin especificar" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hd-dato">
+
+                    <div class="hd-dato-icono">
+                        <i class="fas fa-venus-mars"></i>
+                    </div>
+
+                    <div>
+
+                        <small>Sexo</small>
+
+                        <strong>
+                            {{ mascota.get_sexo_display|default:"Sin especificar" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hd-dato">
+
+                    <div class="hd-dato-icono">
+                        <i class="fas fa-paw"></i>
+                    </div>
+
+                    <div>
+
+                        <small>Especie</small>
+
+                        <strong>
+                            {{ mascota.especie }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMACIÓN DE SALUD -->
+
+            <div class="hd-salud">
+
+                <h3>Salud y bienestar</h3>
+
+                <div class="hd-salud-lista">
+
+                    {% if mascota.vacunado == True %}
+
+                        <span class="hd-salud-item">
+
+                            <i class="fas fa-check-circle"></i>
+
+                            Vacunado
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="hd-salud-item hd-salud-pendiente">
+
+                            <i class="fas fa-info-circle"></i>
+
+                            Vacunación por confirmar
+
+                        </span>
+
+                    {% endif %}
+
+
+                    {% if mascota.esterilizado == True %}
+
+                        <span class="hd-salud-item">
+
+                            <i class="fas fa-check-circle"></i>
+
+                            Esterilizado
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="hd-salud-item hd-salud-pendiente">
+
+                            <i class="fas fa-info-circle"></i>
+
+                            Esterilización por confirmar
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTONES PRINCIPALES -->
+
+            <div class="hd-acciones">
+
+                {% if mascota.disponible %}
+
+                    {% if user.is_authenticated %}
+
+                        {% if not user.is_staff and not user.is_superuser %}
+
+                            <a
+                                href="#solicitud-adopcion"
+                                class="hd-boton"
+                            >
+
+                                <i class="fas fa-paw"></i>
+
+                                Quiero adoptar a {{ mascota.nombre }}
+
+                            </a>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <a
+                            href="{% url 'login' %}"
+                            class="hd-boton"
+                        >
+
+                            <i class="fas fa-user"></i>
+
+                            Inicia sesión para adoptar
+
+                        </a>
+
+                    {% endif %}
+
+                {% endif %}
+
+
+                {% if user.is_authenticated %}
+
+                    <a
+                        href="{% url 'perfil' %}"
+                        class="hd-boton hd-boton-secundario"
+                    >
+
+                        <i class="far fa-heart"></i>
+
+                        Mis favoritos y adopciones
+
+                    </a>
+
+                {% endif %}
+
+
+                <a
+                    href="{% url 'catalogo' %}"
+                    class="hd-boton hd-boton-secundario"
+                >
+
+                    <i class="fas fa-arrow-left"></i>
+
+                    Ver catálogo
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HISTORIA Y PROCESO DE ADOPCIÓN -->
+
+    <section class="hd-contenido">
+
+        <div class="hd-columna">
+
+            <!-- HISTORIA -->
+
+            <article class="hd-tarjeta">
+
+                <span class="hd-subtitulo">
+                    CADA MASCOTA TIENE UNA HISTORIA
+                </span>
+
+                <h2 style="margin-top:12px;">
+
+                    Conoce a <span>{{ mascota.nombre }}</span>
+
+                </h2>
+
+                <div class="hd-linea"></div>
+
+                <p class="hd-descripcion">{{ mascota.descripcion }}</p>
+
+            </article>
+
+
+            <!-- PROCESO -->
+
+            <article class="hd-tarjeta">
+
+                <h2>
+
+                    ¿Cómo es el proceso
+                    <span>de adopción?</span>
+
+                </h2>
+
+                <div class="hd-linea"></div>
+
+                <p>
+
+                    Queremos promover adopciones responsables
+                    y encontrar un hogar adecuado para cada
+                    uno de nuestros pequeños compañeros.
+
+                </p>
+
+
+                <div class="hd-paso">
+
+                    <div class="hd-numero">1</div>
+
+                    <div>
+
+                        <strong>Envía tu solicitud</strong>
+
+                        <p>
+
+                            Cuéntanos por qué deseas adoptar
+                            y qué hogar puedes ofrecer.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hd-paso">
+
+                    <div class="hd-numero">2</div>
+
+                    <div>
+
+                        <strong>Revisión de tu solicitud</strong>
+
+                        <p>
+
+                            Nuestro equipo revisará la
+                            información que proporcionaste.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hd-paso">
+
+                    <div class="hd-numero">3</div>
+
+                    <div>
+
+                        <strong>Consulta el resultado</strong>
+
+                        <p>
+
+                            Podrás consultar el estado de
+                            tu solicitud desde tu perfil.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hd-paso">
+
+                    <div class="hd-numero">4</div>
+
+                    <div>
+
+                        <strong>Comienza una nueva historia</strong>
+
+                        <p>
+
+                            Si tu solicitud es aprobada,
+                            contacta a nuestro equipo para
+                            coordinar los siguientes pasos.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="{% url 'adopciones' %}"
+                    class="hd-boton hd-boton-secundario"
+                    style="margin-top:25px;"
+                >
+
+                    Conocer más sobre las adopciones
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </article>
+
+        </div>
+
+
+                <!-- FORMULARIO DE ADOPCIÓN -->
+
+        <div class="hd-columna">
+
+            <article
+                class="hd-tarjeta hd-formulario"
+                id="solicitud-adopcion"
+            >
+
+                <span class="hd-subtitulo">
+                    ADOPCIÓN RESPONSABLE
+                </span>
+
+                <h2 style="margin-top:12px;">
+
+                    Adopta a
+                    <span>{{ mascota.nombre }}</span>
+
+                </h2>
+
+
+                {% if mascota.disponible %}
+
+                    {% if user.is_authenticated %}
+
+                        {% if not user.is_staff and not user.is_superuser %}
+
+                            <p>
+
+                                Estás a un paso de iniciar
+                                una nueva historia. Cuéntanos
+                                un poco sobre ti y el hogar
+                                que deseas ofrecerle.
+
+                            </p>
+
+
+                            <form
+                                method="POST"
+                                action="{% url 'solicitar_adopcion' mascota.id %}"
+                            >
+
+                                {% csrf_token %}
+
+                                <label for="hd-mensaje">
+
+                                    ¿Por qué deseas adoptar a
+                                    {{ mascota.nombre }}?
+
+                                </label>
+
+
+                                <textarea
+                                    id="hd-mensaje"
+                                    name="mensaje"
+                                    rows="6"
+                                    minlength="20"
+                                    maxlength="1000"
+                                    required
+                                    placeholder="Cuéntanos sobre tu hogar, el tiempo que puedes dedicarle, tu experiencia con mascotas y cómo cuidarías de tu nuevo compañero..."
+                                ></textarea>
+
+
+                                <div class="hd-contador">
+
+                                    <span>
+                                        Mínimo 20 caracteres
+                                    </span>
+
+                                    <span id="hd-contador">
+                                        0 / 1000
+                                    </span>
+
+                                </div>
+
+
+                                <div class="hd-aviso">
+
+                                    <i class="fas fa-shield-alt"></i>
+
+                                    <span>
+
+                                        Adoptar es un compromiso
+                                        de vida. Considera el tiempo,
+                                        la alimentación, los cuidados
+                                        veterinarios y el espacio
+                                        que necesitará tu mascota.
+
+                                    </span>
+
+                                </div>
+
+
+                                <button
+                                    type="submit"
+                                    class="hd-boton"
+                                >
+
+                                    <i class="fas fa-paper-plane"></i>
+
+                                    Enviar solicitud de adopción
+
+                                </button>
+
+                            </form>
+
+
+                            <p class="hd-nota">
+
+                                Puedes consultar tus solicitudes
+                                en
+
+                                <a href="{% url 'perfil' %}">
+
+                                    Mi perfil
+
+                                </a>.
+
+                            </p>
+
+                        {% else %}
+
+                            <div class="hd-aviso">
+
+                                <i class="fas fa-info-circle"></i>
+
+                                <span>
+
+                                    Los administradores no pueden
+                                    solicitar adopciones.
+
+                                </span>
+
+                            </div>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <p>
+
+                            Inicia sesión o crea una cuenta
+                            para solicitar la adopción de
+                            {{ mascota.nombre }}.
+
+                        </p>
+
+
+                        <a
+                            href="{% url 'login' %}"
+                            class="hd-boton"
+                        >
+
+                            <i class="fas fa-sign-in-alt"></i>
+
+                            Iniciar sesión
+
+                        </a>
+
+
+                        <a
+                            href="{% url 'registro' %}"
+                            class="hd-boton hd-boton-secundario"
+                            style="margin-top:10px;"
+                        >
+
+                            Crear una cuenta
+
+                        </a>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <div class="hd-aviso">
+
+                        <i class="fas fa-home"></i>
+
+                        <span>
+
+                            Actualmente esta mascota no
+                            está disponible para recibir
+                            solicitudes de adopción.
+
+                        </span>
+
+                    </div>
+
+
+                    <a
+                        href="{% url 'catalogo' %}"
+                        class="hd-boton"
+                    >
+
+                        Conocer otras mascotas
+
+                    </a>
+
+                {% endif %}
+
+            </article>
+
+
+            <!-- CONTACTO -->
+
+            <article class="hd-tarjeta hd-ayuda">
+
+                <h2>
+
+                    ¿Tienes alguna <span>duda?</span>
+
+                </h2>
+
+                <p>
+
+                    Podemos orientarte sobre el proceso
+                    de adopción, los cuidados necesarios
+                    y las responsabilidades de tener
+                    una mascota.
+
+                </p>
+
+
+                {% if user.is_authenticated %}
+
+                    {% if user.is_staff or user.is_superuser %}
+
+                        <a
+                            href="{% url 'bandeja_mensajes' %}"
+                            class="hd-boton hd-boton-secundario"
+                        >
+
+                            <i class="fas fa-comments"></i>
+
+                            Bandeja de mensajes
+
+                        </a>
+
+                    {% else %}
+
+                        <a
+                            href="{% url 'chat_usuario' %}"
+                            class="hd-boton hd-boton-secundario"
+                        >
+
+                            <i class="fas fa-comments"></i>
+
+                            Hablar con nuestro equipo
+
+                        </a>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <a
+                        href="{% url 'login' %}"
+                        class="hd-boton hd-boton-secundario"
+                    >
+
+                        <i class="fas fa-comments"></i>
+
+                        Inicia sesión para contactarnos
+
+                    </a>
+
+                {% endif %}
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- BANNER FINAL -->
+
+    <section class="hd-banner">
+
+        <img
+            src="{% static 'mascotas/img/banner-adopcion.png' %}"
+            alt="Perro, gato y conejo"
+        >
+
+        <div>
+
+            <h2>El amor comienza con una adopción.</h2>
+
+            <p>
+
+                Dale una segunda oportunidad a una mascota
+                y encuentra un compañero para toda la vida.
+
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'catalogo' %}"
+            class="hd-banner-boton"
+        >
+
+            <i class="fas fa-paw"></i>
+
+            Explorar mascotas
+
+            <i class="fas fa-arrow-right"></i>
+
+        </a>
+
+    </section>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const mensaje = document.getElementById('hd-mensaje');
+
+        const contador = document.getElementById('hd-contador');
+
+
+        if (mensaje && contador) {
+
+            function actualizarContador() {
+
+                contador.textContent =
+                    mensaje.value.length + ' / 1000';
+
+            }
+
+            mensaje.addEventListener(
+                'input',
+                actualizarContador
+            );
+
+            actualizarContador();
+
+        }
+
+
+        const enlaceAdopcion = document.querySelector(
+            '.hd-pagina a[href="#solicitud-adopcion"]'
+        );
+
+
+        if (enlaceAdopcion) {
+
+            enlaceAdopcion.addEventListener(
+                'click',
+                function (evento) {
+
+                    const formulario = document.getElementById(
+                        'solicitud-adopcion'
+                    );
+
+                    if (formulario) {
+
+                        evento.preventDefault();
+
+                        formulario.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+
+                    }
+
+                }
+            );
+
+        }
+
+    });
+
+</script>
+
+{% endblock %}

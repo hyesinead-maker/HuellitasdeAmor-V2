@@ -1,0 +1,1640 @@
+{% extends 'mascotas/base.html' %}
+
+{% block title %}
+Responder mensajes | Huellitas de Amor
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .ha-pagina {
+        --ha-verde: #007f83;
+        --ha-oscuro: #193940;
+        --ha-crema: #f8f3e9;
+        --ha-dorado: #edb344;
+        --ha-gris: #687c80;
+        --ha-borde: #dce7e3;
+
+        max-width: 1150px;
+        margin: 35px auto 75px;
+        padding: 0 24px;
+        color: var(--ha-oscuro);
+    }
+
+    .ha-pagina * {
+        box-sizing: border-box;
+    }
+
+    .ha-pagina a {
+        text-decoration: none;
+    }
+
+    /* =====================================
+       ENCABEZADO
+    ===================================== */
+
+    .ha-volver {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px 18px;
+        border-radius: 10px;
+        background: #e1f1ed;
+        color: var(--ha-verde);
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        transition: .2s;
+    }
+
+    .ha-volver:hover {
+        background: #cce7df;
+    }
+
+    .ha-encabezado {
+        margin-bottom: 28px;
+    }
+
+    .ha-etiqueta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 30px;
+        background: #e1f1ed;
+        color: var(--ha-verde);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .ha-encabezado h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(28px, 5vw, 40px);
+        color: var(--ha-oscuro);
+        margin: 15px 0 12px;
+    }
+
+    .ha-encabezado h1 span {
+        color: var(--ha-verde);
+    }
+
+    .ha-encabezado p {
+        color: var(--ha-gris);
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .ha-linea {
+        width: 45px;
+        height: 4px;
+        border-radius: 10px;
+        background: var(--ha-dorado);
+        margin-top: 18px;
+    }
+
+    /* =====================================
+       DISTRIBUCIÓN
+    ===================================== */
+
+    .ha-distribucion {
+        display: grid;
+        grid-template-columns: 265px minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+    }
+
+    /* =====================================
+       INFORMACIÓN DEL USUARIO
+    ===================================== */
+
+    .ha-lateral {
+        background: white;
+        border: 1px solid var(--ha-borde);
+        border-radius: 20px;
+        padding: 22px;
+        overflow: hidden;
+    }
+
+    .ha-lateral-perfil {
+        text-align: center;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--ha-borde);
+    }
+
+    .ha-perfil-avatar {
+        width: 80px;
+        height: 80px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #e1f1ed;
+        color: var(--ha-verde);
+        font-size: 32px;
+        font-weight: 800;
+        margin: 0 auto 15px;
+    }
+
+    .ha-lateral-perfil h3 {
+        color: var(--ha-oscuro);
+        font-size: 19px;
+        margin: 0 0 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .ha-lateral-perfil p {
+        color: var(--ha-gris);
+        font-size: 12px;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .ha-rol {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 20px;
+        background: #e1f1ed;
+        color: var(--ha-verde);
+        font-size: 10px;
+        font-weight: 700;
+        margin-top: 14px;
+    }
+
+    .ha-datos {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+        margin-top: 22px;
+    }
+
+    .ha-dato {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+    }
+
+    .ha-dato-icono {
+        width: 35px;
+        height: 35px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        background: #f0f7f4;
+        color: var(--ha-verde);
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    .ha-dato-contenido {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .ha-dato-contenido span {
+        display: block;
+        color: var(--ha-gris);
+        font-size: 10px;
+        margin-bottom: 5px;
+    }
+
+    .ha-dato-contenido strong {
+        display: block;
+        color: var(--ha-oscuro);
+        font-size: 12px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    /* =====================================
+       RECOMENDACIONES
+    ===================================== */
+
+    .ha-recomendaciones {
+        background: var(--ha-crema);
+        padding: 15px;
+        border-radius: 12px;
+        margin-top: 22px;
+    }
+
+    .ha-recomendaciones h4 {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--ha-verde);
+        font-size: 12px;
+        margin: 0 0 12px;
+    }
+
+    .ha-recomendaciones p {
+        color: var(--ha-gris);
+        font-size: 11px;
+        line-height: 1.8;
+        margin: 0 0 9px;
+    }
+
+    .ha-recomendaciones p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* =====================================
+       CONTENEDOR DEL CHAT
+    ===================================== */
+
+    .ha-chat {
+        background: white;
+        border: 1px solid var(--ha-borde);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(25,57,64,.06);
+        min-width: 0;
+    }
+
+    .ha-barra {
+        background: linear-gradient(
+            120deg,
+            #00666b,
+            #008e90
+        );
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: white;
+    }
+
+    .ha-barra-avatar {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.18);
+        display: grid;
+        place-items: center;
+        font-size: 23px;
+        font-weight: 800;
+        flex-shrink: 0;
+    }
+
+    .ha-barra-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .ha-barra h2 {
+        color: white;
+        font-size: 18px;
+        margin: 0 0 6px;
+        overflow-wrap: anywhere;
+    }
+
+    .ha-barra p {
+        color: #d9f3ef;
+        font-size: 12px;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .ha-barra-icono {
+        color: white;
+        font-size: 22px;
+    }
+
+    .ha-informacion {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 15px;
+        background: var(--ha-crema);
+        color: #82734e;
+        font-size: 11px;
+        text-align: center;
+        line-height: 1.5;
+    }
+
+    /* =====================================
+       HISTORIAL DE MENSAJES
+    ===================================== */
+
+    .ha-mensajes {
+        height: 470px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 25px;
+        background-color: #f0f6f3;
+        background-image: radial-gradient(
+            rgba(0,127,131,.08) 1px,
+            transparent 1px
+        );
+        background-size: 23px 23px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .ha-mensajes::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .ha-mensajes::-webkit-scrollbar-thumb {
+        background: #b6d4cb;
+        border-radius: 10px;
+    }
+
+    .ha-mensaje {
+        display: flex;
+        align-items: flex-end;
+        gap: 9px;
+        max-width: 85%;
+        flex-shrink: 0;
+    }
+
+    .ha-mensaje.usuario {
+        align-self: flex-start;
+    }
+
+    .ha-mensaje.administrador {
+        align-self: flex-end;
+        flex-direction: row-reverse;
+    }
+
+    .ha-mensaje-avatar {
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        flex-shrink: 0;
+        font-size: 13px;
+    }
+
+    .ha-mensaje.usuario .ha-mensaje-avatar {
+        background: #f8e9ca;
+        color: #a87823;
+    }
+
+    .ha-mensaje.administrador .ha-mensaje-avatar {
+        background: #dcefeb;
+        color: var(--ha-verde);
+    }
+
+    .ha-mensaje-contenido {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .ha-mensaje.usuario .ha-mensaje-contenido {
+        align-items: flex-start;
+    }
+
+    .ha-mensaje.administrador .ha-mensaje-contenido {
+        align-items: flex-end;
+    }
+
+    .ha-burbuja {
+        padding: 13px 17px;
+        border-radius: 17px;
+        font-size: 14px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        box-shadow: 0 2px 6px rgba(0,0,0,.03);
+    }
+
+    .ha-mensaje.usuario .ha-burbuja {
+        background: white;
+        color: var(--ha-oscuro);
+        border: 1px solid var(--ha-borde);
+        border-bottom-left-radius: 4px;
+    }
+
+    .ha-mensaje.administrador .ha-burbuja {
+        background: var(--ha-verde);
+        color: white;
+        border-bottom-right-radius: 4px;
+    }
+
+    .ha-fecha {
+        color: var(--ha-gris);
+        font-size: 10px;
+        line-height: 1.5;
+        margin-top: 7px;
+    }
+
+    /* =====================================
+       CONVERSACIÓN VACÍA
+    ===================================== */
+
+    .ha-vacio {
+        margin: auto;
+        max-width: 350px;
+        text-align: center;
+        padding: 25px 10px;
+    }
+
+    .ha-vacio-icono {
+        width: 90px;
+        height: 90px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        background: #e0efea;
+        color: var(--ha-verde);
+        font-size: 38px;
+    }
+
+    .ha-vacio h3 {
+        font-family: Georgia, serif;
+        color: var(--ha-oscuro);
+        font-size: 25px;
+        margin: 0 0 12px;
+    }
+
+    .ha-vacio p {
+        color: var(--ha-gris);
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* =====================================
+       FORMULARIO DE RESPUESTA
+    ===================================== */
+
+    .ha-formulario {
+        padding: 20px;
+        background: white;
+        border-top: 1px solid var(--ha-borde);
+    }
+
+    .ha-formulario form {
+        margin: 0;
+    }
+
+    .ha-escritura {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+    }
+
+    .ha-escritura textarea {
+        flex: 1;
+        width: 100%;
+        min-width: 0;
+        min-height: 55px;
+        max-height: 150px;
+        padding: 15px;
+        background: #f5f9f7;
+        border: 1px solid var(--ha-borde);
+        border-radius: 12px;
+        resize: none;
+        font-family: inherit;
+        font-size: 14px;
+        color: var(--ha-oscuro);
+        outline: none;
+        line-height: 1.6;
+    }
+
+    .ha-escritura textarea:focus {
+        background: white;
+        border-color: var(--ha-verde);
+        box-shadow: 0 0 0 3px rgba(0,127,131,.10);
+    }
+
+    .ha-escritura textarea::placeholder {
+        color: #91a09e;
+    }
+
+    .ha-enviar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 55px;
+        padding: 15px 22px;
+        border: none;
+        border-radius: 12px;
+        background: var(--ha-verde);
+        color: white;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .ha-enviar:hover {
+        background: #00666b;
+    }
+
+    .ha-enviar:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+    }
+
+    .ha-formulario-pie {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+        color: var(--ha-gris);
+        font-size: 10px;
+    }
+
+    .ha-contador-limite {
+        color: #bd3c52;
+        font-weight: 700;
+    }
+
+    .ha-actualizacion {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 15px;
+        border-top: 1px solid var(--ha-borde);
+        color: var(--ha-gris);
+        background: #fbfdfc;
+        font-size: 10px;
+        text-align: center;
+    }
+
+    .ha-nota {
+        text-align: center;
+        color: var(--ha-gris);
+        font-size: 12px;
+        line-height: 1.8;
+        margin-top: 25px;
+    }
+
+    /* =====================================
+       DISEÑO RESPONSIVO
+    ===================================== */
+
+    @media (max-width: 850px) {
+
+        .ha-distribucion {
+            grid-template-columns: 1fr;
+        }
+
+        .ha-lateral {
+            display: none;
+        }
+
+    }
+
+    @media (max-width: 600px) {
+
+        .ha-pagina {
+            padding: 0 12px;
+            margin-top: 22px;
+        }
+
+        .ha-barra {
+            padding: 17px;
+        }
+
+        .ha-barra-avatar {
+            width: 43px;
+            height: 43px;
+            font-size: 19px;
+        }
+
+        .ha-barra h2 {
+            font-size: 15px;
+        }
+
+        .ha-barra p {
+            font-size: 10px;
+        }
+
+        .ha-mensajes {
+            height: 420px;
+            padding: 16px 12px;
+        }
+
+        .ha-mensaje {
+            max-width: 94%;
+        }
+
+        .ha-mensaje-avatar {
+            width: 25px;
+            height: 25px;
+            font-size: 11px;
+        }
+
+        .ha-burbuja {
+            font-size: 13px;
+            padding: 11px 14px;
+        }
+
+        .ha-formulario {
+            padding: 13px;
+        }
+
+        .ha-enviar {
+            width: 50px;
+            min-height: 50px;
+            padding: 10px;
+            font-size: 18px;
+        }
+
+        .ha-enviar-texto {
+            display: none;
+        }
+
+        .ha-escritura {
+            gap: 8px;
+        }
+
+        .ha-escritura textarea {
+            min-height: 50px;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        .ha-instrucciones-teclado {
+            display: none;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .ha-pagina * {
+            transition: none !important;
+        }
+
+    }
+
+</style>
+
+
+
+<div class="ha-pagina">
+
+    <!-- REGRESAR A LA BANDEJA -->
+
+    <a href="{% url 'bandeja_mensajes' %}"
+       class="ha-volver">
+
+        <i class="fas fa-arrow-left"></i>
+
+        Volver a mensajes
+
+    </a>
+
+
+    <!-- ENCABEZADO -->
+
+    <header class="ha-encabezado">
+
+        <span class="ha-etiqueta">
+
+            <i class="fas fa-headset"></i>
+
+            ATENCIÓN AL USUARIO
+
+        </span>
+
+        <h1>
+
+            Responder <span>conversación</span>
+
+        </h1>
+
+        <p>
+
+            Consulta los mensajes de nuestros usuarios,
+            responde sus preguntas y acompáñalos durante
+            su proceso de adopción.
+
+        </p>
+
+        <div class="ha-linea"></div>
+
+    </header>
+
+
+    <div class="ha-distribucion">
+
+        <!-- =====================================
+             INFORMACIÓN DEL USUARIO
+        ====================================== -->
+
+        <aside class="ha-lateral">
+
+            <div class="ha-lateral-perfil">
+
+                <div class="ha-perfil-avatar">
+
+                    {{ usuario_chat.username|first|upper }}
+
+                </div>
+
+                <h3>
+
+                    {{ usuario_chat.get_full_name|default:usuario_chat.username }}
+
+                </h3>
+
+                <p>
+
+                    @{{ usuario_chat.username }}
+
+                </p>
+
+                <span class="ha-rol">
+
+                    <i class="fas fa-user"></i>
+
+                    Usuario registrado
+
+                </span>
+
+            </div>
+
+
+            <!-- DATOS DEL USUARIO -->
+
+            <div class="ha-datos">
+
+                <div class="ha-dato">
+
+                    <div class="ha-dato-icono">
+
+                        <i class="fas fa-user"></i>
+
+                    </div>
+
+                    <div class="ha-dato-contenido">
+
+                        <span>Nombre de usuario</span>
+
+                        <strong>
+
+                            {{ usuario_chat.username }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ha-dato">
+
+                    <div class="ha-dato-icono">
+
+                        <i class="fas fa-envelope"></i>
+
+                    </div>
+
+                    <div class="ha-dato-contenido">
+
+                        <span>Correo electrónico</span>
+
+                        <strong>
+
+                            {{ usuario_chat.email|default:"No registrado" }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ha-dato">
+
+                    <div class="ha-dato-icono">
+
+                        <i class="fas fa-calendar-alt"></i>
+
+                    </div>
+
+                    <div class="ha-dato-contenido">
+
+                        <span>Fecha de registro</span>
+
+                        <strong>
+
+                            {{ usuario_chat.date_joined|date:"d/m/Y" }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ha-dato">
+
+                    <div class="ha-dato-icono">
+
+                        <i class="fas fa-comments"></i>
+
+                    </div>
+
+                    <div class="ha-dato-contenido">
+
+                        <span>Mensajes en la conversación</span>
+
+                        <strong id="totalMensajesAdmin">
+
+                            {{ conversacion|length }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECOMENDACIONES -->
+
+            <div class="ha-recomendaciones">
+
+                <h4>
+
+                    <i class="fas fa-heart"></i>
+
+                    Atención con empatía
+
+                </h4>
+
+                <p>
+
+                    <i class="fas fa-check"></i>
+
+                    Responde de manera amable y respetuosa.
+
+                </p>
+
+                <p>
+
+                    <i class="fas fa-check"></i>
+
+                    Proporciona información clara sobre las adopciones.
+
+                </p>
+
+                <p>
+
+                    <i class="fas fa-check"></i>
+
+                    Protege los datos personales del usuario.
+
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+             CONTENEDOR PRINCIPAL DEL CHAT
+        ====================================== -->
+
+        <section class="ha-chat">
+
+            <!-- BARRA SUPERIOR -->
+
+            <div class="ha-barra">
+
+                <div class="ha-barra-avatar">
+
+                    {{ usuario_chat.username|first|upper }}
+
+                </div>
+
+                <div class="ha-barra-info">
+
+                    <h2>
+
+                        {{ usuario_chat.get_full_name|default:usuario_chat.username }}
+
+                    </h2>
+
+                    <p>
+
+                        @{{ usuario_chat.username }}
+
+                    </p>
+
+                </div>
+
+                <i class="fas fa-comments ha-barra-icono"></i>
+
+            </div>
+
+
+            <!-- INFORMACIÓN -->
+
+            <div class="ha-informacion">
+
+                <i class="fas fa-shield-alt"></i>
+
+                Estás respondiendo como administrador
+                de Huellitas de Amor.
+
+            </div>
+
+
+            <!-- =====================================
+                 HISTORIAL DE MENSAJES
+            ====================================== -->
+
+            <div
+                class="ha-mensajes"
+                id="adminChatMensajes"
+                role="log"
+                aria-live="polite"
+                aria-label="Historial de conversación"
+                tabindex="0"
+            >
+
+                {% for mensaje in conversacion %}
+
+                    {% if mensaje.remitente == 'usuario' %}
+
+                        <!-- MENSAJE DEL USUARIO -->
+
+                        <div
+                            class="ha-mensaje usuario"
+                            data-mensaje-id="{{ mensaje.id }}"
+                        >
+
+                            <div class="ha-mensaje-avatar">
+
+                                <i class="fas fa-user"></i>
+
+                            </div>
+
+                            <div class="ha-mensaje-contenido">
+
+                                <div class="ha-burbuja">{{ mensaje.contenido }}</div>
+
+                                <span class="ha-fecha">
+
+                                    {{ usuario_chat.username }} ·
+                                    {{ mensaje.fecha|date:"d/m/Y H:i" }}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    {% else %}
+
+                        <!-- MENSAJE DEL ADMINISTRADOR -->
+
+                        <div
+                            class="ha-mensaje administrador"
+                            data-mensaje-id="{{ mensaje.id }}"
+                        >
+
+                            <div class="ha-mensaje-avatar">
+
+                                <i class="fas fa-paw"></i>
+
+                            </div>
+
+                            <div class="ha-mensaje-contenido">
+
+                                <div class="ha-burbuja">{{ mensaje.contenido }}</div>
+
+                                <span class="ha-fecha">
+
+                                    Tú (Administración) ·
+                                    {{ mensaje.fecha|date:"d/m/Y H:i" }}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+                {% empty %}
+
+                    <!-- CONVERSACIÓN VACÍA -->
+
+                    <div class="ha-vacio">
+
+                        <div class="ha-vacio-icono">
+
+                            <i class="fas fa-comments"></i>
+
+                        </div>
+
+                        <h3>No hay mensajes todavía</h3>
+
+                        <p>
+
+                            Los mensajes enviados por el usuario
+                            aparecerán en esta conversación.
+
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- =====================================
+                 FORMULARIO DE RESPUESTA
+            ====================================== -->
+
+            <div class="ha-formulario">
+
+                <form
+                    method="POST"
+                    action="{% url 'chat_administrador' usuario_chat.id %}"
+                    id="formularioAdminChat"
+                >
+
+                    {% csrf_token %}
+
+                    <div class="ha-escritura">
+
+                        <textarea
+                            name="contenido"
+                            id="contenidoRespuesta"
+                            placeholder="Escribe tu respuesta al usuario..."
+                            maxlength="2000"
+                            aria-label="Escribe tu respuesta"
+                            rows="1"
+                            required
+                        ></textarea>
+
+                        <button
+                            type="submit"
+                            class="ha-enviar"
+                            id="botonResponder"
+                            aria-label="Enviar respuesta"
+                            title="Enviar respuesta"
+                        >
+
+                            <span class="ha-enviar-texto">
+
+                                Responder
+
+                            </span>
+
+                            <i class="fas fa-paper-plane"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- CONTADOR DE CARACTERES -->
+
+                    <div class="ha-formulario-pie">
+
+                        <span class="ha-instrucciones-teclado">
+
+                            Enter para enviar · Shift + Enter
+                            para un salto de línea
+
+                        </span>
+
+                        <span id="contadorRespuesta">
+
+                            0 / 2000
+
+                        </span>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- ESTADO DE ACTUALIZACIÓN -->
+
+            <div class="ha-actualizacion">
+
+                <i class="fas fa-sync-alt"></i>
+
+                <span id="estadoActualizacionAdmin">
+
+                    Actualización automática de mensajes
+
+                </span>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- NOTA DE PRIVACIDAD -->
+
+    <p class="ha-nota">
+
+        <i class="fas fa-lock"></i>
+
+        Esta conversación contiene información del usuario.
+        Utilízala exclusivamente para brindar atención
+        y seguimiento a sus solicitudes.
+
+    </p>
+
+</div>
+
+
+
+<!-- ==========================================
+     JAVASCRIPT DEL CHAT ADMINISTRATIVO
+=========================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const contenedor = document.getElementById(
+        "adminChatMensajes"
+    );
+
+    const formulario = document.getElementById(
+        "formularioAdminChat"
+    );
+
+    const contenido = document.getElementById(
+        "contenidoRespuesta"
+    );
+
+    const boton = document.getElementById(
+        "botonResponder"
+    );
+
+    const contador = document.getElementById(
+        "contadorRespuesta"
+    );
+
+    const estado = document.getElementById(
+        "estadoActualizacionAdmin"
+    );
+
+    const totalMensajes = document.getElementById(
+        "totalMensajesAdmin"
+    );
+
+
+    if (
+        !contenedor ||
+        !formulario ||
+        !contenido ||
+        !boton ||
+        !contador ||
+        !estado
+    ) {
+
+        return;
+
+    }
+
+
+    let enviando = false;
+
+    let actualizando = false;
+
+
+    // ==========================================
+    // DESPLAZAMIENTO AUTOMÁTICO
+    // ==========================================
+
+    function bajarAlFinal() {
+
+        contenedor.scrollTop = contenedor.scrollHeight;
+
+    }
+
+    bajarAlFinal();
+
+
+    // ==========================================
+    // CONTADOR DE CARACTERES
+    // ==========================================
+
+    function actualizarCampo() {
+
+        const cantidad = contenido.value.length;
+
+        contador.textContent =
+            cantidad + " / 2000";
+
+        contador.classList.toggle(
+            "ha-contador-limite",
+            cantidad >= 1900
+        );
+
+        contenido.style.height = "auto";
+
+        contenido.style.height = Math.min(
+            contenido.scrollHeight,
+            150
+        ) + "px";
+
+        boton.disabled =
+            contenido.value.trim().length === 0 ||
+            enviando;
+
+    }
+
+
+    contenido.addEventListener(
+        "input",
+        actualizarCampo
+    );
+
+    actualizarCampo();
+
+
+    // ==========================================
+    // ENVIAR RESPUESTA CON ENTER
+    // ==========================================
+
+    contenido.addEventListener(
+        "keydown",
+        function (evento) {
+
+            if (
+                evento.key === "Enter" &&
+                !evento.shiftKey &&
+                !evento.isComposing
+            ) {
+
+                // En celulares se conserva
+                // Enter para saltos de línea.
+
+                if (
+                    window.matchMedia(
+                        "(pointer: coarse)"
+                    ).matches
+                ) {
+
+                    return;
+
+                }
+
+                evento.preventDefault();
+
+                if (
+                    contenido.value.trim() !== "" &&
+                    !enviando
+                ) {
+
+                    formulario.requestSubmit();
+
+                }
+
+            }
+
+        }
+    );
+
+
+    // ==========================================
+    // VALIDACIÓN Y ENVÍO
+    // ==========================================
+
+    formulario.addEventListener(
+        "submit",
+        function (evento) {
+
+            if (enviando) {
+
+                evento.preventDefault();
+
+                return;
+
+            }
+
+
+            const mensaje = contenido.value.trim();
+
+
+            if (mensaje.length === 0) {
+
+                evento.preventDefault();
+
+                contenido.focus();
+
+                return;
+
+            }
+
+
+            if (mensaje.length > 2000) {
+
+                evento.preventDefault();
+
+                return;
+
+            }
+
+
+            contenido.value = mensaje;
+
+            enviando = true;
+
+            boton.disabled = true;
+
+            boton.innerHTML =
+                '<i class="fas fa-spinner fa-spin"></i>' +
+                '<span class="ha-enviar-texto">' +
+                'Enviando...</span>';
+
+        }
+    );
+
+
+    // ==========================================
+    // IDENTIFICAR MENSAJES
+    // ==========================================
+
+    function obtenerIds(elemento) {
+
+        return Array.from(
+            elemento.querySelectorAll(
+                "[data-mensaje-id]"
+            )
+        ).map(function (mensaje) {
+
+            return mensaje.dataset.mensajeId;
+
+        });
+
+    }
+
+
+    // ==========================================
+    // ACTUALIZAR TOTAL DE MENSAJES
+    // ==========================================
+
+    function actualizarTotal() {
+
+        if (totalMensajes) {
+
+            totalMensajes.textContent =
+                obtenerIds(contenedor).length;
+
+        }
+
+    }
+
+    actualizarTotal();
+
+
+    // ==========================================
+    // CONSULTAR NUEVOS MENSAJES
+    // ==========================================
+
+    async function actualizarMensajes() {
+
+        if (
+            enviando ||
+            actualizando ||
+            document.hidden
+        ) {
+
+            return;
+
+        }
+
+        actualizando = true;
+
+
+        try {
+
+            const respuesta = await fetch(
+                "{% url 'chat_administrador' usuario_chat.id %}",
+                {
+
+                    method: "GET",
+
+                    credentials: "same-origin",
+
+                    cache: "no-store"
+
+                }
+            );
+
+
+            if (!respuesta.ok) {
+
+                throw new Error(
+                    "No se pudo consultar la conversación."
+                );
+
+            }
+
+
+            const html = await respuesta.text();
+
+
+            const documento = new DOMParser()
+                .parseFromString(
+                    html,
+                    "text/html"
+                );
+
+
+            const nuevosMensajes =
+                documento.getElementById(
+                    "adminChatMensajes"
+                );
+
+
+            if (!nuevosMensajes) {
+
+                estado.textContent =
+                    "No se pudo actualizar. " +
+                    "Comprueba que tu sesión siga activa.";
+
+                return;
+
+            }
+
+
+            if (enviando) {
+
+                return;
+
+            }
+
+
+            const idsActuales = obtenerIds(
+                contenedor
+            );
+
+            const idsNuevos = obtenerIds(
+                nuevosMensajes
+            );
+
+
+            const hayCambios =
+                idsActuales.join(",") !==
+                idsNuevos.join(",");
+
+
+            if (hayCambios) {
+
+                const cercaDelFinal =
+                    contenedor.scrollHeight -
+                    contenedor.scrollTop -
+                    contenedor.clientHeight < 100;
+
+
+                const posicionAnterior =
+                    contenedor.scrollTop;
+
+
+                const nuevosElementos = Array.from(
+                    nuevosMensajes.childNodes
+                ).map(function (elemento) {
+
+                    return document.importNode(
+                        elemento,
+                        true
+                    );
+
+                });
+
+
+                contenedor.replaceChildren(
+                    ...nuevosElementos
+                );
+
+
+                actualizarTotal();
+
+
+                if (
+                    cercaDelFinal ||
+                    idsActuales.length === 0
+                ) {
+
+                    bajarAlFinal();
+
+                } else {
+
+                    contenedor.scrollTop =
+                        posicionAnterior;
+
+                }
+
+            }
+
+
+            const hora = new Date()
+                .toLocaleTimeString(
+                    "es-MX",
+                    {
+
+                        hour: "2-digit",
+
+                        minute: "2-digit",
+
+                        second: "2-digit"
+
+                    }
+                );
+
+
+            estado.textContent =
+                "Mensajes actualizados · " + hora;
+
+
+        } catch (error) {
+
+            estado.textContent =
+                "No se pudo actualizar. " +
+                "Reintentando automáticamente...";
+
+        } finally {
+
+            actualizando = false;
+
+        }
+
+    }
+
+
+    // ==========================================
+    // ACTUALIZACIÓN CADA CINCO SEGUNDOS
+    // ==========================================
+
+    const intervalo = setInterval(
+        actualizarMensajes,
+        5000
+    );
+
+
+    // Actualizar cuando el administrador
+    // regrese a la pestaña.
+
+    document.addEventListener(
+        "visibilitychange",
+        function () {
+
+            if (!document.hidden) {
+
+                actualizarMensajes();
+
+            }
+
+        }
+    );
+
+
+    // Detener las consultas al salir.
+
+    window.addEventListener(
+        "pagehide",
+        function () {
+
+            clearInterval(intervalo);
+
+        }
+    );
+
+
+    // Restablecer la página si el navegador
+    // la recupera desde su historial.
+
+    window.addEventListener(
+        "pageshow",
+        function (evento) {
+
+            if (evento.persisted) {
+
+                window.location.reload();
+
+            }
+
+        }
+    );
+
+});
+
+</script>
+
+{% endblock %}

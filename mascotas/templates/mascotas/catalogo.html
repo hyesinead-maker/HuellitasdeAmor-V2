@@ -1,0 +1,1965 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+{% load l10n %}
+
+{% block title %}Mascotas en adopción | Huellitas de Amor{% endblock %}
+
+{% block content %}
+
+<style>
+    .hc-catalogo {
+        --turquesa: #007d80;
+        --turquesa-oscuro: #006367;
+        --beige: #f8f3e9;
+        --dorado: #edb64c;
+        --texto: #243b3b;
+        --borde: #e2ded4;
+
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 30px 25px 65px;
+        color: var(--texto);
+    }
+
+    .hc-catalogo * {
+        box-sizing: border-box;
+    }
+
+    .hc-catalogo [hidden] {
+        display: none !important;
+    }
+
+    /* PORTADA */
+
+    .hc-portada {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        min-height: 310px;
+        background: var(--beige);
+        border-radius: 22px;
+        overflow: hidden;
+        margin-bottom: 30px;
+        position: relative;
+    }
+
+    .hc-portada-texto {
+        padding: 42px;
+        align-self: center;
+    }
+
+    .hc-etiqueta {
+        display: block;
+        color: var(--turquesa);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+    }
+
+    .hc-portada h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(34px, 4vw, 53px);
+        line-height: 1.08;
+        color: #252525;
+        margin: 0 0 18px;
+    }
+
+    .hc-portada h1 span {
+        color: var(--turquesa);
+    }
+
+    .hc-portada p {
+        font-size: 15px;
+        line-height: 1.8;
+        color: #627270;
+        max-width: 510px;
+        margin: 0 0 23px;
+    }
+
+    .hc-portada-foto {
+        position: relative;
+        min-height: 280px;
+        overflow: hidden;
+        border-radius: 0 0 0 120px;
+        background: var(--turquesa);
+    }
+
+    .hc-portada-foto img {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .hc-portada-boton {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--turquesa);
+        color: white;
+        text-decoration: none;
+        padding: 13px 23px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .hc-portada-boton:hover {
+        background: var(--turquesa-oscuro);
+        color: white;
+    }
+
+    /* CATEGORÍAS RÁPIDAS */
+
+    .hc-categorias {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 15px;
+        margin-bottom: 35px;
+    }
+
+    .hc-categoria {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px;
+        border: 1px solid var(--borde);
+        border-radius: 13px;
+        background: #fffdf9;
+        color: var(--texto);
+        cursor: pointer;
+        text-align: left;
+        transition: .2s;
+        font: inherit;
+        min-width: 0;
+    }
+
+    .hc-categoria:hover {
+        border-color: var(--turquesa);
+        transform: translateY(-2px);
+    }
+
+    .hc-categoria.activa {
+        background: #e0f0ec;
+        border-color: var(--turquesa);
+    }
+
+    .hc-categoria img,
+    .hc-categoria-icono {
+        width: 65px;
+        height: 65px;
+        border-radius: 9px;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    .hc-categoria-icono {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #c5e5e1;
+        color: var(--turquesa);
+        font-size: 29px;
+    }
+
+    .hc-categoria strong {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .hc-categoria small {
+        color: #687d79;
+        font-size: 11px;
+    }
+
+    /* DISTRIBUCIÓN DEL CATÁLOGO */
+
+    .hc-layout {
+        display: grid;
+        grid-template-columns: 245px minmax(0, 1fr);
+        align-items: start;
+        gap: 28px;
+    }
+
+    /* FILTROS */
+
+    .hc-filtros {
+        background: #fffdf9;
+        border: 1px solid var(--borde);
+        border-radius: 16px;
+        padding: 23px;
+    }
+
+    .hc-filtros-titulo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .hc-filtros-titulo i {
+        color: var(--turquesa);
+        font-size: 18px;
+    }
+
+    .hc-filtros h2 {
+        font-family: Georgia, serif;
+        font-size: 23px;
+        margin: 0;
+        color: var(--texto);
+    }
+
+    .hc-filtros > p {
+        font-size: 12px;
+        line-height: 1.7;
+        color: #758582;
+        margin: 0 0 24px;
+    }
+
+    .hc-campo {
+        margin-bottom: 20px;
+    }
+
+    .hc-campo label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--texto);
+        margin-bottom: 8px;
+    }
+
+    .hc-campo input,
+    .hc-campo select {
+        width: 100%;
+        min-height: 43px;
+        padding: 10px 12px;
+        border: 1px solid #dcded8;
+        border-radius: 9px;
+        background: white;
+        color: #344b48;
+        font: inherit;
+        font-size: 12px;
+        outline: none;
+    }
+
+    .hc-campo input:focus,
+    .hc-campo select:focus {
+        border-color: var(--turquesa);
+        box-shadow: 0 0 0 3px rgba(0,125,128,.09);
+    }
+
+    .hc-limpiar {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--turquesa);
+        background: transparent;
+        color: var(--turquesa);
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .hc-limpiar:hover {
+        background: #e0f0ec;
+    }
+
+    .hc-ayuda {
+        background: var(--beige);
+        border-radius: 12px;
+        padding: 19px;
+        margin-top: 25px;
+    }
+
+    .hc-ayuda-icono {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 39px;
+        height: 39px;
+        border-radius: 50%;
+        background: #d9ebe6;
+        color: var(--turquesa);
+        margin-bottom: 12px;
+    }
+
+    .hc-ayuda h3 {
+        font-family: Georgia, serif;
+        font-size: 18px;
+        margin: 0 0 9px;
+    }
+
+    .hc-ayuda p {
+        font-size: 12px;
+        color: #687a75;
+        line-height: 1.7;
+    }
+
+    .hc-ayuda a {
+        color: var(--turquesa);
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    /* ENCABEZADO DE RESULTADOS */
+
+    .hc-resultados-barra {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 22px;
+    }
+
+    .hc-resultados-barra h2 {
+        font-family: Georgia, serif;
+        font-size: clamp(25px, 3vw, 32px);
+        line-height: 1.2;
+        color: #252525;
+        margin: 0;
+    }
+
+    .hc-resultados-barra h2 span {
+        color: var(--turquesa);
+    }
+
+    .hc-linea {
+        width: 37px;
+        height: 4px;
+        border-radius: 5px;
+        background: var(--dorado);
+        margin: 11px 0;
+    }
+
+    .hc-contador {
+        color: #71817d;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .hc-resultados-acciones {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .hc-favoritos {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #fffdf9;
+        border: 1px solid #d5e3df;
+        border-radius: 9px;
+        color: var(--turquesa);
+        text-decoration: none;
+        padding: 11px 15px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .hc-orden {
+        background: #fffdf9;
+        border: 1px solid var(--borde);
+        border-radius: 9px;
+        padding: 11px;
+        color: var(--texto);
+        font-size: 12px;
+        max-width: 180px;
+    }
+
+    /* TARJETAS DE MASCOTAS */
+
+    .hc-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .hc-card {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        background: #fffdf9;
+        border: 1px solid var(--borde);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(42,47,40,.035);
+        transition: transform .25s, box-shadow .25s;
+    }
+
+    .hc-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 25px rgba(0,0,0,.08);
+    }
+
+    .hc-card-foto {
+        position: relative;
+        aspect-ratio: 1.2 / 1;
+        overflow: hidden;
+        background: #dcece7;
+    }
+
+    .hc-card-foto img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center;
+        transition: transform .4s;
+    }
+
+    .hc-card:hover .hc-card-foto img {
+        transform: scale(1.045);
+    }
+
+    .hc-sin-foto {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 65px;
+        color: var(--turquesa);
+    }
+
+    /* DISPONIBILIDAD */
+
+    .hc-estado {
+        position: absolute;
+        left: 12px;
+        top: 13px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: #e5f5e9;
+        color: #247447;
+        border-radius: 20px;
+        padding: 7px 11px;
+        font-size: 10px;
+        font-weight: 800;
+    }
+
+    .hc-estado.no-disponible {
+        background: #eeeeee;
+        color: #666;
+    }
+
+    .hc-punto {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    /* FAVORITOS */
+
+    .hc-favorito-form {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        margin: 0;
+        z-index: 2;
+    }
+
+    .hc-corazon {
+        width: 40px;
+        height: 40px;
+        border: 0;
+        border-radius: 50%;
+        background: #fffdf9;
+        color: var(--turquesa);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 0 3px 12px rgba(0,0,0,.12);
+        transition: .2s;
+    }
+
+    .hc-corazon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .hc-corazon:hover,
+    .hc-corazon.activo {
+        background: #fff0f2;
+        color: #df5067;
+    }
+
+    /* INFORMACIÓN */
+
+    .hc-card-info {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .hc-especie {
+        font-size: 10px;
+        font-weight: 800;
+        color: var(--turquesa);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 7px;
+    }
+
+    .hc-nombre {
+        font-family: Georgia, serif;
+        color: #253b3b;
+        font-size: 27px;
+        line-height: 1.2;
+        margin: 0 0 5px;
+        overflow-wrap: anywhere;
+    }
+
+    .hc-raza {
+        font-size: 12px;
+        color: #758582;
+        margin: 0 0 16px;
+    }
+
+    .hc-datos {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        background: #f5f2eb;
+        border-radius: 10px;
+        padding: 12px 5px;
+        margin-bottom: 15px;
+    }
+
+    .hc-dato {
+        text-align: center;
+        padding: 0 4px;
+        min-width: 0;
+    }
+
+    .hc-dato + .hc-dato {
+        border-left: 1px solid #dedfd7;
+    }
+
+    .hc-dato i {
+        display: block;
+        color: var(--turquesa);
+        font-size: 16px;
+        margin-bottom: 7px;
+    }
+
+    .hc-dato small {
+        display: block;
+        color: #758582;
+        font-size: 10px;
+        margin-bottom: 4px;
+    }
+
+    .hc-dato strong {
+        display: block;
+        font-size: 11px;
+        color: var(--texto);
+        overflow-wrap: anywhere;
+    }
+
+    .hc-salud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .hc-salud span {
+        background: #e4f3e9;
+        color: #28784d;
+        border-radius: 20px;
+        padding: 6px 9px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .hc-descripcion {
+        font-size: 12px;
+        line-height: 1.75;
+        color: #687a75;
+        margin: 0 0 20px;
+        overflow-wrap: anywhere;
+    }
+
+    .hc-card-acciones {
+        margin-top: auto;
+    }
+
+    .hc-detalles {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        background: var(--turquesa);
+        color: white;
+        text-decoration: none;
+        padding: 12px 15px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .hc-detalles:hover {
+        background: var(--turquesa-oscuro);
+        color: white;
+    }
+
+    /* ESTADO VACÍO */
+
+    .hc-vacio {
+        grid-column: 1 / -1;
+        text-align: center;
+        background: #fffdf9;
+        border: 1px dashed #c9dcd6;
+        border-radius: 16px;
+        padding: 50px 20px;
+    }
+
+    .hc-vacio-icono {
+        width: 75px;
+        height: 75px;
+        margin: 0 auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e0f0ec;
+        border-radius: 50%;
+        color: var(--turquesa);
+        font-size: 32px;
+    }
+
+    .hc-vacio h3 {
+        font-family: Georgia, serif;
+        font-size: 26px;
+        color: var(--texto);
+        margin: 0 0 12px;
+    }
+
+    .hc-vacio p {
+        font-size: 13px;
+        line-height: 1.7;
+        color: #71817d;
+        margin-bottom: 22px;
+    }
+
+    .hc-vacio button,
+    .hc-vacio a {
+        display: inline-block;
+        border: none;
+        border-radius: 25px;
+        padding: 12px 22px;
+        background: var(--turquesa);
+        color: white;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    /* BANNER INFERIOR */
+
+    .hc-banner {
+        position: relative;
+        display: grid;
+        grid-template-columns: 30% 1fr auto;
+        align-items: center;
+        gap: 25px;
+        background: linear-gradient(110deg, #00898b, #00676d);
+        border-radius: 20px;
+        min-height: 165px;
+        margin-top: 65px;
+        padding: 25px;
+        color: white;
+    }
+
+    .hc-banner-imagen {
+        position: relative;
+        align-self: stretch;
+        min-height: 115px;
+    }
+
+    .hc-banner-imagen img {
+        position: absolute;
+        bottom: -37px;
+        left: 0;
+        width: 100%;
+        height: 205px;
+        object-fit: contain;
+        object-position: bottom center;
+    }
+
+    .hc-banner h2 {
+        font-family: Georgia, serif;
+        color: white;
+        font-size: clamp(25px, 3vw, 34px);
+        margin: 0 0 10px;
+    }
+
+    .hc-banner p {
+        font-size: 13px;
+        line-height: 1.7;
+        color: #e0f4f1;
+        margin: 0;
+    }
+
+    .hc-banner a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: var(--dorado);
+        color: #252525;
+        padding: 14px 22px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    /* ACCESIBILIDAD */
+
+    .hc-catalogo a:focus-visible,
+    .hc-catalogo button:focus-visible {
+        outline: 3px solid var(--dorado);
+        outline-offset: 3px;
+    }
+
+    /* DISEÑO RESPONSIVO */
+
+    @media (max-width: 1150px) {
+        .hc-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hc-layout {
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 20px;
+        }
+
+        .hc-banner {
+            grid-template-columns: 28% 1fr;
+        }
+
+        .hc-banner a {
+            grid-column: 2;
+            justify-self: start;
+        }
+
+        .hc-banner-imagen {
+            grid-row: span 2;
+        }
+    }
+
+    @media (max-width: 850px) {
+        .hc-categorias {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hc-portada-texto {
+            padding: 28px;
+        }
+
+        .hc-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .hc-filtros-campos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 15px;
+        }
+
+        .hc-ayuda {
+            display: none;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .hc-catalogo {
+            padding: 18px 14px 40px;
+        }
+
+        .hc-portada {
+            grid-template-columns: 1fr;
+        }
+
+        .hc-portada-texto {
+            padding: 30px 22px;
+        }
+
+        .hc-portada-foto {
+            min-height: 230px;
+            border-radius: 65px 0 0 0;
+        }
+
+        .hc-categorias {
+            gap: 9px;
+        }
+
+        .hc-categoria {
+            gap: 8px;
+            padding: 8px;
+        }
+
+        .hc-categoria img,
+        .hc-categoria-icono {
+            width: 45px;
+            height: 45px;
+        }
+
+        .hc-categoria strong {
+            font-size: 11px;
+        }
+
+        .hc-categoria small {
+            display: none;
+        }
+
+        .hc-filtros {
+            padding: 18px;
+        }
+
+        .hc-grid {
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .hc-card-foto {
+            aspect-ratio: 1.35 / 1;
+        }
+
+        .hc-banner {
+            grid-template-columns: 1fr;
+            text-align: center;
+            padding: 25px 20px;
+            gap: 18px;
+            margin-top: 35px;
+        }
+
+        .hc-banner-imagen {
+            grid-row: auto;
+            min-height: 150px;
+        }
+
+        .hc-banner-imagen img {
+            position: static;
+            height: 160px;
+        }
+
+        .hc-banner a {
+            grid-column: auto;
+            justify-self: center;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hc-catalogo * {
+            transition: none !important;
+        }
+    }
+</style>
+
+
+<main class="hc-catalogo">
+
+    <!-- PORTADA PRINCIPAL -->
+
+    <section class="hc-portada">
+
+        <div class="hc-portada-texto">
+
+            <span class="hc-etiqueta">
+                Adopta · Rescata · Transforma
+            </span>
+
+            <h1>
+                Encuentra a tu
+                <span>nuevo mejor amigo.</span>
+            </h1>
+
+            <p>
+                Cada mascota tiene una historia y merece una
+                segunda oportunidad. Conoce a nuestros pequeños
+                compañeros y encuentra a quien llenará tu hogar
+                de amor.
+            </p>
+
+            <a href="#mascotasDisponibles"
+               class="hc-portada-boton">
+
+                <i class="fas fa-paw"></i>
+                Explorar mascotas
+                <i class="fas fa-arrow-down"></i>
+
+            </a>
+
+        </div>
+
+        <div class="hc-portada-foto">
+
+            <img
+                src="{% static 'mascotas/img/portada-huellitas.jpg' %}"
+                alt="Perro y gato esperando un hogar"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORÍAS RÁPIDAS -->
+
+    <section class="hc-categorias"
+             aria-label="Categorías de mascotas">
+
+        <button type="button"
+                class="hc-categoria activa"
+                data-categoria=""
+                aria-pressed="true">
+
+            <div class="hc-categoria-icono">
+                <i class="fas fa-paw"></i>
+            </div>
+
+            <div>
+                <strong>Todas las mascotas</strong>
+                <small>Encuentra a tu compañero</small>
+            </div>
+
+        </button>
+
+
+        <button type="button"
+                class="hc-categoria"
+                data-categoria="perro"
+                aria-pressed="false">
+
+            <img
+                src="{% static 'mascotas/img/categoria-perros.jpg' %}"
+                alt=""
+            >
+
+            <div>
+                <strong>Perros</strong>
+                <small>Amigos incondicionales</small>
+            </div>
+
+        </button>
+
+
+        <button type="button"
+                class="hc-categoria"
+                data-categoria="gato"
+                aria-pressed="false">
+
+            <img
+                src="{% static 'mascotas/img/categoria-gatos.jpg' %}"
+                alt=""
+            >
+
+            <div>
+                <strong>Gatos</strong>
+                <small>Compañía y cariño</small>
+            </div>
+
+        </button>
+
+
+        <button type="button"
+                class="hc-categoria"
+                data-categoria="otras"
+                aria-pressed="false">
+
+            <img
+                src="{% static 'mascotas/img/categoria-otros.jpg' %}"
+                alt=""
+            >
+
+            <div>
+                <strong>Pequeños compañeros</strong>
+                <small>Grandes corazones</small>
+            </div>
+
+        </button>
+
+    </section>
+
+
+    <div class="hc-layout"
+         id="mascotasDisponibles">
+
+        <!-- FILTROS -->
+
+        <aside class="hc-filtros">
+
+            <div class="hc-filtros-titulo">
+
+                <i class="fas fa-sliders-h"></i>
+
+                <h2>Filtros</h2>
+
+            </div>
+
+            <p>
+                Personaliza tu búsqueda para encontrar
+                a tu compañero ideal.
+            </p>
+
+
+            <div class="hc-filtros-campos">
+
+                <div class="hc-campo">
+
+                    <label for="buscarMascota">
+                        <i class="fas fa-search"></i>
+                        Nombre o raza
+                    </label>
+
+                    <input
+                        type="search"
+                        id="buscarMascota"
+                        placeholder="Ej. Max, Labrador"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <div class="hc-campo">
+
+                    <label for="filtroEspecie">
+                        <i class="fas fa-paw"></i>
+                        Especie
+                    </label>
+
+                    
+<select id="filtroEspecie">
+
+    <option value="">
+        Todas las especies
+    </option>
+
+    <option value="otras">
+        Pequeños compañeros (todas)
+    </option>
+
+    {% for valor, nombre in especies %}
+
+        <option value="{{ valor }}">
+            {{ nombre }}
+        </option>
+
+    {% endfor %}
+
+</select>
+
+
+                </div>
+
+
+                <div class="hc-campo">
+
+                    <label for="filtroTamano">
+                        <i class="fas fa-ruler"></i>
+                        Tamaño
+                    </label>
+
+                    
+<select id="filtroTamano">
+
+    <option value="">
+        Todos los tamaños
+    </option>
+
+    {% for valor, nombre in tamanos %}
+
+        <option value="{{ valor }}">
+            {{ nombre }}
+        </option>
+
+    {% endfor %}
+
+</select>
+
+
+                </div>
+
+
+                <div class="hc-campo">
+
+                    <label for="filtroEdad">
+                        <i class="fas fa-birthday-cake"></i>
+                        Edad
+                    </label>
+
+                    <select id="filtroEdad">
+
+                        <option value="">Todas las edades</option>
+                        <option value="cachorro">Menor de 1 año</option>
+                        <option value="joven">De 1 a menos de 3 años</option>
+                        <option value="adulto">De 3 a menos de 8 años</option>
+                        <option value="senior">8 años o más</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="hc-campo">
+
+                    <label for="filtroSexo">
+                        <i class="fas fa-venus-mars"></i>
+                        Sexo
+                    </label>
+
+                    
+<select id="filtroSexo">
+
+    <option value="">
+        Todos
+    </option>
+
+    {% for valor, nombre in sexos %}
+
+        <option value="{{ valor }}">
+            {{ nombre }}
+        </option>
+
+    {% endfor %}
+
+</select>
+
+
+                </div>
+
+
+                
+
+            </div>
+
+
+            
+<button type="button"
+        class="hc-limpiar"
+        id="aplicarFiltros"
+        style="background:#007d80;
+               color:white;
+               margin-bottom:10px;">
+
+    <i class="fas fa-search"></i>
+    Aplicar filtros
+
+</button>
+
+<button type="button"
+        class="hc-limpiar"
+        id="limpiarFiltros">
+
+
+                <i class="fas fa-redo"></i>
+                Limpiar filtros
+
+            </button>
+
+
+            <div class="hc-ayuda">
+
+                <div class="hc-ayuda-icono">
+                    <i class="fas fa-heart"></i>
+                </div>
+
+                <h3>¿Tu primera adopción?</h3>
+
+                <p>
+                    Conoce los pasos necesarios para
+                    brindarle un hogar responsable
+                    a tu nuevo compañero.
+                </p>
+
+                <a href="{% url 'adopciones' %}">
+                    Conocer el proceso
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- RESULTADOS -->
+
+        <section class="hc-resultados">
+
+            <div class="hc-resultados-barra">
+
+                <div>
+
+                    <h2>
+                        Mascotas que buscan
+                        <span>un hogar</span>
+                    </h2>
+
+                    <div class="hc-linea"></div>
+
+                    <p class="hc-contador"
+                       id="contadorResultados"
+                       aria-live="polite">
+
+                        {{ mascotas|length }} mascotas
+
+                    </p>
+
+                </div>
+
+
+                <div class="hc-resultados-acciones">
+
+                    {% if user.is_authenticated %}
+
+                        <a href="{% url 'perfil' %}#mis-favoritos"
+                           class="hc-favoritos">
+
+                            <i class="far fa-heart"></i>
+                            Mis favoritos
+
+                        </a>
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}"
+                           class="hc-favoritos">
+
+                            <i class="far fa-heart"></i>
+                            Mis favoritos
+
+                        </a>
+
+                    {% endif %}
+
+
+                    <select id="ordenMascotas"
+                            class="hc-orden"
+                            aria-label="Ordenar mascotas">
+
+                        <option value="recientes">Orden predeterminado</option>
+                        <option value="nombre">Nombre: A - Z</option>
+                        <option value="menor_edad">Menor edad</option>
+                        <option value="mayor_edad">Mayor edad</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- TARJETAS -->
+
+            <div class="hc-grid"
+                 id="cuadriculaMascotas">
+
+                {% for mascota in mascotas %}
+
+                    <article
+                        class="hc-card"
+                        data-nombre="{{ mascota.nombre|lower }}"
+                        data-raza="{{ mascota.raza|default:''|lower }}"
+                        data-especie="{{ mascota.especie|lower }}"
+                        data-tamano="{{ mascota.get_tamano_display|default:''|lower }}"
+                        data-edad="{{ mascota.edad|unlocalize }}"
+                        data-sexo="{{ mascota.get_sexo_display|default:''|lower }}"
+                        data-disponible="{% if mascota.disponible %}si{% else %}no{% endif %}"
+                    >
+
+                        <!-- FOTOGRAFÍA -->
+
+                        <div class="hc-card-foto">
+
+                            {% if mascota.foto %}
+
+                                <img
+                                    src="{{ mascota.foto.url }}"
+                                    alt="Fotografía de {{ mascota.nombre }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <div class="hc-sin-foto">
+                                    <i class="fas fa-paw"></i>
+                                </div>
+
+                            {% endif %}
+
+
+                            <!-- DISPONIBILIDAD -->
+
+                            {% if mascota.disponible %}
+
+                                <span class="hc-estado">
+
+                                    <span class="hc-punto"></span>
+                                    Disponible
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="hc-estado no-disponible">
+
+                                    <span class="hc-punto"></span>
+                                    No disponible
+
+                                </span>
+
+                            {% endif %}
+
+
+                            <!-- FAVORITOS -->
+
+                            {% if user.is_authenticated %}
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'cambiar_favorito' mascota.id %}"
+                                    class="hc-favorito-form"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <input
+                                        type="hidden"
+                                        name="next"
+                                        value="{{ request.get_full_path }}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="hc-corazon {% if mascota.id in favoritos_ids %}activo{% endif %}"
+                                        aria-label="{% if mascota.id in favoritos_ids %}Quitar de favoritos{% else %}Agregar a favoritos{% endif %}"
+                                        aria-pressed="{% if mascota.id in favoritos_ids %}true{% else %}false{% endif %}"
+                                        title="{% if mascota.id in favoritos_ids %}Quitar de favoritos{% else %}Agregar a favoritos{% endif %}"
+                                    >
+
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="{% if mascota.id in favoritos_ids %}currentColor{% else %}none{% endif %}"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true"
+                                        >
+
+                                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+
+                                        </svg>
+
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <div class="hc-favorito-form">
+
+                                    <a href="{% url 'login' %}"
+                                       class="hc-corazon"
+                                       aria-label="Inicia sesión para guardar favoritos"
+                                       title="Inicia sesión para guardar favoritos">
+
+                                        <i class="far fa-heart"></i>
+
+                                    </a>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- INFORMACIÓN -->
+
+                        <div class="hc-card-info">
+
+                            <span class="hc-especie">
+
+                                <i class="fas fa-paw"></i>
+                                {{ mascota.get_especie_display }}
+
+                            </span>
+
+                            <h3 class="hc-nombre">
+                                {{ mascota.nombre }}
+                            </h3>
+
+                            <p class="hc-raza">
+                                {{ mascota.raza|default:"Raza sin especificar" }}
+                            </p>
+
+
+                            <div class="hc-datos">
+
+                                <div class="hc-dato">
+
+                                    <i class="fas fa-birthday-cake"></i>
+
+                                    <small>Edad</small>
+
+                                    <strong class="hc-edad-texto">
+                                        {{ mascota.edad }} meses
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="hc-dato">
+
+                                    <i class="fas fa-ruler"></i>
+
+                                    <small>Tamaño</small>
+
+                                    <strong>
+                                        {{ mascota.get_tamano_display|default:"Sin especificar" }}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="hc-dato">
+
+                                    <i class="fas fa-venus-mars"></i>
+
+                                    <small>Sexo</small>
+
+                                    <strong>
+                                        {{ mascota.get_sexo_display|default:"Sin especificar" }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- SALUD -->
+
+                            {% if mascota.vacunado or mascota.esterilizado %}
+
+                                <div class="hc-salud">
+
+                                    {% if mascota.vacunado %}
+
+                                        <span>
+                                            <i class="fas fa-check-circle"></i>
+                                            Vacunado
+                                        </span>
+
+                                    {% endif %}
+
+
+                                    {% if mascota.esterilizado %}
+
+                                        <span>
+                                            <i class="fas fa-check-circle"></i>
+                                            Esterilizado
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <p class="hc-descripcion">
+
+                                {{ mascota.descripcion|truncatewords:19 }}
+
+                            </p>
+
+
+                            <div class="hc-card-acciones">
+
+                                <a href="{% url 'detalle_mascota' mascota.id %}"
+                                   class="hc-detalles">
+
+                                    Conocer a {{ mascota.nombre }}
+
+                                    <i class="fas fa-arrow-right"></i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="hc-vacio">
+
+                        <div class="hc-vacio-icono">
+                            <i class="fas fa-paw"></i>
+                        </div>
+
+                        <h3>No encontramos mascotas</h3>
+
+                        <p>
+                            Actualmente no hay mascotas
+                            que coincidan con esta búsqueda.
+                        </p>
+
+                        <a href="{% url 'catalogo' %}">
+                            Ver todas las mascotas
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- SIN RESULTADOS -->
+
+            <div class="hc-vacio"
+                 id="mensajeSinResultados"
+                 hidden>
+
+                <div class="hc-vacio-icono">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <h3>No encontramos coincidencias</h3>
+
+                <p>
+                    Intenta modificar los filtros
+                    para encontrar a tu compañero ideal.
+                </p>
+
+                <button type="button"
+                        id="reiniciarBusqueda">
+
+                    Ver todas las mascotas
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- BANNER INFERIOR -->
+
+    <section class="hc-banner">
+
+        <div class="hc-banner-imagen">
+
+            <img
+                src="{% static 'mascotas/img/banner-adopcion.png' %}"
+                alt="Perro, gato y conejo"
+                loading="lazy"
+            >
+
+        </div>
+
+        <div>
+
+            <h2>Una adopción cambia dos vidas.</h2>
+
+            <p>
+                Brinda una segunda oportunidad y descubre
+                el significado del amor incondicional.
+            </p>
+
+        </div>
+
+        <a href="{% url 'adopciones' %}">
+
+            <i class="fas fa-heart"></i>
+            Conoce cómo adoptar
+            <i class="fas fa-arrow-right"></i>
+
+        </a>
+
+    </section>
+
+</main>
+
+
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+    const buscador =
+        document.getElementById("buscarMascota");
+
+    const especie =
+        document.getElementById("filtroEspecie");
+
+    const tamano =
+        document.getElementById("filtroTamano");
+
+    const edad =
+        document.getElementById("filtroEdad");
+
+    const sexo =
+        document.getElementById("filtroSexo");
+
+    const orden =
+        document.getElementById("ordenMascotas");
+
+    const categorias = Array.from(
+        document.querySelectorAll(".hc-categoria")
+    );
+
+    const parametros = new URLSearchParams(
+        window.location.search
+    );
+
+    const rutaCatalogo = "{% url 'catalogo' %}";
+
+
+    // RECUPERAR FILTROS
+
+    buscador.value =
+        parametros.get("buscar") ||
+        parametros.get("q") ||
+        "";
+
+    function seleccionar(elemento, valor) {
+
+        if (!valor) return;
+
+        const opcion = Array.from(
+            elemento.options
+        ).find(function(item) {
+
+            return item.value.toLowerCase() ===
+                   String(valor).toLowerCase();
+
+        });
+
+        if (opcion) {
+
+            elemento.value = opcion.value;
+
+        }
+
+    }
+
+    seleccionar(
+        especie,
+        parametros.get("especie")
+    );
+
+    seleccionar(
+        tamano,
+        parametros.get("tamano")
+    );
+
+    seleccionar(
+        edad,
+        parametros.get("edad")
+    );
+
+    seleccionar(
+        sexo,
+        parametros.get("sexo")
+    );
+
+    seleccionar(
+        orden,
+        parametros.get("orden")
+    );
+
+
+    // CATEGORIA ACTIVA
+
+    function actualizarCategorias() {
+
+        let categoriaActiva =
+            especie.value.toLowerCase();
+
+        if (
+            categoriaActiva &&
+            categoriaActiva !== "perro" &&
+            categoriaActiva !== "gato"
+        ) {
+
+            categoriaActiva = "otras";
+
+        }
+
+        categorias.forEach(function(categoria) {
+
+            const activa =
+                categoria.dataset.categoria ===
+                categoriaActiva;
+
+            categoria.classList.toggle(
+                "activa",
+                activa
+            );
+
+            categoria.setAttribute(
+                "aria-pressed",
+                activa ? "true" : "false"
+            );
+
+        });
+
+    }
+
+
+    // ENVIAR FILTROS A DJANGO
+
+    function aplicarFiltros() {
+
+        const url = new URL(
+            rutaCatalogo,
+            window.location.origin
+        );
+
+        const filtros = {
+
+            buscar: buscador.value.trim(),
+
+            especie: especie.value,
+
+            tamano: tamano.value,
+
+            edad: edad.value,
+
+            sexo: sexo.value,
+
+            orden: orden.value
+
+        };
+
+        Object.entries(filtros).forEach(
+            function([clave, valor]) {
+
+                if (valor) {
+
+                    url.searchParams.set(
+                        clave,
+                        valor
+                    );
+
+                }
+
+            }
+        );
+
+        url.hash = "mascotasDisponibles";
+
+        window.location.href = url.toString();
+
+    }
+
+
+    // EVENTOS DE CATEGORIAS
+
+    categorias.forEach(function(categoria) {
+
+        categoria.addEventListener(
+            "click",
+            function() {
+
+                const valorCategoria =
+                    categoria.dataset.categoria;
+
+                if (valorCategoria === "") {
+
+                    especie.value = "";
+
+                } else {
+
+                    seleccionar(
+                        especie,
+                        valorCategoria
+                    );
+
+                }
+
+                aplicarFiltros();
+
+            }
+        );
+
+    });
+
+
+    // FILTROS AUTOMATICOS
+
+    [
+        especie,
+        tamano,
+        edad,
+        sexo,
+        orden
+
+    ].forEach(function(filtro) {
+
+        filtro.addEventListener(
+            "change",
+            aplicarFiltros
+        );
+
+    });
+
+
+    // BUSCADOR
+
+    buscador.addEventListener(
+        "keydown",
+        function(evento) {
+
+            if (evento.key === "Enter") {
+
+                evento.preventDefault();
+
+                aplicarFiltros();
+
+            }
+
+        }
+    );
+
+    document.getElementById(
+        "aplicarFiltros"
+    ).addEventListener(
+        "click",
+        aplicarFiltros
+    );
+
+
+    // LIMPIAR FILTROS
+
+    function limpiarFiltros() {
+
+        window.location.href =
+            rutaCatalogo +
+            "#mascotasDisponibles";
+
+    }
+
+    document.getElementById(
+        "limpiarFiltros"
+    ).addEventListener(
+        "click",
+        limpiarFiltros
+    );
+
+    document.getElementById(
+        "reiniciarBusqueda"
+    ).addEventListener(
+        "click",
+        limpiarFiltros
+    );
+
+
+    // MOSTRAR EDAD EN ANOS Y MESES
+
+    document.querySelectorAll(
+        ".hc-card"
+    ).forEach(function(tarjeta) {
+
+        const campo = tarjeta.querySelector(
+            ".hc-edad-texto"
+        );
+
+        if (!campo) return;
+
+        const original = tarjeta.dataset.edad;
+
+        const meses = Number(original);
+
+        if (
+            !original ||
+            !Number.isInteger(meses) ||
+            meses < 0
+        ) {
+
+            campo.textContent =
+                "Sin especificar";
+
+            return;
+
+        }
+
+        if (meses < 12) {
+
+            campo.textContent =
+                meses === 1
+                ? "1 mes"
+                : meses + " meses";
+
+            return;
+
+        }
+
+        const anios = Math.floor(meses / 12);
+
+        const restantes = meses % 12;
+
+        let texto =
+            anios === 1
+            ? "1 año"
+            : anios + " años";
+
+        if (restantes > 0) {
+
+            texto += restantes === 1
+                ? " y 1 mes"
+                : " y " + restantes + " meses";
+
+        }
+
+        campo.textContent = texto;
+
+    });
+
+
+    // CONTADOR
+
+    const total = document.querySelectorAll(
+        ".hc-card"
+    ).length;
+
+    document.getElementById(
+        "contadorResultados"
+    ).textContent = total === 1
+
+        ? "1 mascota encontrada"
+
+        : total + " mascotas encontradas";
+
+
+    actualizarCategorias();
+
+});
+
+</script>
+
+
+{% endblock %}

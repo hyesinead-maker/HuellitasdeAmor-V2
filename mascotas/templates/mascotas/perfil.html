@@ -1,0 +1,2277 @@
+{% extends 'mascotas/base.html' %}
+
+{% block title %}
+Mi perfil | Huellitas de Amor
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .hp-perfil {
+        --verde: #007f83;
+        --verde-oscuro: #00666b;
+        --suave: #e2f2ee;
+        --crema: #f8f3e9;
+        --dorado: #edb344;
+        --texto: #233c40;
+        --gris: #687c80;
+        --borde: #dce9e5;
+
+        max-width: 1350px;
+        margin: 35px auto 70px;
+        padding: 0 24px;
+        color: var(--texto);
+    }
+
+    .hp-perfil * {
+        box-sizing: border-box;
+    }
+
+    .hp-perfil a {
+        text-decoration: none;
+    }
+
+    .hp-perfil button {
+        font-family: inherit;
+    }
+
+    .hp-perfil h1,
+    .hp-perfil h2,
+    .hp-perfil h3 {
+        font-family: Georgia, serif;
+    }
+
+    /* PORTADA */
+
+    .hp-portada {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        padding: 40px;
+        background: linear-gradient(120deg, #00666b, #008e90);
+        border-radius: 24px;
+        color: white;
+        margin-bottom: 30px;
+    }
+
+    .hp-portada::after {
+        content: "🐾";
+        position: absolute;
+        right: 35px;
+        bottom: -45px;
+        font-size: 210px;
+        opacity: .08;
+        pointer-events: none;
+    }
+
+    .hp-avatar {
+        width: 100px;
+        height: 100px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: rgba(255,255,255,.18);
+        border: 3px solid rgba(255,255,255,.45);
+        display: grid;
+        place-items: center;
+        font-size: 42px;
+        font-weight: 700;
+    }
+
+    .hp-portada-texto {
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .hp-portada h1 {
+        color: white;
+        font-size: clamp(27px, 4vw, 43px);
+        margin: 10px 0;
+        overflow-wrap: anywhere;
+    }
+
+    .hp-portada p {
+        color: #e1f7f4;
+        margin: 0;
+        line-height: 1.7;
+    }
+
+    .hp-etiqueta {
+        display: inline-block;
+        padding: 7px 14px;
+        background: rgba(255,255,255,.15);
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+    }
+
+    .hp-portada-editar {
+        position: relative;
+        z-index: 1;
+        background: white;
+        color: var(--verde);
+        padding: 13px 18px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    /* DISTRIBUCIÓN */
+
+    .hp-distribucion {
+        display: grid;
+        grid-template-columns: 245px minmax(0, 1fr);
+        gap: 25px;
+        align-items: start;
+    }
+
+    .hp-lateral {
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 18px;
+        padding: 18px;
+        position: sticky;
+        top: 95px;
+        box-shadow: 0 5px 20px #173b3b06;
+    }
+
+    .hp-lateral h3 {
+        margin: 5px 10px 20px;
+        color: var(--verde);
+        font-size: 20px;
+    }
+
+    .hp-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .hp-menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 12px;
+        color: var(--texto);
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .hp-menu a:hover,
+    .hp-menu a.activo {
+        background: var(--suave);
+        color: var(--verde);
+    }
+
+    .hp-menu i {
+        width: 20px;
+        text-align: center;
+        font-size: 16px;
+    }
+
+    .hp-menu-separador {
+        border: 0;
+        border-top: 1px solid var(--borde);
+        margin: 10px 0;
+    }
+
+    .hp-ayuda {
+        margin-top: 25px;
+        background: var(--crema);
+        padding: 18px;
+        border-radius: 13px;
+    }
+
+    .hp-ayuda h4 {
+        margin: 0 0 8px;
+        color: var(--verde);
+    }
+
+    .hp-ayuda p {
+        color: var(--gris);
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 15px;
+    }
+
+    .hp-contenido {
+        min-width: 0;
+    }
+
+    /* ESTADÍSTICAS */
+
+    .hp-resumen {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 32px;
+    }
+
+    .hp-estadistica {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 20px;
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 16px;
+        transition: .2s;
+    }
+
+    .hp-estadistica:hover {
+        border-color: var(--verde);
+        transform: translateY(-3px);
+    }
+
+    .hp-estadistica-icono {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 13px;
+        background: var(--suave);
+        color: var(--verde);
+        font-size: 21px;
+    }
+
+    .hp-icono-rosa {
+        background: #fce8ec;
+        color: #d94b70;
+    }
+
+    .hp-icono-amarillo {
+        background: #fff1d7;
+        color: #bd861c;
+    }
+
+    .hp-estadistica strong {
+        display: block;
+        font-size: 28px;
+        color: var(--texto);
+    }
+
+    .hp-estadistica span {
+        font-size: 12px;
+        color: var(--gris);
+    }
+
+    /* SECCIONES */
+
+    .hp-seccion {
+        margin-bottom: 35px;
+        scroll-margin-top: 110px;
+    }
+
+    .hp-titulo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .hp-titulo h2 {
+        font-size: 29px;
+        color: var(--texto);
+        margin: 0;
+    }
+
+    .hp-titulo h2 span {
+        color: var(--verde);
+    }
+
+    .hp-titulo p {
+        margin: 7px 0 0;
+        color: var(--gris);
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .hp-linea {
+        width: 40px;
+        height: 4px;
+        background: var(--dorado);
+        border-radius: 10px;
+        margin-top: 12px;
+    }
+
+    .hp-tarjeta {
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 17px;
+        padding: 24px;
+        box-shadow: 0 5px 20px rgba(0,0,0,.025);
+        min-width: 0;
+    }
+
+    .hp-datos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .hp-dato {
+        background: #f5f9f7;
+        border-radius: 12px;
+        padding: 18px;
+    }
+
+    .hp-dato strong {
+        display: block;
+        font-size: 12px;
+        color: var(--verde);
+        margin-bottom: 8px;
+    }
+
+    .hp-dato p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--texto);
+        overflow-wrap: anywhere;
+    }
+
+    .hp-acciones {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    /* BOTONES */
+
+    .hp-boton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 17px;
+        background: var(--verde);
+        color: white;
+        border: 1px solid var(--verde);
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s;
+        text-align: center;
+    }
+
+    .hp-boton:hover {
+        background: var(--verde-oscuro);
+        color: white;
+        transform: translateY(-1px);
+    }
+
+    .hp-boton-secundario {
+        background: white;
+        color: var(--verde);
+        border-color: var(--borde);
+    }
+
+    .hp-boton-secundario:hover {
+        background: var(--suave);
+        color: var(--verde);
+    }
+
+    .hp-boton-eliminar {
+        background: #fff0f1;
+        border-color: #f6d8dc;
+        color: #b9364d;
+    }
+
+    .hp-boton-eliminar:hover {
+        background: #fbdde3;
+        color: #a32940;
+    }
+
+    .hp-boton-completo {
+        width: 100%;
+    }
+
+    .hp-perfil a:focus-visible,
+    .hp-perfil button:focus-visible {
+        outline: 3px solid var(--dorado);
+        outline-offset: 3px;
+    }
+
+    /* FAVORITOS */
+
+    .hp-favoritos {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .hp-mascota {
+        display: flex;
+        flex-direction: column;
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 17px;
+        overflow: hidden;
+        transition: .25s;
+    }
+
+    .hp-mascota:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,.07);
+    }
+
+    .hp-mascota-imagen {
+        height: 205px;
+        position: relative;
+        background: var(--suave);
+        overflow: hidden;
+    }
+
+    .hp-mascota-imagen img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .hp-sin-imagen {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-items: center;
+        color: var(--verde);
+        font-size: 45px;
+    }
+
+    .hp-corazon-form {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        margin: 0;
+    }
+
+    .hp-corazon {
+        width: 42px;
+        height: 42px;
+        border: none;
+        border-radius: 50%;
+        background: #fff0f4;
+        color: #df4c70;
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        cursor: pointer;
+        box-shadow: 0 3px 12px rgba(0,0,0,.1);
+        transition: .2s;
+    }
+
+    .hp-corazon:hover {
+        transform: scale(1.1);
+        background: #fbdde6;
+    }
+
+    .hp-mascota-info {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .hp-mascota-info h3 {
+        color: var(--texto);
+        font-size: 25px;
+        margin: 0 0 7px;
+        overflow-wrap: anywhere;
+    }
+
+    .hp-mascota-info p {
+        color: var(--gris);
+        font-size: 13px;
+        margin: 0 0 14px;
+    }
+
+    .hp-mascota-datos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+
+    .hp-mascota-datos div {
+        background: #f3f7f5;
+        padding: 10px;
+        border-radius: 8px;
+        min-width: 0;
+    }
+
+    .hp-mascota-datos small {
+        display: block;
+        color: var(--gris);
+        font-size: 10px;
+        margin-bottom: 4px;
+    }
+
+    .hp-mascota-datos strong {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .hp-disponible,
+    .hp-no-disponible {
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding: 9px 10px;
+        border-radius: 8px;
+    }
+
+    .hp-disponible {
+        color: #168052;
+        background: #e4f5eb;
+    }
+
+    .hp-no-disponible {
+        color: #9b6c28;
+        background: #f8efdf;
+    }
+
+    .hp-mascota-info > .hp-boton {
+        margin-top: auto;
+    }
+
+    /* SOLICITUDES */
+
+    .hp-listado {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .hp-solicitud-cabecera {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 18px;
+    }
+
+    .hp-solicitud-foto,
+    .hp-solicitud-sin-foto {
+        width: 75px;
+        height: 75px;
+        flex-shrink: 0;
+        border-radius: 13px;
+        object-fit: cover;
+        background: var(--suave);
+    }
+
+    .hp-solicitud-sin-foto {
+        color: var(--verde);
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+    }
+
+    .hp-solicitud-cabecera h3 {
+        margin: 0 0 7px;
+        font-size: 22px;
+        overflow-wrap: anywhere;
+    }
+
+    .hp-fecha {
+        font-size: 12px;
+        color: var(--gris);
+    }
+
+    .hp-estado {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border-radius: 25px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .hp-pendiente {
+        background: #fff2d6;
+        color: #956615;
+    }
+
+    .hp-aprobada {
+        background: #dcf5e7;
+        color: #187044;
+    }
+
+    .hp-rechazada {
+        background: #fce4e6;
+        color: #b63849;
+    }
+
+    .hp-aviso {
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 15px;
+    }
+
+    .hp-motivo {
+        background: #f5f8f7;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    .hp-motivo summary {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--verde);
+        cursor: pointer;
+    }
+
+    .hp-motivo p {
+        font-size: 13px;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 12px 0 0;
+    }
+
+    /* FILTROS */
+
+    .hp-filtros {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-bottom: 20px;
+    }
+
+    .hp-filtro {
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 25px;
+        padding: 9px 15px;
+        color: var(--gris);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .hp-filtro:hover,
+    .hp-filtro.activo {
+        background: var(--verde);
+        border-color: var(--verde);
+        color: white;
+    }
+
+    .hp-perfil [hidden] {
+        display: none !important;
+    }
+
+    /* RESEÑAS */
+
+    .hp-estrellas {
+        color: #dba536;
+        font-size: 16px;
+        letter-spacing: 2px;
+    }
+
+    .hp-resena h3 {
+        margin: 12px 0;
+        color: var(--texto);
+        font-size: 21px;
+        overflow-wrap: anywhere;
+    }
+
+    .hp-resena p {
+        font-size: 14px;
+        color: var(--gris);
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    /* ESTADOS VACÍOS */
+
+    .hp-vacio {
+        grid-column: 1 / -1;
+        background: #fffdfa;
+        border: 1px dashed #c4dcd5;
+        border-radius: 17px;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .hp-vacio-icono {
+        display: grid;
+        place-items: center;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        margin: 0 auto 15px;
+        background: var(--suave);
+        color: var(--verde);
+        font-size: 27px;
+    }
+
+    .hp-vacio h3 {
+        color: var(--texto);
+        margin: 10px 0;
+        font-size: 21px;
+    }
+
+    .hp-vacio p {
+        color: var(--gris);
+        font-size: 13px;
+        line-height: 1.7;
+        margin: 0 0 20px;
+    }
+
+    /* BANNER FINAL */
+
+    .hp-banner {
+        background: var(--crema);
+        border: 1px solid #ece2d1;
+        border-radius: 20px;
+        padding: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .hp-banner h2 {
+        font-size: 26px;
+        margin: 0 0 10px;
+        color: var(--verde);
+    }
+
+    .hp-banner p {
+        font-size: 13px;
+        color: var(--gris);
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .hp-banner .hp-boton {
+        flex-shrink: 0;
+        background: var(--dorado);
+        border-color: var(--dorado);
+        color: #233c40;
+    }
+
+    /* DISEÑO RESPONSIVO */
+
+    @media (max-width: 1100px) {
+
+        .hp-distribucion {
+            grid-template-columns: 205px minmax(0, 1fr);
+        }
+
+        .hp-favoritos {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hp-estadistica {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 15px;
+        }
+
+    }
+
+    @media (max-width: 800px) {
+
+        .hp-distribucion {
+            grid-template-columns: 1fr;
+        }
+
+        .hp-lateral {
+            position: static;
+        }
+
+        .hp-menu {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hp-menu-separador {
+            grid-column: 1 / -1;
+            width: 100%;
+        }
+
+        .hp-ayuda {
+            display: none;
+        }
+
+        .hp-portada {
+            padding: 28px;
+            flex-wrap: wrap;
+        }
+
+    }
+
+    @media (max-width: 550px) {
+
+        .hp-perfil {
+            padding: 0 14px;
+            margin-top: 20px;
+        }
+
+        .hp-portada {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .hp-avatar {
+            width: 75px;
+            height: 75px;
+            font-size: 30px;
+        }
+
+        .hp-resumen {
+            gap: 8px;
+        }
+
+        .hp-estadistica {
+            padding: 12px 8px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hp-estadistica-icono {
+            width: 38px;
+            height: 38px;
+            font-size: 17px;
+        }
+
+        .hp-estadistica strong {
+            font-size: 22px;
+        }
+
+        .hp-estadistica span {
+            font-size: 10px;
+        }
+
+        .hp-favoritos,
+        .hp-listado,
+        .hp-datos {
+            grid-template-columns: 1fr;
+        }
+
+        .hp-tarjeta {
+            padding: 18px;
+        }
+
+        .hp-mascota-imagen {
+            height: 240px;
+        }
+
+        .hp-titulo h2 {
+            font-size: 23px;
+        }
+
+        .hp-menu a {
+            font-size: 12px;
+            padding: 10px 7px;
+        }
+
+        .hp-banner {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .hp-banner .hp-boton {
+            width: 100%;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .hp-perfil * {
+            transition: none !important;
+        }
+
+    }
+
+</style>
+
+<div class="hp-perfil">
+
+    <!-- PORTADA DEL PERFIL -->
+
+    <section class="hp-portada">
+
+        <div class="hp-avatar">
+            {{ user.first_name|default:user.username|first|upper }}
+        </div>
+
+        <div class="hp-portada-texto">
+
+            <span class="hp-etiqueta">
+                <i class="fas fa-paw"></i>
+                MI ESPACIO PERSONAL
+            </span>
+
+            <h1>
+                ¡Hola, {{ user.first_name|default:user.username }}!
+            </h1>
+
+            <p>
+                Cada pequeño gesto puede cambiar una vida.
+                Bienvenido a tu espacio en Huellitas de Amor.
+            </p>
+
+        </div>
+
+        <a href="{% url 'editar_perfil' %}"
+           class="hp-portada-editar">
+
+            <i class="fas fa-pen"></i>
+            Editar perfil
+
+        </a>
+
+    </section>
+
+
+    <div class="hp-distribucion">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="hp-lateral">
+
+            <h3>Mi cuenta</h3>
+
+            <nav class="hp-menu"
+                 aria-label="Menú de mi perfil">
+
+                <a href="#mi-informacion"
+                   class="activo">
+
+                    <i class="fas fa-user"></i>
+                    Mi información
+
+                </a>
+
+                <a href="#mis-favoritos">
+
+                    <i class="fas fa-heart"></i>
+                    Mis favoritos
+
+                </a>
+
+                <a href="#mis-adopciones">
+
+                    <i class="fas fa-clipboard-list"></i>
+                    Mis adopciones
+
+                </a>
+
+                <a href="#mis-resenas">
+
+                    <i class="fas fa-star"></i>
+                    Mis reseñas
+
+                </a>
+
+                <hr class="hp-menu-separador">
+
+                {% if user.is_staff or user.is_superuser %}
+
+                    <a href="{% url 'bandeja_mensajes' %}">
+
+                        <i class="fas fa-comments"></i>
+                        Mis mensajes
+
+                    </a>
+
+                    <a href="{% url 'panel_administrador' %}">
+
+                        <i class="fas fa-cog"></i>
+                        Administración
+
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'chat_usuario' %}">
+
+                        <i class="fas fa-comments"></i>
+                        Mis mensajes
+
+                    </a>
+
+                {% endif %}
+
+                <a href="{% url 'editar_perfil' %}">
+
+                    <i class="fas fa-user-edit"></i>
+                    Editar perfil
+
+                </a>
+
+                <a href="{% url 'cambiar_contrasena' %}">
+
+                    <i class="fas fa-lock"></i>
+                    Seguridad
+
+                </a>
+
+                <a href="{% url 'catalogo' %}">
+
+                    <i class="fas fa-paw"></i>
+                    Explorar mascotas
+
+                </a>
+
+            </nav>
+
+
+            <!-- AYUDA -->
+
+            <div class="hp-ayuda">
+
+                <h4>
+                    <i class="fas fa-headset"></i>
+                    ¿Necesitas ayuda?
+                </h4>
+
+                <p>
+                    Estamos para acompañarte durante
+                    tu proceso de adopción.
+                </p>
+
+                {% if user.is_staff or user.is_superuser %}
+
+                    <a href="{% url 'bandeja_mensajes' %}"
+                       class="hp-boton hp-boton-completo">
+
+                        Ver mensajes
+
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'chat_usuario' %}"
+                       class="hp-boton hp-boton-completo">
+
+                        Enviar mensaje
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <main class="hp-contenido">
+
+            <!-- RESUMEN DE ACTIVIDAD -->
+
+            <div class="hp-resumen">
+
+                <a href="#mis-favoritos"
+                   class="hp-estadistica">
+
+                    <div class="hp-estadistica-icono hp-icono-rosa">
+
+                        <i class="fas fa-heart"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>{{ favoritos|length }}</strong>
+
+                        <span>Mascotas favoritas</span>
+
+                    </div>
+
+                </a>
+
+
+                <a href="#mis-adopciones"
+                   class="hp-estadistica">
+
+                    <div class="hp-estadistica-icono">
+
+                        <i class="fas fa-clipboard-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>{{ solicitudes|length }}</strong>
+
+                        <span>Solicitudes de adopción</span>
+
+                    </div>
+
+                </a>
+
+
+                <a href="#mis-resenas"
+                   class="hp-estadistica">
+
+                    <div class="hp-estadistica-icono hp-icono-amarillo">
+
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>{{ resenas|length }}</strong>
+
+                        <span>Reseñas publicadas</span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- INFORMACIÓN PERSONAL -->
+
+            <section class="hp-seccion"
+                     id="mi-informacion">
+
+                <div class="hp-titulo">
+
+                    <div>
+
+                        <h2>
+                            Mi información <span>personal</span>
+                        </h2>
+
+                        <p>
+                            Consulta y administra los datos
+                            de tu cuenta.
+                        </p>
+
+                        <div class="hp-linea"></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hp-tarjeta">
+
+                    <div class="hp-datos">
+
+                        <div class="hp-dato">
+
+                            <strong>
+                                <i class="fas fa-user"></i>
+                                Nombre
+                            </strong>
+
+                            <p>
+                                {{ user.first_name|default:"No registrado" }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="hp-dato">
+
+                            <strong>
+                                <i class="fas fa-user"></i>
+                                Apellidos
+                            </strong>
+
+                            <p>
+                                {{ user.last_name|default:"No registrados" }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="hp-dato">
+
+                            <strong>
+                                <i class="fas fa-at"></i>
+                                Nombre de usuario
+                            </strong>
+
+                            <p>{{ user.username }}</p>
+
+                        </div>
+
+
+                        <div class="hp-dato">
+
+                            <strong>
+                                <i class="fas fa-envelope"></i>
+                                Correo electrónico
+                            </strong>
+
+                            <p>
+                                {{ user.email|default:"No registrado" }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="hp-dato">
+
+                            <strong>
+                                <i class="fas fa-calendar"></i>
+                                Miembro desde
+                            </strong>
+
+                            <p>
+                                {{ user.date_joined|date:"d/m/Y" }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="hp-dato">
+
+                            <strong>
+                                <i class="fas fa-shield-alt"></i>
+                                Tipo de cuenta
+                            </strong>
+
+                            <p>
+
+                                {% if user.is_staff or user.is_superuser %}
+
+                                    Administrador
+
+                                {% else %}
+
+                                    Usuario
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="hp-acciones">
+
+                        <a href="{% url 'editar_perfil' %}"
+                           class="hp-boton">
+
+                            <i class="fas fa-pen"></i>
+                            Editar mi perfil
+
+                        </a>
+
+                        <a href="{% url 'cambiar_contrasena' %}"
+                           class="hp-boton hp-boton-secundario">
+
+                            <i class="fas fa-lock"></i>
+                            Cambiar contraseña
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MASCOTAS FAVORITAS -->
+
+            <section class="hp-seccion"
+                     id="mis-favoritos">
+
+                <div class="hp-titulo">
+
+                    <div>
+
+                        <h2>
+                            Mis mascotas <span>favoritas</span>
+                        </h2>
+
+                        <p>
+                            Los pequeños compañeros que
+                            han conquistado tu corazón.
+                        </p>
+
+                        <div class="hp-linea"></div>
+
+                    </div>
+
+                    <a href="{% url 'catalogo' %}"
+                       class="hp-boton hp-boton-secundario">
+
+                        <i class="fas fa-search"></i>
+                        Explorar mascotas
+
+                    </a>
+
+                </div>
+
+
+                <div class="hp-favoritos">
+
+                    {% for favorito in favoritos %}
+
+                        {% with mascota=favorito.mascota %}
+
+                            <article class="hp-mascota">
+
+                                <div class="hp-mascota-imagen">
+
+                                    {% if mascota.foto %}
+
+                                        <img
+                                            src="{{ mascota.foto.url }}"
+                                            alt="{{ mascota.nombre }}"
+                                            loading="lazy"
+                                        >
+
+                                    {% else %}
+
+                                        <div class="hp-sin-imagen">
+
+                                            <i class="fas fa-paw"></i>
+
+                                        </div>
+
+                                    {% endif %}
+
+
+                                    <!-- QUITAR DE FAVORITOS -->
+
+                                    {% if not user.is_staff and not user.is_superuser %}
+
+                                        <form
+                                            method="POST"
+                                            action="{% url 'cambiar_favorito' mascota.id %}"
+                                            class="hp-corazon-form"
+                                        >
+
+                                            {% csrf_token %}
+
+                                            <input
+                                                type="hidden"
+                                                name="next"
+                                                value="{% url 'perfil' %}#mis-favoritos"
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="hp-corazon"
+                                                title="Quitar de favoritos"
+                                                aria-label="Quitar a {{ mascota.nombre }} de favoritos"
+                                            >
+
+                                                <i class="fas fa-heart"
+                                                   aria-hidden="true"></i>
+
+                                            </button>
+
+                                        </form>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div class="hp-mascota-info">
+
+                                    <h3>{{ mascota.nombre }}</h3>
+
+                                    <p>
+
+                                        {{ mascota.especie }}
+
+                                        ·
+
+                                        {{ mascota.raza|default:"Sin especificar" }}
+
+                                    </p>
+
+
+                                    <div class="hp-mascota-datos">
+
+                                        <div>
+
+                                            <small>Edad</small>
+
+                                            <strong>
+                                                {{ mascota.edad }} meses
+                                            </strong>
+
+                                        </div>
+
+                                        <div>
+
+                                            <small>Tamaño</small>
+
+                                            <strong>
+                                                {{ mascota.get_tamano_display|default:"Sin especificar" }}
+                                            </strong>
+
+                                        </div>
+
+                                        <div>
+
+                                            <small>Sexo</small>
+
+                                            <strong>
+                                                {{ mascota.get_sexo_display|default:"Sin especificar" }}
+                                            </strong>
+
+                                        </div>
+
+                                        <div>
+
+                                            <small>Especie</small>
+
+                                            <strong>
+                                                {{ mascota.especie }}
+                                            </strong>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    {% if mascota.disponible %}
+
+                                        <div class="hp-disponible">
+
+                                            <i class="fas fa-check-circle"></i>
+                                            Disponible para adopción
+
+                                        </div>
+
+                                    {% else %}
+
+                                        <div class="hp-no-disponible">
+
+                                            <i class="fas fa-info-circle"></i>
+                                            Actualmente no disponible
+
+                                        </div>
+
+                                    {% endif %}
+
+
+                                    <a href="{% url 'detalle_mascota' mascota.id %}"
+                                       class="hp-boton hp-boton-completo">
+
+                                        Conocer a {{ mascota.nombre }}
+
+                                        <i class="fas fa-arrow-right"></i>
+
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+                        {% endwith %}
+
+                    {% empty %}
+
+                        <div class="hp-vacio">
+
+                            <div class="hp-vacio-icono">
+
+                                <i class="far fa-heart"></i>
+
+                            </div>
+
+                            <h3>
+                                Aún no tienes mascotas favoritas
+                            </h3>
+
+                            <p>
+                                Explora nuestro catálogo y presiona
+                                el corazón de las mascotas que
+                                quieras guardar.
+                            </p>
+
+                            <a href="{% url 'catalogo' %}"
+                               class="hp-boton">
+
+                                <i class="fas fa-paw"></i>
+                                Encontrar a mi compañero ideal
+
+                            </a>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+                        <!-- SOLICITUDES DE ADOPCIÓN -->
+
+            <section class="hp-seccion"
+                     id="mis-adopciones">
+
+                <div class="hp-titulo">
+
+                    <div>
+
+                        <h2>
+                            Mis solicitudes de <span>adopción</span>
+                        </h2>
+
+                        <p>
+                            Consulta el estado y seguimiento
+                            de tus solicitudes.
+                        </p>
+
+                        <div class="hp-linea"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FILTROS DE SOLICITUDES -->
+
+                {% if solicitudes %}
+
+                    <div class="hp-filtros"
+                         aria-label="Filtrar solicitudes">
+
+                        <button
+                            type="button"
+                            class="hp-filtro activo"
+                            data-estado="todas"
+                            aria-pressed="true"
+                        >
+                            Todas
+                        </button>
+
+                        <button
+                            type="button"
+                            class="hp-filtro"
+                            data-estado="Pendiente"
+                            aria-pressed="false"
+                        >
+                            Pendientes
+                        </button>
+
+                        <button
+                            type="button"
+                            class="hp-filtro"
+                            data-estado="Aprobada"
+                            aria-pressed="false"
+                        >
+                            Aprobadas
+                        </button>
+
+                        <button
+                            type="button"
+                            class="hp-filtro"
+                            data-estado="Rechazada"
+                            aria-pressed="false"
+                        >
+                            Rechazadas
+                        </button>
+
+                    </div>
+
+                {% endif %}
+
+
+                <div class="hp-listado">
+
+                    {% for solicitud in solicitudes %}
+
+                        <article
+                            class="hp-tarjeta hp-solicitud"
+                            data-estado="{{ solicitud.estado }}"
+                        >
+
+                            <div class="hp-solicitud-cabecera">
+
+                                {% if solicitud.mascota.foto %}
+
+                                    <img
+                                        src="{{ solicitud.mascota.foto.url }}"
+                                        alt="{{ solicitud.mascota.nombre }}"
+                                        class="hp-solicitud-foto"
+                                        loading="lazy"
+                                    >
+
+                                {% else %}
+
+                                    <div class="hp-solicitud-sin-foto">
+
+                                        <i class="fas fa-paw"></i>
+
+                                    </div>
+
+                                {% endif %}
+
+
+                                <div>
+
+                                    <h3>
+                                        {{ solicitud.mascota.nombre }}
+                                    </h3>
+
+                                    <span class="hp-fecha">
+
+                                        <i class="far fa-calendar"></i>
+
+                                        {{ solicitud.fecha|date:"d/m/Y" }}
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ESTADO DE LA SOLICITUD -->
+
+                            {% if solicitud.estado == "Aprobada" %}
+
+                                <span class="hp-estado hp-aprobada">
+
+                                    <i class="fas fa-check-circle"></i>
+                                    Solicitud aprobada
+
+                                </span>
+
+                                <div class="hp-aviso hp-aprobada">
+
+                                    ¡Felicidades! Tu solicitud fue
+                                    aprobada. Comunícate con nuestro
+                                    equipo para continuar el proceso
+                                    de adopción.
+
+                                </div>
+
+                            {% elif solicitud.estado == "Rechazada" %}
+
+                                <span class="hp-estado hp-rechazada">
+
+                                    <i class="fas fa-times-circle"></i>
+                                    Solicitud rechazada
+
+                                </span>
+
+                                <div class="hp-aviso hp-rechazada">
+
+                                    Tu solicitud no fue aprobada.
+                                    Puedes conocer otras mascotas
+                                    que necesitan un hogar.
+
+                                </div>
+
+                            {% else %}
+
+                                <span class="hp-estado hp-pendiente">
+
+                                    <i class="fas fa-clock"></i>
+                                    En revisión
+
+                                </span>
+
+                                <div class="hp-aviso hp-pendiente">
+
+                                    Recibimos tu solicitud.
+                                    Nuestro equipo revisará tu
+                                    información para continuar
+                                    con el proceso.
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <!-- MOTIVO DE ADOPCIÓN -->
+
+                            {% if solicitud.mensaje %}
+
+                                <details class="hp-motivo">
+
+                                    <summary>
+                                        Ver mi motivo de adopción
+                                    </summary>
+
+                                    <p>{{ solicitud.mensaje }}</p>
+
+                                </details>
+
+                            {% endif %}
+
+
+                            <!-- ACCIONES -->
+
+                            <div class="hp-acciones">
+
+                                <a href="{% url 'detalle_mascota' solicitud.mascota.id %}"
+                                   class="hp-boton">
+
+                                    <i class="fas fa-paw"></i>
+                                    Ver mascota
+
+                                </a>
+
+                                {% if user.is_staff or user.is_superuser %}
+
+                                    <a href="{% url 'bandeja_mensajes' %}"
+                                       class="hp-boton hp-boton-secundario">
+
+                                        <i class="fas fa-comments"></i>
+                                        Mensajes
+
+                                    </a>
+
+                                {% else %}
+
+                                    <a href="{% url 'chat_usuario' %}"
+                                       class="hp-boton hp-boton-secundario">
+
+                                        <i class="fas fa-comments"></i>
+                                        Consultar
+
+                                    </a>
+
+                                {% endif %}
+
+                            </div>
+
+                        </article>
+
+                    {% empty %}
+
+                        <div class="hp-vacio">
+
+                            <div class="hp-vacio-icono">
+
+                                <i class="fas fa-clipboard-list"></i>
+
+                            </div>
+
+                            <h3>
+                                Todavía no tienes solicitudes
+                            </h3>
+
+                            <p>
+                                Da el primer paso para ofrecerle
+                                un hogar a una mascota que
+                                necesita una segunda oportunidad.
+                            </p>
+
+                            <a href="{% url 'catalogo' %}"
+                               class="hp-boton">
+
+                                Conocer mascotas
+
+                            </a>
+
+                        </div>
+
+                    {% endfor %}
+
+
+                    <!-- SIN RESULTADOS DEL FILTRO -->
+
+                    <div class="hp-vacio"
+                         id="hp-sin-resultados"
+                         role="status"
+                         hidden>
+
+                        <div class="hp-vacio-icono">
+
+                            <i class="fas fa-search"></i>
+
+                        </div>
+
+                        <h3>
+                            No hay solicitudes en este estado
+                        </h3>
+
+                        <p>
+                            Selecciona otro filtro para consultar
+                            tus solicitudes de adopción.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="hp-boton"
+                            id="hp-ver-todas"
+                        >
+
+                            Ver todas las solicitudes
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESEÑAS DEL USUARIO -->
+
+            <section class="hp-seccion"
+                     id="mis-resenas">
+
+                <div class="hp-titulo">
+
+                    <div>
+
+                        <h2>
+                            Mis <span>reseñas</span>
+                        </h2>
+
+                        <p>
+                            Comparte tu experiencia y ayuda
+                            a nuestra comunidad.
+                        </p>
+
+                        <div class="hp-linea"></div>
+
+                    </div>
+
+                    {% if not user.is_staff and not user.is_superuser %}
+
+                        <a href="{% url 'crear_resena' %}"
+                           class="hp-boton">
+
+                            <i class="fas fa-plus"></i>
+                            Nueva reseña
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="hp-listado">
+
+                    {% for resena in resenas %}
+
+                        <article class="hp-tarjeta hp-resena">
+
+                            <div
+                                class="hp-estrellas"
+                                aria-label="{{ resena.calificacion }} de 5 estrellas"
+                            >
+
+                                {% for numero in "12345" %}
+
+                                    {% if forloop.counter <= resena.calificacion %}
+
+                                        <i class="fas fa-star"
+                                           aria-hidden="true"></i>
+
+                                    {% else %}
+
+                                        <i class="far fa-star"
+                                           aria-hidden="true"></i>
+
+                                    {% endif %}
+
+                                {% endfor %}
+
+                            </div>
+
+
+                            <h3>{{ resena.titulo }}</h3>
+
+                            <p>{{ resena.comentario }}</p>
+
+
+                            <span class="hp-fecha">
+
+                                <i class="far fa-calendar"></i>
+
+                                Publicada el
+                                {{ resena.fecha|date:"d/m/Y" }}
+
+                            </span>
+
+
+                            {% if resena.usuario_id == user.id or user.is_staff or user.is_superuser %}
+
+                                <div class="hp-acciones">
+
+                                    <a href="{% url 'editar_resena' resena.id %}"
+                                       class="hp-boton hp-boton-secundario">
+
+                                        <i class="fas fa-pen"></i>
+                                        Editar
+
+                                    </a>
+
+                                    <a href="{% url 'eliminar_resena' resena.id %}"
+                                       class="hp-boton hp-boton-eliminar">
+
+                                        <i class="fas fa-trash"></i>
+                                        Eliminar
+
+                                    </a>
+
+                                </div>
+
+                            {% endif %}
+
+                        </article>
+
+                    {% empty %}
+
+                        <div class="hp-vacio">
+
+                            <div class="hp-vacio-icono">
+
+                                <i class="far fa-star"></i>
+
+                            </div>
+
+                            <h3>
+                                Aún no has publicado reseñas
+                            </h3>
+
+                            <p>
+                                Tu opinión es importante para
+                                seguir mejorando Huellitas de Amor.
+                            </p>
+
+                            {% if not user.is_staff and not user.is_superuser %}
+
+                                <a href="{% url 'crear_resena' %}"
+                                   class="hp-boton">
+
+                                    Publicar mi primera reseña
+
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <div class="hp-acciones">
+
+                    <a href="{% url 'ver_resenas' %}"
+                       class="hp-boton hp-boton-secundario">
+
+                        <i class="fas fa-star"></i>
+                        Ver reseñas de la comunidad
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- BANNER FINAL -->
+
+            <section class="hp-banner">
+
+                <div>
+
+                    <h2>
+                        <i class="fas fa-paw"></i>
+                        Una huellita puede cambiar tu vida.
+                    </h2>
+
+                    <p>
+                        Hay muchos pequeños compañeros esperando
+                        una segunda oportunidad. Encuentra a quien
+                        llenará tu hogar de amor.
+                    </p>
+
+                </div>
+
+                <a href="{% url 'catalogo' %}"
+                   class="hp-boton">
+
+                    Explorar mascotas
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT DEL PERFIL -->
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const perfil = document.querySelector(".hp-perfil");
+
+        if (!perfil) {
+            return;
+        }
+
+
+        // ==========================================
+        // NAVEGACIÓN INTERNA
+        // ==========================================
+
+        const enlacesMenu = perfil.querySelectorAll(
+            '.hp-menu a[href^="#"]'
+        );
+
+        const enlacesInternos = perfil.querySelectorAll(
+            '.hp-menu a[href^="#"], .hp-resumen a[href^="#"]'
+        );
+
+        const reducirMovimiento = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+
+        function activarMenu(id) {
+
+            enlacesMenu.forEach(function (enlace) {
+
+                const activo =
+                    enlace.getAttribute("href") === id;
+
+                enlace.classList.toggle("activo", activo);
+
+                if (activo) {
+
+                    enlace.setAttribute(
+                        "aria-current",
+                        "location"
+                    );
+
+                } else {
+
+                    enlace.removeAttribute("aria-current");
+
+                }
+
+            });
+
+        }
+
+
+        enlacesInternos.forEach(function (enlace) {
+
+            enlace.addEventListener("click", function (evento) {
+
+                const id = enlace.getAttribute("href");
+
+                const destino = document.getElementById(
+                    id.substring(1)
+                );
+
+                if (!destino) {
+                    return;
+                }
+
+                evento.preventDefault();
+
+                activarMenu(id);
+
+                destino.scrollIntoView({
+
+                    behavior: reducirMovimiento
+                        ? "auto"
+                        : "smooth",
+
+                    block: "start"
+
+                });
+
+                history.replaceState(null, "", id);
+
+            });
+
+        });
+
+
+        if (window.location.hash) {
+
+            activarMenu(window.location.hash);
+
+        } else {
+
+            activarMenu("#mi-informacion");
+
+        }
+
+
+        // ==========================================
+        // FILTROS DE SOLICITUDES DE ADOPCIÓN
+        // ==========================================
+
+        const filtros = perfil.querySelectorAll(
+            ".hp-filtro"
+        );
+
+        const solicitudes = perfil.querySelectorAll(
+            ".hp-solicitud"
+        );
+
+        const sinResultados = document.getElementById(
+            "hp-sin-resultados"
+        );
+
+        const verTodas = document.getElementById(
+            "hp-ver-todas"
+        );
+
+
+        function filtrarSolicitudes(estado) {
+
+            let visibles = 0;
+
+
+            filtros.forEach(function (filtro) {
+
+                const activo =
+                    filtro.dataset.estado === estado;
+
+                filtro.classList.toggle(
+                    "activo",
+                    activo
+                );
+
+                filtro.setAttribute(
+                    "aria-pressed",
+                    activo ? "true" : "false"
+                );
+
+            });
+
+
+            solicitudes.forEach(function (solicitud) {
+
+                const mostrar =
+                    estado === "todas" ||
+                    solicitud.dataset.estado === estado;
+
+                solicitud.hidden = !mostrar;
+
+                if (mostrar) {
+                    visibles++;
+                }
+
+            });
+
+
+            if (sinResultados) {
+
+                sinResultados.hidden =
+                    solicitudes.length === 0 ||
+                    visibles > 0;
+
+            }
+
+        }
+
+
+        filtros.forEach(function (filtro) {
+
+            filtro.addEventListener("click", function () {
+
+                filtrarSolicitudes(
+                    filtro.dataset.estado
+                );
+
+            });
+
+        });
+
+
+        if (verTodas) {
+
+            verTodas.addEventListener("click", function () {
+
+                filtrarSolicitudes("todas");
+
+            });
+
+        }
+
+
+        // ==========================================
+        // CONFIRMAR ELIMINACIÓN DE FAVORITOS
+        // ==========================================
+
+        const formulariosFavoritos = perfil.querySelectorAll(
+            ".hp-corazon-form"
+        );
+
+        formulariosFavoritos.forEach(function (formulario) {
+
+            formulario.addEventListener(
+                "submit",
+                function (evento) {
+
+                    const confirmar = window.confirm(
+                        "¿Deseas quitar esta mascota de tus favoritos?"
+                    );
+
+                    if (!confirmar) {
+
+                        evento.preventDefault();
+
+                        return;
+
+                    }
+
+                    const boton = formulario.querySelector(
+                        'button[type="submit"]'
+                    );
+
+                    if (boton) {
+
+                        boton.disabled = true;
+
+                    }
+
+                }
+            );
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,1461 @@
+{% extends 'mascotas/base.html' %}
+
+{% block title %}
+Mis mensajes | Huellitas de Amor
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .hc-pagina {
+        --hc-verde: #007f83;
+        --hc-oscuro: #193940;
+        --hc-crema: #f8f3e9;
+        --hc-dorado: #edb344;
+        --hc-gris: #687c80;
+        --hc-borde: #dce7e3;
+
+        max-width: 1100px;
+        margin: 35px auto 70px;
+        padding: 0 24px;
+        color: var(--hc-oscuro);
+    }
+
+    .hc-pagina * {
+        box-sizing: border-box;
+    }
+
+    .hc-pagina a {
+        text-decoration: none;
+    }
+
+    /* =====================================
+       ENCABEZADO
+    ===================================== */
+
+    .hc-regresar {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--hc-verde);
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    .hc-regresar:hover {
+        text-decoration: underline;
+    }
+
+    .hc-encabezado {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .hc-etiqueta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 30px;
+        background: #e1f1ed;
+        color: var(--hc-verde);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .hc-encabezado h1 {
+        font-family: Georgia, serif;
+        color: var(--hc-oscuro);
+        font-size: clamp(30px, 5vw, 43px);
+        margin: 16px 0 12px;
+    }
+
+    .hc-encabezado h1 span {
+        color: var(--hc-verde);
+    }
+
+    .hc-encabezado p {
+        color: var(--hc-gris);
+        font-size: 14px;
+        line-height: 1.8;
+        max-width: 650px;
+        margin: auto;
+    }
+
+    .hc-linea {
+        width: 45px;
+        height: 4px;
+        border-radius: 10px;
+        background: var(--hc-dorado);
+        margin: 18px auto;
+    }
+
+    /* =====================================
+       DISTRIBUCIÓN
+    ===================================== */
+
+    .hc-distribucion {
+        display: grid;
+        grid-template-columns: 265px minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+    }
+
+    /* =====================================
+       PANEL LATERAL
+    ===================================== */
+
+    .hc-lateral {
+        background: white;
+        border: 1px solid var(--hc-borde);
+        border-radius: 20px;
+        padding: 22px;
+    }
+
+    .hc-lateral h3 {
+        font-family: Georgia, serif;
+        color: var(--hc-oscuro);
+        font-size: 23px;
+        margin: 0 0 12px;
+    }
+
+    .hc-lateral p {
+        color: var(--hc-gris);
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .hc-lateral-icono {
+        width: 55px;
+        height: 55px;
+        display: grid;
+        place-items: center;
+        background: #e1f1ed;
+        color: var(--hc-verde);
+        border-radius: 15px;
+        font-size: 25px;
+        margin-bottom: 18px;
+    }
+
+    .hc-temas {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .hc-tema {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px;
+        border-radius: 10px;
+        background: #f3f8f6;
+        color: var(--hc-oscuro);
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .hc-tema i {
+        color: var(--hc-verde);
+        width: 18px;
+        text-align: center;
+    }
+
+    .hc-privacidad {
+        background: var(--hc-crema);
+        padding: 15px;
+        border-radius: 12px;
+        margin-top: 22px;
+    }
+
+    .hc-privacidad strong {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--hc-verde);
+        font-size: 12px;
+    }
+
+    .hc-privacidad p {
+        font-size: 11px;
+        margin-bottom: 0;
+    }
+
+    /* =====================================
+       CONTENEDOR PRINCIPAL
+    ===================================== */
+
+    .hc-chat {
+        background: white;
+        border: 1px solid var(--hc-borde);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(25,57,64,.06);
+        min-width: 0;
+    }
+
+    .hc-barra {
+        background: linear-gradient(
+            120deg,
+            #00666b,
+            #008e90
+        );
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: white;
+    }
+
+    .hc-avatar {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.18);
+        display: grid;
+        place-items: center;
+        font-size: 25px;
+        flex-shrink: 0;
+    }
+
+    .hc-barra-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .hc-barra h2 {
+        font-size: 18px;
+        color: white;
+        margin: 0 0 6px;
+    }
+
+    .hc-barra p {
+        color: #d9f3ef;
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .hc-barra-icono {
+        color: white;
+        font-size: 22px;
+    }
+
+    /* =====================================
+       INFORMACIÓN DEL CHAT
+    ===================================== */
+
+    .hc-informacion {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 15px;
+        background: #f8f3e9;
+        color: #82734e;
+        font-size: 11px;
+        text-align: center;
+        line-height: 1.5;
+    }
+
+    /* =====================================
+       MENSAJES
+    ===================================== */
+
+    .hc-mensajes {
+        height: 470px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 25px;
+        background-color: #f0f6f3;
+        background-image: radial-gradient(
+            rgba(0,127,131,.08) 1px,
+            transparent 1px
+        );
+        background-size: 23px 23px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .hc-mensajes::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .hc-mensajes::-webkit-scrollbar-thumb {
+        background: #b6d4cb;
+        border-radius: 10px;
+    }
+
+    .hc-mensaje {
+        display: flex;
+        align-items: flex-end;
+        gap: 9px;
+        max-width: 85%;
+        flex-shrink: 0;
+    }
+
+    .hc-mensaje.usuario {
+        align-self: flex-end;
+        flex-direction: row-reverse;
+    }
+
+    .hc-mensaje.administrador {
+        align-self: flex-start;
+    }
+
+    .hc-mensaje-avatar {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        font-size: 13px;
+    }
+
+    .hc-mensaje.usuario .hc-mensaje-avatar {
+        background: #dcefeb;
+        color: var(--hc-verde);
+    }
+
+    .hc-mensaje.administrador .hc-mensaje-avatar {
+        background: #f8e9ca;
+        color: #a87823;
+    }
+
+    .hc-mensaje-contenido {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .hc-mensaje.usuario .hc-mensaje-contenido {
+        align-items: flex-end;
+    }
+
+    .hc-mensaje.administrador .hc-mensaje-contenido {
+        align-items: flex-start;
+    }
+
+    .hc-burbuja {
+        padding: 13px 17px;
+        border-radius: 17px;
+        font-size: 14px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        box-shadow: 0 2px 6px rgba(0,0,0,.03);
+    }
+
+    .hc-mensaje.usuario .hc-burbuja {
+        background: var(--hc-verde);
+        color: white;
+        border-bottom-right-radius: 4px;
+    }
+
+    .hc-mensaje.administrador .hc-burbuja {
+        background: white;
+        color: var(--hc-oscuro);
+        border: 1px solid var(--hc-borde);
+        border-bottom-left-radius: 4px;
+    }
+
+    .hc-fecha {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 7px;
+        color: var(--hc-gris);
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    /* =====================================
+       CONVERSACIÓN VACÍA
+    ===================================== */
+
+    .hc-vacio {
+        margin: auto;
+        max-width: 350px;
+        text-align: center;
+        padding: 25px 10px;
+    }
+
+    .hc-vacio-icono {
+        width: 90px;
+        height: 90px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        background: #e0efea;
+        color: var(--hc-verde);
+        font-size: 38px;
+    }
+
+    .hc-vacio h3 {
+        font-family: Georgia, serif;
+        color: var(--hc-oscuro);
+        font-size: 25px;
+        margin: 0 0 12px;
+    }
+
+    .hc-vacio p {
+        color: var(--hc-gris);
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* =====================================
+       FORMULARIO DE ENVÍO
+    ===================================== */
+
+    .hc-formulario {
+        padding: 20px;
+        background: white;
+        border-top: 1px solid var(--hc-borde);
+    }
+
+    .hc-formulario form {
+        margin: 0;
+    }
+
+    .hc-escritura {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+    }
+
+    .hc-escritura textarea {
+        flex: 1;
+        width: 100%;
+        min-width: 0;
+        min-height: 55px;
+        max-height: 150px;
+        padding: 15px;
+        background: #f5f9f7;
+        border: 1px solid var(--hc-borde);
+        border-radius: 12px;
+        resize: none;
+        font-family: inherit;
+        font-size: 14px;
+        color: var(--hc-oscuro);
+        outline: none;
+        line-height: 1.6;
+    }
+
+    .hc-escritura textarea:focus {
+        background: white;
+        border-color: var(--hc-verde);
+        box-shadow: 0 0 0 3px rgba(0,127,131,.10);
+    }
+
+    .hc-escritura textarea::placeholder {
+        color: #91a09e;
+    }
+
+    .hc-enviar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 55px;
+        padding: 15px 22px;
+        border: none;
+        border-radius: 12px;
+        background: var(--hc-verde);
+        color: white;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .hc-enviar:hover {
+        background: #00666b;
+    }
+
+    .hc-enviar:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+    }
+
+    .hc-formulario-pie {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+        color: var(--hc-gris);
+        font-size: 10px;
+    }
+
+    .hc-contador-limite {
+        color: #bd3c52;
+        font-weight: 700;
+    }
+
+    .hc-actualizacion {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 15px;
+        border-top: 1px solid var(--hc-borde);
+        color: var(--hc-gris);
+        background: #fbfdfc;
+        font-size: 10px;
+        text-align: center;
+    }
+
+    .hc-nota {
+        text-align: center;
+        color: var(--hc-gris);
+        font-size: 12px;
+        line-height: 1.8;
+        margin-top: 25px;
+    }
+
+    /* =====================================
+       RESPONSIVE
+    ===================================== */
+
+    @media (max-width: 850px) {
+
+        .hc-distribucion {
+            grid-template-columns: 1fr;
+        }
+
+        .hc-lateral {
+            display: none;
+        }
+
+    }
+
+    @media (max-width: 600px) {
+
+        .hc-pagina {
+            padding: 0 12px;
+            margin-top: 22px;
+        }
+
+        .hc-encabezado {
+            margin-bottom: 22px;
+        }
+
+        .hc-barra {
+            padding: 17px;
+        }
+
+        .hc-avatar {
+            width: 43px;
+            height: 43px;
+            font-size: 20px;
+        }
+
+        .hc-barra h2 {
+            font-size: 15px;
+        }
+
+        .hc-barra p {
+            font-size: 10px;
+        }
+
+        .hc-mensajes {
+            height: 420px;
+            padding: 16px 12px;
+        }
+
+        .hc-mensaje {
+            max-width: 94%;
+        }
+
+        .hc-mensaje-avatar {
+            width: 25px;
+            height: 25px;
+            font-size: 11px;
+        }
+
+        .hc-burbuja {
+            font-size: 13px;
+            padding: 11px 14px;
+        }
+
+        .hc-formulario {
+            padding: 13px;
+        }
+
+        .hc-enviar {
+            width: 50px;
+            min-height: 50px;
+            padding: 10px;
+            font-size: 18px;
+        }
+
+        .hc-enviar-texto {
+            display: none;
+        }
+
+        .hc-escritura {
+            gap: 8px;
+        }
+
+        .hc-escritura textarea {
+            min-height: 50px;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        .hc-instrucciones-teclado {
+            display: none;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .hc-pagina * {
+            transition: none !important;
+        }
+
+    }
+
+</style>
+
+
+<div class="hc-pagina">
+
+    <!-- REGRESAR AL PERFIL -->
+
+    <a href="{% url 'perfil' %}"
+       class="hc-regresar">
+
+        <i class="fas fa-arrow-left"></i>
+
+        Volver a mi perfil
+
+    </a>
+
+
+    <!-- ENCABEZADO -->
+
+    <header class="hc-encabezado">
+
+        <span class="hc-etiqueta">
+
+            <i class="fas fa-comments"></i>
+
+            ESTAMOS PARA TI
+
+        </span>
+
+        <h1>
+
+            Mis <span>mensajes</span>
+
+        </h1>
+
+        <p>
+
+            ¿Tienes preguntas sobre una mascota o el proceso
+            de adopción? Comunícate directamente con nuestro
+            equipo de Huellitas de Amor.
+
+        </p>
+
+        <div class="hc-linea"></div>
+
+    </header>
+
+
+    <div class="hc-distribucion">
+
+        <!-- =====================================
+             PANEL LATERAL
+        ====================================== -->
+
+        <aside class="hc-lateral">
+
+            <div class="hc-lateral-icono">
+
+                <i class="fas fa-headset"></i>
+
+            </div>
+
+            <h3>¿Cómo podemos ayudarte?</h3>
+
+            <p>
+
+                Nuestro equipo está disponible para orientarte
+                durante tu experiencia de adopción.
+
+            </p>
+
+
+            <div class="hc-temas">
+
+                <div class="hc-tema">
+
+                    <i class="fas fa-paw"></i>
+
+                    Mascotas disponibles
+
+                </div>
+
+                <div class="hc-tema">
+
+                    <i class="fas fa-home"></i>
+
+                    Proceso de adopción
+
+                </div>
+
+                <div class="hc-tema">
+
+                    <i class="fas fa-clipboard-check"></i>
+
+                    Seguimiento de solicitudes
+
+                </div>
+
+                <div class="hc-tema">
+
+                    <i class="fas fa-heart"></i>
+
+                    Cuidados de las mascotas
+
+                </div>
+
+                <div class="hc-tema">
+
+                    <i class="fas fa-question-circle"></i>
+
+                    Dudas generales
+
+                </div>
+
+            </div>
+
+
+            <!-- PRIVACIDAD -->
+
+            <div class="hc-privacidad">
+
+                <strong>
+
+                    <i class="fas fa-lock"></i>
+
+                    Conversación privada
+
+                </strong>
+
+                <p>
+
+                    Tus mensajes están destinados al equipo
+                    de administración. Evita compartir
+                    contraseñas o información confidencial.
+
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+             CONTENEDOR DEL CHAT
+        ====================================== -->
+
+        <section class="hc-chat">
+
+            <!-- BARRA SUPERIOR -->
+
+            <div class="hc-barra">
+
+                <div class="hc-avatar">
+
+                    <i class="fas fa-paw"></i>
+
+                </div>
+
+                <div class="hc-barra-info">
+
+                    <h2>Huellitas de Amor</h2>
+
+                    <p>Equipo de atención y adopciones</p>
+
+                </div>
+
+                <i class="fas fa-comments hc-barra-icono"></i>
+
+            </div>
+
+
+            <!-- INFORMACIÓN -->
+
+            <div class="hc-informacion">
+
+                <i class="fas fa-info-circle"></i>
+
+                Este es tu espacio de comunicación
+                con nuestro equipo de administración.
+
+            </div>
+
+
+            <!-- =====================================
+                 MENSAJES
+            ====================================== -->
+
+            <div
+                class="hc-mensajes"
+                id="chatMensajes"
+                role="log"
+                aria-label="Conversación con administración"
+                aria-live="polite"
+                tabindex="0"
+            >
+
+                {% for mensaje in conversacion %}
+
+                    {% if mensaje.remitente == 'usuario' %}
+
+                        <!-- MENSAJE DEL USUARIO -->
+
+                        <div
+                            class="hc-mensaje usuario"
+                            data-mensaje-id="{{ mensaje.id }}"
+                        >
+
+                            <div class="hc-mensaje-avatar">
+
+                                <i class="fas fa-user"></i>
+
+                            </div>
+
+                            <div class="hc-mensaje-contenido">
+
+                                <div class="hc-burbuja">{{ mensaje.contenido }}</div>
+
+                                <span class="hc-fecha">
+
+                                    Tú · {{ mensaje.fecha|date:"d/m/Y H:i" }}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    {% else %}
+
+                        <!-- MENSAJE DEL ADMINISTRADOR -->
+
+                        <div
+                            class="hc-mensaje administrador"
+                            data-mensaje-id="{{ mensaje.id }}"
+                        >
+
+                            <div class="hc-mensaje-avatar">
+
+                                <i class="fas fa-paw"></i>
+
+                            </div>
+
+                            <div class="hc-mensaje-contenido">
+
+                                <div class="hc-burbuja">{{ mensaje.contenido }}</div>
+
+                                <span class="hc-fecha">
+
+                                    Administración · {{ mensaje.fecha|date:"d/m/Y H:i" }}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+                {% empty %}
+
+                    <!-- CONVERSACIÓN VACÍA -->
+
+                    <div class="hc-vacio">
+
+                        <div class="hc-vacio-icono">
+
+                            <i class="fas fa-comments"></i>
+
+                        </div>
+
+                        <h3>¡Comienza una conversación!</h3>
+
+                        <p>
+
+                            Envíanos tu primer mensaje.
+                            Estaremos encantados de ayudarte
+                            a encontrar a tu compañero ideal.
+
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- =====================================
+                 FORMULARIO DE ENVÍO
+            ====================================== -->
+
+            <div class="hc-formulario">
+
+                <form
+                    method="POST"
+                    action="{% url 'chat_usuario' %}"
+                    id="formularioChat"
+                >
+
+                    {% csrf_token %}
+
+                    <div class="hc-escritura">
+
+                        <textarea
+                            name="contenido"
+                            id="contenidoMensaje"
+                            placeholder="Escribe tu mensaje aquí..."
+                            maxlength="2000"
+                            aria-label="Escribe tu mensaje"
+                            rows="1"
+                            required
+                        ></textarea>
+
+                        <button
+                            type="submit"
+                            class="hc-enviar"
+                            id="botonEnviar"
+                            aria-label="Enviar mensaje"
+                            title="Enviar mensaje"
+                        >
+
+                            <span class="hc-enviar-texto">
+
+                                Enviar
+
+                            </span>
+
+                            <i class="fas fa-paper-plane"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- CONTADOR -->
+
+                    <div class="hc-formulario-pie">
+
+                        <span class="hc-instrucciones-teclado">
+
+                            Enter para enviar · Shift + Enter
+                            para un salto de línea
+
+                        </span>
+
+                        <span id="contadorMensaje">
+
+                            0 / 2000
+
+                        </span>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- ESTADO DE ACTUALIZACIÓN -->
+
+            <div class="hc-actualizacion">
+
+                <i class="fas fa-sync-alt"></i>
+
+                <span id="estadoActualizacion">
+
+                    Actualización automática de mensajes
+
+                </span>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- NOTA FINAL -->
+
+    <p class="hc-nota">
+
+        <i class="fas fa-heart"></i>
+
+        Gracias por formar parte de Huellitas de Amor.
+        Cada conversación puede ser el comienzo de una
+        nueva historia.
+
+    </p>
+
+</div>
+
+
+
+<!-- ==========================================
+     JAVASCRIPT DEL CHAT
+=========================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const contenedor = document.getElementById(
+        "chatMensajes"
+    );
+
+    const formulario = document.getElementById(
+        "formularioChat"
+    );
+
+    const contenido = document.getElementById(
+        "contenidoMensaje"
+    );
+
+    const botonEnviar = document.getElementById(
+        "botonEnviar"
+    );
+
+    const contador = document.getElementById(
+        "contadorMensaje"
+    );
+
+    const estado = document.getElementById(
+        "estadoActualizacion"
+    );
+
+
+    if (!contenedor || !formulario || !contenido ||
+        !botonEnviar || !contador || !estado) {
+
+        return;
+
+    }
+
+
+    let enviando = false;
+
+    let actualizando = false;
+
+
+    // ==========================================
+    // DESPLAZAMIENTO AL ÚLTIMO MENSAJE
+    // ==========================================
+
+    function bajarAlFinal() {
+
+        contenedor.scrollTop = contenedor.scrollHeight;
+
+    }
+
+    bajarAlFinal();
+
+
+    // ==========================================
+    // CONTADOR Y TAMAÑO DEL CAMPO
+    // ==========================================
+
+    function actualizarCampo() {
+
+        const cantidad = contenido.value.length;
+
+        contador.textContent =
+            cantidad + " / 2000";
+
+        contador.classList.toggle(
+            "hc-contador-limite",
+            cantidad >= 1900
+        );
+
+        contenido.style.height = "auto";
+
+        contenido.style.height = Math.min(
+            contenido.scrollHeight,
+            150
+        ) + "px";
+
+        botonEnviar.disabled =
+            contenido.value.trim().length === 0 ||
+            enviando;
+
+    }
+
+
+    contenido.addEventListener(
+        "input",
+        actualizarCampo
+    );
+
+    actualizarCampo();
+
+
+    // ==========================================
+    // ENVIAR CON ENTER
+    // ==========================================
+
+    contenido.addEventListener(
+        "keydown",
+        function (evento) {
+
+            if (
+                evento.key === "Enter" &&
+                !evento.shiftKey &&
+                !evento.isComposing
+            ) {
+
+                // En celulares, Enter permite
+                // escribir saltos de línea.
+
+                if (
+                    window.matchMedia(
+                        "(pointer: coarse)"
+                    ).matches
+                ) {
+
+                    return;
+
+                }
+
+                evento.preventDefault();
+
+                if (
+                    contenido.value.trim() !== "" &&
+                    !enviando
+                ) {
+
+                    formulario.requestSubmit();
+
+                }
+
+            }
+
+        }
+    );
+
+
+    // ==========================================
+    // EVITAR MENSAJES VACÍOS Y DUPLICADOS
+    // ==========================================
+
+    formulario.addEventListener(
+        "submit",
+        function (evento) {
+
+            if (enviando) {
+
+                evento.preventDefault();
+
+                return;
+
+            }
+
+
+            const mensaje = contenido.value.trim();
+
+            if (mensaje.length === 0) {
+
+                evento.preventDefault();
+
+                contenido.focus();
+
+                return;
+
+            }
+
+            if (mensaje.length > 2000) {
+
+                evento.preventDefault();
+
+                return;
+
+            }
+
+            contenido.value = mensaje;
+
+            enviando = true;
+
+            botonEnviar.disabled = true;
+
+            botonEnviar.innerHTML =
+                '<i class="fas fa-spinner fa-spin"></i>' +
+                '<span class="hc-enviar-texto">' +
+                'Enviando...</span>';
+
+        }
+    );
+
+
+    // ==========================================
+    // IDENTIFICAR MENSAJES ACTUALES
+    // ==========================================
+
+    function obtenerIds(elemento) {
+
+        return Array.from(
+            elemento.querySelectorAll(
+                "[data-mensaje-id]"
+            )
+        ).map(function (mensaje) {
+
+            return mensaje.dataset.mensajeId;
+
+        });
+
+    }
+
+
+    // ==========================================
+    // ACTUALIZACIÓN AUTOMÁTICA
+    // ==========================================
+
+    async function actualizarMensajes() {
+
+        if (
+            enviando ||
+            actualizando ||
+            document.hidden
+        ) {
+
+            return;
+
+        }
+
+        actualizando = true;
+
+        try {
+
+            const respuesta = await fetch(
+                "{% url 'chat_usuario' %}",
+                {
+
+                    method: "GET",
+
+                    credentials: "same-origin",
+
+                    cache: "no-store"
+
+                }
+            );
+
+
+            if (!respuesta.ok) {
+
+                throw new Error(
+                    "No se pudo consultar la conversación."
+                );
+
+            }
+
+
+            const html = await respuesta.text();
+
+            const documento = new DOMParser()
+                .parseFromString(
+                    html,
+                    "text/html"
+                );
+
+
+            const nuevosMensajes =
+                documento.getElementById(
+                    "chatMensajes"
+                );
+
+
+            if (!nuevosMensajes) {
+
+                estado.textContent =
+                    "No se pudo actualizar. " +
+                    "Comprueba que tu sesión siga activa.";
+
+                return;
+
+            }
+
+
+            if (enviando) {
+
+                return;
+
+            }
+
+
+            const idsActuales = obtenerIds(
+                contenedor
+            );
+
+            const idsNuevos = obtenerIds(
+                nuevosMensajes
+            );
+
+
+            const hayCambios =
+                idsActuales.join(",") !==
+                idsNuevos.join(",");
+
+
+            if (hayCambios) {
+
+                const cercaDelFinal =
+                    contenedor.scrollHeight -
+                    contenedor.scrollTop -
+                    contenedor.clientHeight < 100;
+
+
+                const posicionAnterior =
+                    contenedor.scrollTop;
+
+
+                const nuevosElementos = Array.from(
+                    nuevosMensajes.childNodes
+                ).map(function (elemento) {
+
+                    return document.importNode(
+                        elemento,
+                        true
+                    );
+
+                });
+
+
+                contenedor.replaceChildren(
+                    ...nuevosElementos
+                );
+
+
+                if (
+                    cercaDelFinal ||
+                    idsActuales.length === 0
+                ) {
+
+                    bajarAlFinal();
+
+                } else {
+
+                    contenedor.scrollTop =
+                        posicionAnterior;
+
+                }
+
+            }
+
+
+            const hora = new Date()
+                .toLocaleTimeString(
+                    "es-MX",
+                    {
+
+                        hour: "2-digit",
+
+                        minute: "2-digit",
+
+                        second: "2-digit"
+
+                    }
+                );
+
+
+            estado.textContent =
+                "Mensajes actualizados · " + hora;
+
+
+        } catch (error) {
+
+            estado.textContent =
+                "No se pudo actualizar. " +
+                "Reintentando automáticamente...";
+
+        } finally {
+
+            actualizando = false;
+
+        }
+
+    }
+
+
+    // Consultar mensajes cada cinco segundos.
+
+    const intervalo = setInterval(
+        actualizarMensajes,
+        5000
+    );
+
+
+    // Actualizar al regresar a la pestaña.
+
+    document.addEventListener(
+        "visibilitychange",
+        function () {
+
+            if (!document.hidden) {
+
+                actualizarMensajes();
+
+            }
+
+        }
+    );
+
+
+    // Detener el intervalo al salir.
+
+    window.addEventListener(
+        "pagehide",
+        function () {
+
+            clearInterval(intervalo);
+
+        }
+    );
+
+
+    // Restablecer el formulario si el navegador
+    // recupera la página desde su historial.
+
+    window.addEventListener(
+        "pageshow",
+        function (evento) {
+
+            if (evento.persisted) {
+
+                window.location.reload();
+
+            }
+
+        }
+    );
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,1835 @@
+{% extends 'mascotas/base.html' %}
+
+{% block title %}
+Bandeja de mensajes | Huellitas de Amor
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .hb-pagina {
+        --hb-verde: #007f83;
+        --hb-oscuro: #193940;
+        --hb-crema: #f8f3e9;
+        --hb-dorado: #edb344;
+        --hb-gris: #687c80;
+        --hb-borde: #dce7e3;
+
+        max-width: 1150px;
+        margin: 35px auto 75px;
+        padding: 0 24px;
+        color: var(--hb-oscuro);
+    }
+
+    .hb-pagina * {
+        box-sizing: border-box;
+    }
+
+    .hb-pagina a {
+        text-decoration: none;
+    }
+
+    .hb-pagina [hidden] {
+        display: none !important;
+    }
+
+    /* =====================================
+       ENCABEZADO
+    ===================================== */
+
+    .hb-volver {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #e1f1ed;
+        color: var(--hb-verde);
+        padding: 12px 18px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    .hb-volver:hover {
+        background: #cce7df;
+    }
+
+    .hb-encabezado {
+        margin-bottom: 28px;
+    }
+
+    .hb-etiqueta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px;
+        border-radius: 30px;
+        background: #e1f1ed;
+        color: var(--hb-verde);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .hb-encabezado h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(29px, 5vw, 42px);
+        color: var(--hb-oscuro);
+        margin: 15px 0 12px;
+    }
+
+    .hb-encabezado h1 span {
+        color: var(--hb-verde);
+    }
+
+    .hb-encabezado p {
+        color: var(--hb-gris);
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .hb-linea {
+        width: 45px;
+        height: 4px;
+        border-radius: 10px;
+        background: var(--hb-dorado);
+        margin-top: 18px;
+    }
+
+    /* =====================================
+       ESTADÍSTICAS
+    ===================================== */
+
+    .hb-estadisticas {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+
+    .hb-estadistica {
+        background: white;
+        border: 1px solid var(--hb-borde);
+        border-radius: 17px;
+        padding: 22px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-width: 0;
+        box-shadow: 0 4px 15px rgba(25,57,64,.03);
+    }
+
+    .hb-estadistica-icono {
+        width: 55px;
+        height: 55px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: #e1f1ed;
+        color: var(--hb-verde);
+        font-size: 23px;
+        flex-shrink: 0;
+    }
+
+    .hb-estadistica-pendientes {
+        background: var(--hb-verde);
+        border-color: var(--hb-verde);
+        color: white;
+    }
+
+    .hb-estadistica-pendientes .hb-estadistica-icono {
+        background: rgba(255,255,255,.18);
+        color: white;
+    }
+
+    .hb-estadistica h2 {
+        color: var(--hb-oscuro);
+        font-size: 30px;
+        margin: 0 0 5px;
+        line-height: 1.2;
+    }
+
+    .hb-estadistica p {
+        color: var(--hb-gris);
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .hb-estadistica-pendientes h2 {
+        color: white;
+    }
+
+    .hb-estadistica-pendientes p {
+        color: #d9f3ef;
+    }
+
+    /* =====================================
+       CONTENEDOR PRINCIPAL
+    ===================================== */
+
+    .hb-contenedor {
+        background: white;
+        border: 1px solid var(--hb-borde);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(25,57,64,.05);
+    }
+
+    .hb-barra {
+        background: linear-gradient(
+            120deg,
+            #00666b,
+            #008e90
+        );
+        padding: 22px 25px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: white;
+    }
+
+    .hb-barra-icono {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 13px;
+        background: rgba(255,255,255,.18);
+        color: white;
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+
+    .hb-barra h2 {
+        color: white;
+        font-size: 19px;
+        margin: 0 0 6px;
+    }
+
+    .hb-barra p {
+        color: #d9f3ef;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    /* =====================================
+       BUSCADOR Y FILTROS
+    ===================================== */
+
+    .hb-herramientas {
+        padding: 22px;
+        border-bottom: 1px solid var(--hb-borde);
+    }
+
+    .hb-buscador {
+        position: relative;
+        margin-bottom: 18px;
+    }
+
+    .hb-buscador > i {
+        position: absolute;
+        left: 17px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--hb-verde);
+        pointer-events: none;
+    }
+
+    .hb-buscador input {
+        width: 100%;
+        height: 49px;
+        border: 1px solid var(--hb-borde);
+        border-radius: 11px;
+        background: #f5f9f7;
+        padding: 0 45px;
+        font-family: inherit;
+        font-size: 14px;
+        color: var(--hb-oscuro);
+        outline: none;
+    }
+
+    .hb-buscador input:focus {
+        background: white;
+        border-color: var(--hb-verde);
+        box-shadow: 0 0 0 3px rgba(0,127,131,.10);
+    }
+
+    .hb-limpiar {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 33px;
+        height: 33px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        color: var(--hb-gris);
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+    }
+
+    .hb-limpiar:hover {
+        background: #e1f1ed;
+        color: var(--hb-verde);
+    }
+
+    .hb-filtros {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+    }
+
+    .hb-filtro {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 15px;
+        background: white;
+        border: 1px solid var(--hb-borde);
+        border-radius: 30px;
+        color: var(--hb-gris);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .hb-filtro:hover {
+        border-color: var(--hb-verde);
+        color: var(--hb-verde);
+    }
+
+    .hb-filtro.activo {
+        background: var(--hb-verde);
+        border-color: var(--hb-verde);
+        color: white;
+    }
+
+    .hb-resultados {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 15px 22px;
+        background: #fbfdfc;
+        border-bottom: 1px solid var(--hb-borde);
+        color: var(--hb-gris);
+        font-size: 12px;
+    }
+
+    /* =====================================
+       LISTADO DE CONVERSACIONES
+    ===================================== */
+
+    .hb-lista {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .hb-conversacion {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        padding: 20px;
+        background: white;
+        border: 1px solid var(--hb-borde);
+        border-radius: 14px;
+        transition: .2s;
+        min-width: 0;
+    }
+
+    .hb-conversacion:hover {
+        border-color: var(--hb-verde);
+        box-shadow: 0 5px 15px rgba(0,127,131,.05);
+    }
+
+    .hb-conversacion.sin-leer {
+        background: #f5faf7;
+        border-left: 4px solid var(--hb-dorado);
+    }
+
+    .hb-avatar {
+        width: 57px;
+        height: 57px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #e1f1ed;
+        color: var(--hb-verde);
+        font-size: 23px;
+        font-weight: 800;
+        flex-shrink: 0;
+        position: relative;
+    }
+
+    .hb-avatar-nuevo {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 13px;
+        height: 13px;
+        border: 2px solid white;
+        border-radius: 50%;
+        background: var(--hb-dorado);
+    }
+
+    .hb-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .hb-info h3 {
+        color: var(--hb-oscuro);
+        font-size: 17px;
+        margin: 0 0 5px;
+        overflow-wrap: anywhere;
+    }
+
+    .hb-usuario {
+        color: var(--hb-verde);
+        font-size: 12px;
+        margin: 0 0 9px;
+        overflow-wrap: anywhere;
+    }
+
+    .hb-preview {
+        color: var(--hb-gris);
+        font-size: 13px;
+        line-height: 1.7;
+        margin: 0 0 9px;
+        overflow-wrap: anywhere;
+    }
+
+    .hb-conversacion.sin-leer .hb-preview {
+        color: var(--hb-oscuro);
+        font-weight: 600;
+    }
+
+    .hb-fecha {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--hb-gris);
+        font-size: 11px;
+    }
+
+    /* =====================================
+       ACCIONES
+    ===================================== */
+
+    .hb-acciones {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+        flex-shrink: 0;
+    }
+
+    .hb-pendientes {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        background: #fff0cf;
+        color: #94651d;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .hb-leido {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--hb-gris);
+        font-size: 11px;
+    }
+
+    .hb-leido i {
+        color: var(--hb-verde);
+    }
+
+    .hb-abrir {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        background: var(--hb-verde);
+        color: white;
+        padding: 12px 16px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: .2s;
+    }
+
+    .hb-abrir:hover {
+        background: #00666b;
+        color: white;
+    }
+
+    /* =====================================
+       ESTADOS VACÍOS
+    ===================================== */
+
+    .hb-vacia {
+        text-align: center;
+        padding: 55px 25px;
+    }
+
+    .hb-vacia-icono {
+        width: 85px;
+        height: 85px;
+        display: grid;
+        place-items: center;
+        background: #e1f1ed;
+        color: var(--hb-verde);
+        border-radius: 50%;
+        font-size: 35px;
+        margin: 0 auto 20px;
+    }
+
+    .hb-vacia h3 {
+        font-family: Georgia, serif;
+        color: var(--hb-oscuro);
+        font-size: 25px;
+        margin: 0 0 12px;
+    }
+
+    .hb-vacia p {
+        color: var(--hb-gris);
+        font-size: 13px;
+        line-height: 1.8;
+        max-width: 420px;
+        margin: auto;
+    }
+
+    .hb-restablecer {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        background: var(--hb-verde);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+    /* =====================================
+       ACTUALIZACIÓN AUTOMÁTICA
+    ===================================== */
+
+    .hb-actualizacion {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 15px;
+        background: #fbfdfc;
+        border-top: 1px solid var(--hb-borde);
+        color: var(--hb-gris);
+        font-size: 11px;
+        text-align: center;
+    }
+
+    .hb-actualizacion i {
+        color: var(--hb-verde);
+    }
+
+    .hb-nota {
+        background: var(--hb-crema);
+        border-radius: 12px;
+        padding: 17px 20px;
+        margin-top: 23px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--hb-gris);
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .hb-nota i {
+        color: var(--hb-verde);
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .hb-pagina button:focus-visible,
+    .hb-pagina a:focus-visible {
+        outline: 3px solid var(--hb-dorado);
+        outline-offset: 3px;
+    }
+
+    /* =====================================
+       DISEÑO RESPONSIVO
+    ===================================== */
+
+    @media (max-width: 850px) {
+
+        .hb-estadistica {
+            padding: 16px;
+            gap: 10px;
+        }
+
+        .hb-estadistica-icono {
+            width: 42px;
+            height: 42px;
+            font-size: 18px;
+        }
+
+        .hb-estadistica h2 {
+            font-size: 25px;
+        }
+
+    }
+
+    @media (max-width: 650px) {
+
+        .hb-pagina {
+            padding: 0 12px;
+            margin-top: 22px;
+        }
+
+        .hb-estadisticas {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .hb-estadistica {
+            padding: 16px 20px;
+        }
+
+        .hb-herramientas {
+            padding: 16px;
+        }
+
+        .hb-lista {
+            padding: 12px;
+        }
+
+        .hb-conversacion {
+            flex-wrap: wrap;
+            padding: 16px;
+            gap: 12px;
+        }
+
+        .hb-avatar {
+            width: 43px;
+            height: 43px;
+            font-size: 18px;
+        }
+
+        .hb-info h3 {
+            font-size: 15px;
+        }
+
+        .hb-acciones {
+            width: 100%;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--hb-borde);
+            flex-wrap: wrap;
+        }
+
+        .hb-filtro {
+            padding: 9px 12px;
+            font-size: 11px;
+        }
+
+        .hb-barra {
+            padding: 18px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .hb-pagina * {
+            transition: none !important;
+        }
+
+    }
+
+</style>
+
+
+
+<div class="hb-pagina">
+
+    <!-- REGRESAR AL PANEL -->
+
+    <a href="{% url 'panel_administrador' %}"
+       class="hb-volver">
+
+        <i class="fas fa-arrow-left"></i>
+
+        Volver al panel
+
+    </a>
+
+
+    <!-- ENCABEZADO -->
+
+    <header class="hb-encabezado">
+
+        <span class="hb-etiqueta">
+
+            <i class="fas fa-headset"></i>
+
+            CENTRO DE ATENCIÓN
+
+        </span>
+
+        <h1>
+
+            Bandeja de <span>mensajes</span>
+
+        </h1>
+
+        <p>
+
+            Administra las conversaciones de nuestros
+            usuarios, consulta sus mensajes y responde
+            sus preguntas sobre adopciones.
+
+        </p>
+
+        <div class="hb-linea"></div>
+
+    </header>
+
+
+    <!-- =====================================
+         ESTADÍSTICAS
+    ====================================== -->
+
+    <div class="hb-estadisticas"
+         id="hbEstadisticas">
+
+        <!-- TOTAL DE CONVERSACIONES -->
+
+        <div class="hb-estadistica">
+
+            <div class="hb-estadistica-icono">
+
+                <i class="fas fa-comments"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="hbTotalConversaciones">
+
+                    {{ conversaciones|length }}
+
+                </h2>
+
+                <p>Total de conversaciones</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENSAJES PENDIENTES -->
+
+        <div class="hb-estadistica
+                    hb-estadistica-pendientes">
+
+            <div class="hb-estadistica-icono">
+
+                <i class="fas fa-envelope"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="hbTotalPendientes">
+
+                    {{ total_pendientes }}
+
+                </h2>
+
+                <p>Mensajes sin leer</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONVERSACIONES AL DÍA -->
+
+        <div class="hb-estadistica">
+
+            <div class="hb-estadistica-icono">
+
+                <i class="fas fa-check-double"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="hbTotalLeidas">—</h2>
+
+                <p>Conversaciones al día</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         CONTENEDOR PRINCIPAL
+    ====================================== -->
+
+    <section class="hb-contenedor">
+
+        <!-- BARRA SUPERIOR -->
+
+        <div class="hb-barra">
+
+            <div class="hb-barra-icono">
+
+                <i class="fas fa-inbox"></i>
+
+            </div>
+
+            <div>
+
+                <h2>Conversaciones de usuarios</h2>
+
+                <p>
+
+                    Selecciona una conversación
+                    para consultar y responder.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             BUSCADOR Y FILTROS
+        ====================================== -->
+
+        <div class="hb-herramientas">
+
+            <div class="hb-buscador">
+
+                <i class="fas fa-search"></i>
+
+                <input
+                    type="search"
+                    id="hbBuscador"
+                    placeholder="Buscar por nombre, usuario o mensaje..."
+                    aria-label="Buscar conversaciones"
+                    autocomplete="off"
+                >
+
+                <button
+                    type="button"
+                    class="hb-limpiar"
+                    id="hbLimpiar"
+                    title="Limpiar búsqueda"
+                    aria-label="Limpiar búsqueda"
+                    hidden
+                >
+
+                    <i class="fas fa-times"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- FILTROS -->
+
+            <div class="hb-filtros">
+
+                <button
+                    type="button"
+                    class="hb-filtro activo"
+                    data-filtro="todas"
+                    aria-pressed="true"
+                >
+
+                    <i class="fas fa-comments"></i>
+
+                    Todas
+
+                    (<span id="hbFiltroTodas">
+                        {{ conversaciones|length }}
+                    </span>)
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="hb-filtro"
+                    data-filtro="pendientes"
+                    aria-pressed="false"
+                >
+
+                    <i class="fas fa-envelope"></i>
+
+                    Sin leer
+
+                    (<span id="hbFiltroPendientes">—</span>)
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="hb-filtro"
+                    data-filtro="leidas"
+                    aria-pressed="false"
+                >
+
+                    <i class="fas fa-check-double"></i>
+
+                    Al día
+
+                    (<span id="hbFiltroLeidas">—</span>)
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESULTADOS -->
+
+        <div class="hb-resultados">
+
+            <span id="hbCantidadResultados"
+                  aria-live="polite">
+
+                {{ conversaciones|length }}
+                conversaciones
+
+            </span>
+
+            <span>
+
+                <i class="fas fa-comments"></i>
+
+                Historial de conversaciones
+
+            </span>
+
+        </div>
+
+
+        <!-- =====================================
+             LISTADO DE CONVERSACIONES
+        ====================================== -->
+
+        <div class="hb-lista"
+             id="hbListaConversaciones">
+
+            {% for conversacion in conversaciones %}
+
+                <article
+                    class="hb-conversacion
+                    {% if conversacion.pendientes > 0 %}
+                        sin-leer
+                    {% endif %}"
+                    data-usuario-id="{{ conversacion.usuario.id }}"
+                    data-pendientes="{{ conversacion.pendientes }}"
+                >
+
+                    <!-- AVATAR -->
+
+                    <div class="hb-avatar">
+
+                        {{ conversacion.usuario.username|first|upper }}
+
+                        {% if conversacion.pendientes > 0 %}
+
+                            <span class="hb-avatar-nuevo"
+                                  aria-hidden="true"></span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- INFORMACIÓN -->
+
+                    <div class="hb-info">
+
+                        <h3 class="hb-nombre">
+
+                            {{ conversacion.usuario.get_full_name|default:conversacion.usuario.username }}
+
+                        </h3>
+
+                        <p class="hb-usuario">
+
+                            @{{ conversacion.usuario.username }}
+
+                        </p>
+
+
+                        <!-- ÚLTIMO MENSAJE -->
+
+                        <p class="hb-preview">
+
+                            {% if conversacion.ultimo_mensaje.remitente == 'administrador' %}
+
+                                <strong>Tú:</strong>
+
+                            {% endif %}
+
+                            {{ conversacion.ultimo_mensaje.contenido|truncatechars:110 }}
+
+                        </p>
+
+
+                        <!-- FECHA -->
+
+                        <span class="hb-fecha">
+
+                            <i class="far fa-clock"></i>
+
+                            {{ conversacion.ultimo_mensaje.fecha|date:"d/m/Y H:i" }}
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- ACCIONES -->
+
+                    <div class="hb-acciones">
+
+                        {% if conversacion.pendientes > 0 %}
+
+                            <span class="hb-pendientes">
+
+                                <i class="fas fa-bell"></i>
+
+                                {{ conversacion.pendientes }}
+                                sin leer
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="hb-leido">
+
+                                <i class="fas fa-check-double"></i>
+
+                                Al día
+
+                            </span>
+
+                        {% endif %}
+
+
+                        <a
+                            href="{% url 'chat_administrador' conversacion.usuario.id %}"
+                            class="hb-abrir"
+                        >
+
+                            <i class="fas fa-comment-dots"></i>
+
+                            Ver conversación
+
+                            <i class="fas fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <!-- BANDEJA VACÍA -->
+
+                <div class="hb-vacia"
+                     id="hbBandejaVacia">
+
+                    <div class="hb-vacia-icono">
+
+                        <i class="fas fa-inbox"></i>
+
+                    </div>
+
+                    <h3>Aún no hay conversaciones</h3>
+
+                    <p>
+
+                        Cuando un usuario envíe un mensaje,
+                        aparecerá aquí para que puedas
+                        consultar su conversación y responder.
+
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- =====================================
+             SIN RESULTADOS DE BÚSQUEDA
+        ====================================== -->
+
+        <div
+            class="hb-vacia"
+            id="hbSinResultados"
+            hidden
+        >
+
+            <div class="hb-vacia-icono">
+
+                <i class="fas fa-search"></i>
+
+            </div>
+
+            <h3>No encontramos conversaciones</h3>
+
+            <p>
+
+                Intenta utilizar otro nombre de usuario
+                o cambia los filtros seleccionados.
+
+            </p>
+
+            <button
+                type="button"
+                class="hb-restablecer"
+                id="hbRestablecer"
+            >
+
+                <i class="fas fa-redo"></i>
+
+                Restablecer filtros
+
+            </button>
+
+        </div>
+
+
+        <!-- ACTUALIZACIÓN AUTOMÁTICA -->
+
+        <div class="hb-actualizacion">
+
+            <i class="fas fa-sync-alt"></i>
+
+            <span id="hbEstadoActualizacion">
+
+                Actualización automática de conversaciones
+
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- NOTA DE PRIVACIDAD -->
+
+    <div class="hb-nota">
+
+        <i class="fas fa-shield-alt"></i>
+
+        <span>
+
+            Las conversaciones contienen información
+            de nuestros usuarios. Utiliza este espacio
+            exclusivamente para brindar atención,
+            resolver dudas y dar seguimiento a las adopciones.
+
+        </span>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================
+     JAVASCRIPT DE LA BANDEJA DE MENSAJES
+=========================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const lista = document.getElementById(
+        "hbListaConversaciones"
+    );
+
+    const buscador = document.getElementById(
+        "hbBuscador"
+    );
+
+    const limpiar = document.getElementById(
+        "hbLimpiar"
+    );
+
+    const restablecer = document.getElementById(
+        "hbRestablecer"
+    );
+
+    const sinResultados = document.getElementById(
+        "hbSinResultados"
+    );
+
+    const cantidadResultados = document.getElementById(
+        "hbCantidadResultados"
+    );
+
+    const totalConversaciones = document.getElementById(
+        "hbTotalConversaciones"
+    );
+
+    const totalPendientes = document.getElementById(
+        "hbTotalPendientes"
+    );
+
+    const totalLeidas = document.getElementById(
+        "hbTotalLeidas"
+    );
+
+    const filtroTodas = document.getElementById(
+        "hbFiltroTodas"
+    );
+
+    const filtroPendientes = document.getElementById(
+        "hbFiltroPendientes"
+    );
+
+    const filtroLeidas = document.getElementById(
+        "hbFiltroLeidas"
+    );
+
+    const estadoActualizacion = document.getElementById(
+        "hbEstadoActualizacion"
+    );
+
+    const botonesFiltro = document.querySelectorAll(
+        ".hb-filtro"
+    );
+
+
+    if (
+        !lista ||
+        !buscador ||
+        !limpiar ||
+        !restablecer ||
+        !sinResultados ||
+        !cantidadResultados ||
+        !totalConversaciones ||
+        !totalPendientes ||
+        !totalLeidas ||
+        !filtroTodas ||
+        !filtroPendientes ||
+        !filtroLeidas ||
+        !estadoActualizacion
+    ) {
+
+        return;
+
+    }
+
+
+    let filtroActual = "todas";
+
+    let actualizando = false;
+
+
+    // ==========================================
+    // OBTENER CONVERSACIONES
+    // ==========================================
+
+    function obtenerConversaciones() {
+
+        return Array.from(
+            lista.querySelectorAll(
+                ".hb-conversacion"
+            )
+        );
+
+    }
+
+
+    // ==========================================
+    // NORMALIZAR TEXTO DE BÚSQUEDA
+    // ==========================================
+
+    function normalizar(texto) {
+
+        return String(texto || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim();
+
+    }
+
+
+    // ==========================================
+    // ACTUALIZAR ESTADÍSTICAS
+    // ==========================================
+
+    function actualizarEstadisticas() {
+
+        const conversaciones =
+            obtenerConversaciones();
+
+        const total = conversaciones.length;
+
+
+        const conversacionesPendientes =
+            conversaciones.filter(function (tarjeta) {
+
+                return Number(
+                    tarjeta.dataset.pendientes || 0
+                ) > 0;
+
+            }).length;
+
+
+        const conversacionesLeidas =
+            total - conversacionesPendientes;
+
+
+        totalConversaciones.textContent = total;
+
+        totalLeidas.textContent =
+            conversacionesLeidas;
+
+        filtroTodas.textContent = total;
+
+        filtroPendientes.textContent =
+            conversacionesPendientes;
+
+        filtroLeidas.textContent =
+            conversacionesLeidas;
+
+    }
+
+
+    // ==========================================
+    // APLICAR BÚSQUEDA Y FILTROS
+    // ==========================================
+
+    function aplicarFiltros() {
+
+        const texto = normalizar(
+            buscador.value
+        );
+
+        const conversaciones =
+            obtenerConversaciones();
+
+        let visibles = 0;
+
+
+        conversaciones.forEach(function (tarjeta) {
+
+            const nombre = tarjeta.querySelector(
+                ".hb-nombre"
+            );
+
+            const usuario = tarjeta.querySelector(
+                ".hb-usuario"
+            );
+
+            const mensaje = tarjeta.querySelector(
+                ".hb-preview"
+            );
+
+
+            const contenidoBusqueda = normalizar(
+
+                (nombre ? nombre.textContent : "") +
+
+                " " +
+
+                (usuario ? usuario.textContent : "") +
+
+                " " +
+
+                (mensaje ? mensaje.textContent : "")
+
+            );
+
+
+            const pendientes = Number(
+                tarjeta.dataset.pendientes || 0
+            );
+
+
+            const coincideBusqueda =
+                contenidoBusqueda.includes(texto);
+
+
+            let coincideFiltro = true;
+
+
+            if (filtroActual === "pendientes") {
+
+                coincideFiltro = pendientes > 0;
+
+            } else if (filtroActual === "leidas") {
+
+                coincideFiltro = pendientes === 0;
+
+            }
+
+
+            const mostrar =
+                coincideBusqueda &&
+                coincideFiltro;
+
+
+            tarjeta.hidden = !mostrar;
+
+
+            if (mostrar) {
+
+                visibles++;
+
+            }
+
+        });
+
+
+        cantidadResultados.textContent =
+            visibles +
+            (
+                visibles === 1
+                    ? " conversación"
+                    : " conversaciones"
+            );
+
+
+        sinResultados.hidden = !(
+            conversaciones.length > 0 &&
+            visibles === 0
+        );
+
+
+        limpiar.hidden =
+            buscador.value.length === 0;
+
+    }
+
+
+    // ==========================================
+    // CAMBIAR FILTRO
+    // ==========================================
+
+    function seleccionarFiltro(nuevoFiltro) {
+
+        filtroActual = nuevoFiltro;
+
+
+        botonesFiltro.forEach(function (boton) {
+
+            const activo =
+                boton.dataset.filtro === nuevoFiltro;
+
+            boton.classList.toggle(
+                "activo",
+                activo
+            );
+
+            boton.setAttribute(
+                "aria-pressed",
+                String(activo)
+            );
+
+        });
+
+
+        aplicarFiltros();
+
+    }
+
+
+    botonesFiltro.forEach(function (boton) {
+
+        boton.addEventListener(
+            "click",
+            function () {
+
+                seleccionarFiltro(
+                    boton.dataset.filtro
+                );
+
+            }
+        );
+
+    });
+
+
+    // ==========================================
+    // BUSCADOR
+    // ==========================================
+
+    buscador.addEventListener(
+        "input",
+        aplicarFiltros
+    );
+
+
+    limpiar.addEventListener(
+        "click",
+        function () {
+
+            buscador.value = "";
+
+            aplicarFiltros();
+
+            buscador.focus();
+
+        }
+    );
+
+
+    restablecer.addEventListener(
+        "click",
+        function () {
+
+            buscador.value = "";
+
+            seleccionarFiltro("todas");
+
+            buscador.focus();
+
+        }
+    );
+
+
+    // ==========================================
+    // IDENTIFICAR CAMBIOS EN CONVERSACIONES
+    // ==========================================
+
+    function obtenerFirma(elemento) {
+
+        const tarjetas = Array.from(
+            elemento.querySelectorAll(
+                ".hb-conversacion"
+            )
+        );
+
+
+        return JSON.stringify(
+
+            tarjetas.map(function (tarjeta) {
+
+                return {
+
+                    usuario:
+                        tarjeta.dataset.usuarioId,
+
+                    pendientes:
+                        tarjeta.dataset.pendientes,
+
+                    contenido:
+                        tarjeta.textContent
+                            .replace(/\s+/g, " ")
+                            .trim()
+
+                };
+
+            })
+
+        );
+
+    }
+
+
+    // ==========================================
+    // ACTUALIZACIÓN AUTOMÁTICA
+    // ==========================================
+
+    async function actualizarBandeja() {
+
+        if (
+            actualizando ||
+            document.hidden
+        ) {
+
+            return;
+
+        }
+
+
+        actualizando = true;
+
+
+        try {
+
+            const respuesta = await fetch(
+                "{% url 'bandeja_mensajes' %}",
+                {
+
+                    method: "GET",
+
+                    credentials: "same-origin",
+
+                    cache: "no-store"
+
+                }
+            );
+
+
+            if (!respuesta.ok) {
+
+                throw new Error(
+                    "No se pudo actualizar la bandeja."
+                );
+
+            }
+
+
+            const html = await respuesta.text();
+
+
+            const documento = new DOMParser()
+                .parseFromString(
+                    html,
+                    "text/html"
+                );
+
+
+            const nuevaLista =
+                documento.getElementById(
+                    "hbListaConversaciones"
+                );
+
+
+            const nuevosPendientes =
+                documento.getElementById(
+                    "hbTotalPendientes"
+                );
+
+
+            if (!nuevaLista || !nuevosPendientes) {
+
+                estadoActualizacion.textContent =
+                    "No se pudo actualizar. " +
+                    "Comprueba que tu sesión siga activa.";
+
+                return;
+
+            }
+
+
+            // Comparar las conversaciones actuales
+            // con las recibidas desde Django.
+
+            const firmaActual =
+                obtenerFirma(lista);
+
+            const firmaNueva =
+                obtenerFirma(nuevaLista);
+
+
+            if (firmaActual !== firmaNueva) {
+
+                const enlaceActivo =
+                    document.activeElement;
+
+                const hrefActivo =
+                    enlaceActivo &&
+                    lista.contains(enlaceActivo) &&
+                    enlaceActivo.tagName === "A"
+                        ? enlaceActivo.getAttribute("href")
+                        : null;
+
+
+                const nuevosElementos = Array.from(
+                    nuevaLista.childNodes
+                ).map(function (elemento) {
+
+                    return document.importNode(
+                        elemento,
+                        true
+                    );
+
+                });
+
+
+                lista.replaceChildren(
+                    ...nuevosElementos
+                );
+
+
+                actualizarEstadisticas();
+
+                aplicarFiltros();
+
+
+                // Conservar el foco del teclado
+                // cuando sea posible.
+
+                if (hrefActivo) {
+
+                    const enlaceNuevo = Array.from(
+                        lista.querySelectorAll("a")
+                    ).find(function (enlace) {
+
+                        return enlace.getAttribute("href")
+                            === hrefActivo;
+
+                    });
+
+
+                    if (
+                        enlaceNuevo &&
+                        !enlaceNuevo.closest("[hidden]")
+                    ) {
+
+                        enlaceNuevo.focus({
+                            preventScroll: true
+                        });
+
+                    }
+
+                }
+
+            }
+
+
+            // Utilizar el total real de mensajes
+            // pendientes proporcionado por Django.
+
+            totalPendientes.textContent =
+                nuevosPendientes.textContent.trim();
+
+
+            const hora = new Date()
+                .toLocaleTimeString(
+                    "es-MX",
+                    {
+
+                        hour: "2-digit",
+
+                        minute: "2-digit",
+
+                        second: "2-digit"
+
+                    }
+                );
+
+
+            estadoActualizacion.textContent =
+                "Bandeja actualizada · " + hora;
+
+
+        } catch (error) {
+
+            estadoActualizacion.textContent =
+                "No se pudo actualizar. " +
+                "Reintentando automáticamente...";
+
+        } finally {
+
+            actualizando = false;
+
+        }
+
+    }
+
+
+    // ==========================================
+    // INICIALIZAR BANDEJA
+    // ==========================================
+
+    actualizarEstadisticas();
+
+    aplicarFiltros();
+
+
+    // Actualizar cada cinco segundos.
+
+    const intervalo = setInterval(
+        actualizarBandeja,
+        5000
+    );
+
+
+    // Actualizar al regresar a la pestaña.
+
+    document.addEventListener(
+        "visibilitychange",
+        function () {
+
+            if (!document.hidden) {
+
+                actualizarBandeja();
+
+            }
+
+        }
+    );
+
+
+    // Detener consultas al salir.
+
+    window.addEventListener(
+        "pagehide",
+        function () {
+
+            clearInterval(intervalo);
+
+        }
+    );
+
+
+    // Actualizar si se recupera desde
+    // el historial del navegador.
+
+    window.addEventListener(
+        "pageshow",
+        function (evento) {
+
+            if (evento.persisted) {
+
+                window.location.reload();
+
+            }
+
+        }
+    );
+
+});
+
+</script>
+
+{% endblock %}
